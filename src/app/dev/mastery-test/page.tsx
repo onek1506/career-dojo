@@ -47,6 +47,8 @@ export default function MasteryTestPage() {
   const [category, setCategory] = useState<EntryCategory>('k2');
   const [rows, setRows] = useState<Row[]>([]);
   const [recallKey, setRecallKey] = useState(0);
+  const [quizStatus, setQuizStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
+  const [recallStatus, setRecallStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
 
   useEffect(() => {
     setCategory(getProfile().entryCategory ?? 'k2');
@@ -78,15 +80,21 @@ export default function MasteryTestPage() {
 
   const simulateQuiz = async (correct: boolean) => {
     if (!user) return;
-    await recordConceptAttempt({
-      userId: user.id,
-      conceptTag: QUIZ_TEST_TAG,
-      questionId: `test-quiz-${Date.now()}`,
-      lessonId: 'dev-mastery-test',
-      outcome: correct ? 'correct' : 'wrong',
-      category: toMasteryCategory(category),
-    });
-    await refresh();
+    setQuizStatus('saving');
+    try {
+      await recordConceptAttempt({
+        userId: user.id,
+        conceptTag: QUIZ_TEST_TAG,
+        questionId: `test-quiz-${Date.now()}`,
+        lessonId: 'dev-mastery-test',
+        outcome: correct ? 'correct' : 'wrong',
+        category: toMasteryCategory(category),
+      });
+      await refresh();
+      setQuizStatus('saved');
+    } catch {
+      setQuizStatus('error');
+    }
   };
 
   if (loading) return null;
@@ -140,20 +148,58 @@ export default function MasteryTestPage() {
           <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted uppercase tracking-wider">
             Quiz-Pfad ({QUIZ_TEST_TAG})
           </span>
-          <div className="flex gap-2">
-            <button type="button" onClick={() => simulateQuiz(true)} className="px-4 py-2 rounded-lg bg-is-accent text-is-bg-primary font-[family-name:var(--font-is-sans)] text-sm">
+          <div className="flex gap-2 items-center flex-wrap">
+            <button
+              type="button"
+              disabled={quizStatus === 'saving'}
+              onClick={() => simulateQuiz(true)}
+              className="px-4 py-2 rounded-lg bg-is-accent text-is-bg-primary font-[family-name:var(--font-is-sans)] text-sm disabled:opacity-50"
+            >
               Richtig beantwortet
             </button>
-            <button type="button" onClick={() => simulateQuiz(false)} className="px-4 py-2 rounded-lg border border-is-error text-is-error font-[family-name:var(--font-is-sans)] text-sm">
+            <button
+              type="button"
+              disabled={quizStatus === 'saving'}
+              onClick={() => simulateQuiz(false)}
+              className="px-4 py-2 rounded-lg border border-is-error text-is-error font-[family-name:var(--font-is-sans)] text-sm disabled:opacity-50"
+            >
               Falsch beantwortet
             </button>
+            {quizStatus === 'saving' && (
+              <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted">Wird gespeichert …</span>
+            )}
+            {quizStatus === 'saved' && (
+              <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-accent">
+                ✓ Gespeichert — next_due_at: {rows.find((r) => r.concept_tag === QUIZ_TEST_TAG)?.next_due_at ?? '—'}
+              </span>
+            )}
+            {quizStatus === 'error' && (
+              <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-error">
+                Fehler — siehe Konsole (F12 → Console)
+              </span>
+            )}
           </div>
         </section>
 
         <section className="flex flex-col gap-3">
-          <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted uppercase tracking-wider">
-            Recall-Pfad ({RECALL_TEST_TAG})
-          </span>
+          <div className="flex items-center gap-3 flex-wrap">
+            <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted uppercase tracking-wider">
+              Recall-Pfad ({RECALL_TEST_TAG})
+            </span>
+            {recallStatus === 'saving' && (
+              <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted">Wird gespeichert …</span>
+            )}
+            {recallStatus === 'saved' && (
+              <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-accent">
+                ✓ Gespeichert — next_due_at: {rows.find((r) => r.concept_tag === RECALL_TEST_TAG)?.next_due_at ?? '—'}
+              </span>
+            )}
+            {recallStatus === 'error' && (
+              <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-error">
+                Fehler — siehe Konsole (F12 → Console)
+              </span>
+            )}
+          </div>
           <div className="border border-is-bg-border rounded-lg overflow-hidden">
             <RecallSlide
               key={recallKey}
@@ -163,10 +209,12 @@ export default function MasteryTestPage() {
               onBack={() => {}}
               onNext={() => {
                 setRecallKey((k) => k + 1);
+                setRecallStatus('idle');
                 void refresh();
               }}
               hardness={RECALL_HARDNESS[toMasteryCategory(category)]}
               onRecall={(rating) => {
+                setRecallStatus('saving');
                 void recordConceptAttempt({
                   userId: user.id,
                   conceptTag: RECALL_TEST_TAG,
@@ -175,7 +223,12 @@ export default function MasteryTestPage() {
                   outcome: rating === 'knew' ? 'correct' : rating === 'partial' ? 'partial' : 'wrong',
                   category: toMasteryCategory(category),
                   selfRating: rating,
-                }).then(() => refresh());
+                })
+                  .then(() => {
+                    setRecallStatus('saved');
+                    return refresh();
+                  })
+                  .catch(() => setRecallStatus('error'));
               }}
             />
           </div>
