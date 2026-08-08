@@ -50,6 +50,11 @@ xp: number;
   lastReviewDate: string; // YYYY-MM-DD of last review session
   // ===== Theme =====
   theme: 'dark' | 'light';
+  // YYYY-MM-DD of the last completed daily session (Langzeit-Layer Etappe 2).
+  // Streak building now comes primarily from finishing today's session, not
+  // just any single lesson — completeLesson() below keeps crediting streak
+  // too, so the linear course tree stays a real, undiminished path in.
+  lastSessionCompletedDate: string;
 }
 
 const DEFAULT_PROGRESS: UserProgress = {
@@ -74,6 +79,7 @@ xp: 0,
   wrongAnswersToday: [],
   lastReviewDate: '',
   theme: 'dark',
+  lastSessionCompletedDate: '',
 };
 
 const STORAGE_KEY = 'career-dojo-progress';
@@ -207,6 +213,43 @@ export function useStore() {
     });
   }, [user]);
 
+  /**
+   * Finishing today's mixed session (Etappe 2) — the primary way streak
+   * builds going forward. Idempotent per day: calling it twice on the
+   * same date only credits XP once, streak isn't double-incremented.
+   */
+  const completeSession = useCallback((xpEarned: number) => {
+    setProgress((prev) => {
+      const today = getToday();
+      if (prev.lastSessionCompletedDate === today) {
+        // Already credited today — still bank any extra XP, no streak change.
+        const next: UserProgress = { ...prev, xp: prev.xp + xpEarned };
+        saveProgress(next);
+        if (user) void pushProfile(user.id, next);
+        return next;
+      }
+
+      const newStreak = isYesterday(prev.lastActiveDate) || !prev.lastActiveDate
+        ? prev.streak + 1
+        : prev.lastActiveDate === today
+          ? prev.streak
+          : 1;
+      const newLongestStreak = Math.max(prev.longestStreak, newStreak);
+
+      const next: UserProgress = {
+        ...prev,
+        xp: prev.xp + xpEarned,
+        streak: newStreak,
+        longestStreak: newLongestStreak,
+        lastActiveDate: today,
+        lastSessionCompletedDate: today,
+      };
+      saveProgress(next);
+      if (user) void pushProfile(user.id, next);
+      return next;
+    });
+  }, [user]);
+
   const recordQuizAnswer = useCallback((correct: boolean) => {
     setProgress(prev => {
       const next: UserProgress = {
@@ -315,6 +358,7 @@ export function useStore() {
     level,
     update,
     completeLesson,
+    completeSession,
     recordQuizAnswer,
     recordAnswer,
     recordQuizScore,

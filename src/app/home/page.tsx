@@ -10,9 +10,11 @@ import {
 } from '@/lib/home/user-state';
 import { getNextLesson, getLessonById } from '@/lib/home/lesson-registry';
 import { getMarcusDailyMessage } from '@/lib/home/marcus-messages';
+import { getProfile } from '@/lib/onboarding/profile';
 import BottomNav from '@/components/home/BottomNav';
 import MarcusDailyMessage from '@/components/home/MarcusDailyMessage';
 import NextLessonCard from '@/components/home/NextLessonCard';
+import TodaySessionCard from '@/components/home/TodaySessionCard';
 import StreakBar from '@/components/home/StreakBar';
 import InterviewCountdown from '@/components/home/InterviewCountdown';
 
@@ -35,6 +37,8 @@ export default function HomePage() {
     );
   }
 
+  const entryCategory = getProfile().entryCategory;
+  const showSessionCard = entryCategory === 'k1' || entryCategory === 'k2' || entryCategory === 'k3';
   const nextLesson = getNextLesson(state.completedLessons, state.skillProfile);
   const daysUntilInterview = getDaysUntilInterview(state.interviewDate);
   const streakStatus = getStreakStatus(state.lastActiveDate);
@@ -59,7 +63,9 @@ export default function HomePage() {
         <div className="max-w-2xl mx-auto px-6 pt-12 flex flex-col gap-6">
           <MarcusDailyMessage message={marcusMessage} />
 
-          {nextLesson ? (
+          {showSessionCard ? (
+            <TodaySessionCard />
+          ) : nextLesson ? (
             <NextLessonCard lesson={nextLesson} onStart={() => router.push(nextLesson.route)} />
           ) : (
             <AllLessonsCompleteCard />

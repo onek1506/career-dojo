@@ -49,3 +49,25 @@ export function daysForStage(category: MasteryCategory, stage: number): number {
   const table = INTERVAL_STAGE_DAYS[category];
   return table[Math.min(Math.max(stage, 1), MAX_STAGE)];
 }
+
+// ============================================================
+// Etappe 2 — daily session composition. K1 leans new-content-heavy
+// (gentle), K3 leans review-heavy (gap-closing), K2 balanced.
+// ============================================================
+
+export interface SessionMixConfig {
+  /** Max due-concept recalls offered in one session. */
+  maxDueItems: number;
+  /**
+   * Whether to also include the next new lesson, given how many due
+   * items are actually queued up. K3 skips new content when there's a
+   * real backlog to clear; K1 always includes it.
+   */
+  includeNewLesson: (queuedDueCount: number) => boolean;
+}
+
+export const SESSION_MIX: Record<MasteryCategory, SessionMixConfig> = {
+  k1: { maxDueItems: 2, includeNewLesson: () => true },
+  k2: { maxDueItems: 4, includeNewLesson: () => true },
+  k3: { maxDueItems: 6, includeNewLesson: (queuedDueCount) => queuedDueCount < 2 },
+};
