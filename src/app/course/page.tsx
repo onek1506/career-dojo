@@ -37,7 +37,7 @@ export default function CoursePage() {
       style={{ background: 'var(--is-bg-primary)', color: 'var(--is-text-primary)' }}
     >
       <main className="flex-1 overflow-y-auto pb-24">
-        <div className="max-w-2xl mx-auto px-6 pt-10">
+        <div className="max-w-2xl mx-auto px-6 pt-[max(2.5rem,env(safe-area-inset-top))]">
           <header className="mb-8">
             <p className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted uppercase tracking-wider">
               DEIN LERNPFAD

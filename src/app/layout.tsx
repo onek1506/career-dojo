@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Inter, JetBrains_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
-import InstallBanner from "@/components/InstallBanner";
 import ThemeInit from "@/components/ThemeInit";
 import { AuthProvider } from "@/lib/supabase/AuthProvider";
 
@@ -89,7 +88,6 @@ export default function RootLayout({
       >
         <ThemeInit />
         <ServiceWorkerRegister />
-        <InstallBanner />
         <AuthProvider>{children}</AuthProvider>
       </body>
     </html>

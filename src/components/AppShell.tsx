@@ -105,7 +105,10 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Notification enable banner — once daily if not enabled */}
       {showNotifBanner && (
-        <div className="fixed top-16 left-4 right-4 z-[80] max-w-lg mx-auto">
+        <div
+          className="fixed left-4 right-4 z-[80] max-w-lg mx-auto"
+          style={{ top: 'calc(4rem + env(safe-area-inset-top))' }}
+        >
           <div className="duo-card border-2 border-[var(--accent-streak)] rounded-2xl p-4 shadow-xl flex items-start gap-3">
             <div className="w-10 h-10 rounded-xl bg-[rgba(255,107,53,0.15)] flex items-center justify-center shrink-0">
               <Bell size={18} className="text-[var(--accent-streak)]" />
@@ -138,7 +141,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       )}
 
-      <main className="pt-16 pb-20 min-h-screen">
+      <main className="pb-20 min-h-screen" style={{ paddingTop: 'calc(4rem + env(safe-area-inset-top))' }}>
         <div className="max-w-lg mx-auto px-4 py-4">
           {children}
         </div>

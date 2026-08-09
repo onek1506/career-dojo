@@ -1,9 +1,8 @@
 'use client';
 
-import type { ReactNode } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRef, type ReactNode } from 'react';
 import { ArrowLeft } from 'lucide-react';
-import { saveProfile } from '@/lib/onboarding/profile';
+import { useSwipeNavigation } from '@/lib/hooks/useSwipeNavigation';
 
 export interface OnboardingLayoutProps {
   currentStep: number;
@@ -22,19 +21,25 @@ export default function OnboardingLayout({
   footer,
   children,
 }: OnboardingLayoutProps) {
-  const router = useRouter();
-
-  const handleSkip = () => {
-    // Stamp completion so AppShell's redirect-on-incomplete guard lets
-    // the user actually reach the course instead of bouncing back here.
-    saveProfile({ onboardingCompletedAt: new Date().toISOString() });
-    router.push('/course');
-  };
+  const footerRef = useRef<HTMLDivElement>(null);
+  const swipeHandlers = useSwipeNavigation({
+    onSwipeForward: () => {
+      const btn = footerRef.current?.querySelector<HTMLButtonElement>('button:not(:disabled)');
+      btn?.click();
+    },
+    onSwipeBack: onBack,
+  });
 
   return (
     <div
       className="h-screen flex flex-col"
-      style={{ background: 'var(--is-bg-primary)', color: 'var(--is-text-primary)' }}
+      style={{
+        background: 'var(--is-bg-primary)',
+        color: 'var(--is-text-primary)',
+        paddingTop: 'env(safe-area-inset-top)',
+      }}
+      onTouchStart={swipeHandlers.onTouchStart}
+      onTouchEnd={swipeHandlers.onTouchEnd}
     >
       <header
         className="flex-shrink-0 h-12 relative flex items-center px-4 sm:px-6"
@@ -58,14 +63,6 @@ export default function OnboardingLayout({
             <ProgressDots currentStep={currentStep} totalSteps={totalSteps} />
           </div>
         )}
-
-        <button
-          type="button"
-          onClick={handleSkip}
-          className="ml-auto font-[family-name:var(--font-is-mono)] text-[11px] sm:text-xs text-is-text-muted hover:text-is-text-primary transition-colors duration-200 px-2 -mr-2 min-h-[44px] flex items-center"
-        >
-          Überspringen
-        </button>
       </header>
 
       <main className="flex-1 overflow-y-auto">
@@ -82,7 +79,7 @@ export default function OnboardingLayout({
             paddingBottom: 'env(safe-area-inset-bottom)',
           }}
         >
-          <div className="max-w-xl mx-auto px-4 sm:px-6 py-3 sm:py-4">{footer}</div>
+          <div ref={footerRef} className="max-w-xl mx-auto px-4 sm:px-6 py-3 sm:py-4">{footer}</div>
         </footer>
       )}
     </div>

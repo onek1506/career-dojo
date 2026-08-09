@@ -98,20 +98,6 @@ export default function RetentionSlide({ slide, currentStep, totalSteps, onBack,
             dimmed
           />
         </section>
-
-        {/* PWA install hint */}
-        <div className="bg-is-bg-secondary border border-is-bg-border rounded-md p-3 flex items-center justify-between gap-3">
-          <p className="font-[family-name:var(--font-is-sans)] text-sm text-is-text-secondary flex items-center gap-2">
-            <span aria-hidden>💡</span>
-            Installiere als App für Push-Reminder und Offline-Modus.
-          </p>
-          <a
-            href="/install"
-            className="shrink-0 font-[family-name:var(--font-is-mono)] text-xs text-is-accent hover:text-is-accent-hover transition-colors"
-          >
-            Installieren →
-          </a>
-        </div>
       </div>
     </LessonLayout>
   );

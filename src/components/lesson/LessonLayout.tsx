@@ -1,9 +1,10 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, PanelRightClose, PanelRightOpen } from 'lucide-react';
 import { useLessonSidePanel, useLessonSidePanelCollapse } from './LessonSidePanelContext';
+import { useSwipeNavigation } from '@/lib/hooks/useSwipeNavigation';
 
 export interface LessonLayoutProps {
   currentStep: number;
@@ -39,10 +40,25 @@ export default function LessonLayout({
   const progress = Math.min(100, Math.max(0, (currentStep / totalSteps) * 100));
   const stepCounter = `${String(currentStep).padStart(2, '0')} / ${String(totalSteps).padStart(2, '0')}`;
 
+  const footerRef = useRef<HTMLDivElement>(null);
+  const swipeHandlers = useSwipeNavigation({
+    onSwipeForward: () => {
+      const btn = footerRef.current?.querySelector<HTMLButtonElement>('button:not(:disabled)');
+      btn?.click();
+    },
+    onSwipeBack: onBack,
+  });
+
   return (
     <div
       className="h-screen flex flex-col"
-      style={{ background: 'var(--is-bg-primary)', color: 'var(--is-text-primary)' }}
+      style={{
+        background: 'var(--is-bg-primary)',
+        color: 'var(--is-text-primary)',
+        paddingTop: 'env(safe-area-inset-top)',
+      }}
+      onTouchStart={swipeHandlers.onTouchStart}
+      onTouchEnd={swipeHandlers.onTouchEnd}
     >
       {/* Top-Bar */}
       <header
@@ -129,7 +145,7 @@ export default function LessonLayout({
             paddingBottom: 'env(safe-area-inset-bottom)',
           }}
         >
-          <div className="max-w-2xl mx-auto px-4 sm:px-6 py-3 sm:py-4">{footer}</div>
+          <div ref={footerRef} className="max-w-2xl mx-auto px-4 sm:px-6 py-3 sm:py-4">{footer}</div>
         </footer>
       )}
     </div>

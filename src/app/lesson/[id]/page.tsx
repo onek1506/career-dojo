@@ -57,63 +57,6 @@ import { getMicroLesson } from '@/components/lesson/micro/registry';
 const MAX_TIMES_SHOWN = 3; // show each question at most 3 times in a row
 
 // ============================================================
-// Install Banner — shown once in lesson results
-// ============================================================
-
-function InstallBannerInline({ isDE }: { isDE: boolean }) {
-  const [show, setShow] = useState(false);
-
-  useEffect(() => {
-    try {
-      const alreadyShown = localStorage.getItem('install-prompt-shown') === 'true';
-      const isStandalone = window.matchMedia('(display-mode: standalone)').matches;
-      setShow(!alreadyShown && !isStandalone);
-    } catch {
-      // ignore
-    }
-  }, []);
-
-  if (!show) return null;
-
-  return (
-    <div
-      style={{
-        marginTop: 4,
-        padding: '12px 16px',
-        background: 'var(--bg-secondary)',
-        border: '0.5px solid var(--border)',
-        borderRadius: 10,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        fontSize: 13,
-      }}
-    >
-      <span style={{ color: 'var(--text-secondary)' }}>
-        📱 {isDE ? 'Als App speichern?' : 'Save as app?'}
-      </span>
-      <a
-        href="/install"
-        onClick={() => {
-          try {
-            localStorage.setItem('install-prompt-shown', 'true');
-          } catch {
-            // ignore
-          }
-        }}
-        style={{
-          fontWeight: 600,
-          color: 'var(--text-primary)',
-          textDecoration: 'none',
-        }}
-      >
-        {isDE ? "So geht's →" : 'How to →'}
-      </a>
-    </div>
-  );
-}
-
-// ============================================================
 // Slide model — one idea per screen
 // ============================================================
 
@@ -569,7 +512,11 @@ function LegacyLessonPage() {
   // Render
   // ---------------------------------------------------------------
   return (
-    <div className="h-dvh bg-[var(--bg)] flex flex-col overflow-hidden" onTouchStart={handleAudioUnlock}>
+    <div
+      className="h-dvh bg-[var(--bg)] flex flex-col overflow-hidden"
+      style={{ paddingTop: 'env(safe-area-inset-top)' }}
+      onTouchStart={handleAudioUnlock}
+    >
       {/* ---------- Top bar ---------- */}
       <div className="shrink-0 bg-[var(--duo-card)] border-b-2 border-[var(--duo-border)] px-4 py-3">
         <div className="max-w-2xl mx-auto flex items-center gap-3">
@@ -835,9 +782,6 @@ function LegacyLessonPage() {
                   </span>
                 </div>
               </div>
-
-              {/* Install Banner — show once after first lesson */}
-              <InstallBannerInline isDE={isDE} />
 
               <div className="flex gap-3">
                 <button

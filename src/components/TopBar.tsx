@@ -18,7 +18,10 @@ export default function TopBar({
   const { user, loading } = useAuth();
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-[var(--bg-card)] border-b-2 border-[var(--border)]">
+    <header
+      className="fixed top-0 left-0 right-0 z-50 bg-[var(--bg-card)] border-b-2 border-[var(--border)]"
+      style={{ paddingTop: 'env(safe-area-inset-top)' }}
+    >
       <div className="max-w-lg mx-auto flex items-center justify-between h-14 px-4">
         <div className="flex items-center gap-2 min-w-0">
           <span className="text-sm font-bold text-[var(--text-primary)] truncate max-w-[90px] sm:max-w-none">

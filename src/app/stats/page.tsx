@@ -46,7 +46,7 @@ export default function StatsPage() {
       style={{ background: 'var(--is-bg-primary)', color: 'var(--is-text-primary)' }}
     >
       <main className="flex-1 overflow-y-auto pb-24">
-        <div className="max-w-2xl mx-auto px-6 pt-10 flex flex-col gap-6">
+        <div className="max-w-2xl mx-auto px-6 pt-[max(2.5rem,env(safe-area-inset-top))] flex flex-col gap-6">
           <header>
             <p className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted uppercase tracking-wider">
               DEINE ENTWICKLUNG

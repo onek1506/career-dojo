@@ -45,7 +45,7 @@ export default function ProfilePage() {
       style={{ background: 'var(--is-bg-primary)', color: 'var(--is-text-primary)' }}
     >
       <main className="flex-1 overflow-y-auto pb-24">
-        <div className="max-w-2xl mx-auto px-6 pt-10 flex flex-col gap-8">
+        <div className="max-w-2xl mx-auto px-6 pt-[max(2.5rem,env(safe-area-inset-top))] flex flex-col gap-8">
           <IdentityHeader
             statusTitle={levelInfo.title}
             streakDays={state.streakDays}

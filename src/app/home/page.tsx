@@ -60,7 +60,7 @@ export default function HomePage() {
       style={{ background: 'var(--is-bg-primary)', color: 'var(--is-text-primary)' }}
     >
       <main className="flex-1 overflow-y-auto pb-24">
-        <div className="max-w-2xl mx-auto px-6 pt-12 flex flex-col gap-6">
+        <div className="max-w-2xl mx-auto px-6 pt-[max(3rem,env(safe-area-inset-top))] flex flex-col gap-6">
           <MarcusDailyMessage message={marcusMessage} />
 
           {showSessionCard ? (
