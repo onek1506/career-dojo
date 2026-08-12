@@ -16,6 +16,7 @@ export const k1BalanceSheetT1: MicroLessonData = {
   id: 'k1-acc-3-balance-sheet',
   module: MODULE,
   titleDe: 'Was der Laden besitzt',
+  topicTag: 'three-statements',
   nextPath: '/lesson/k1-acc-4-balance-sheet',
   slides: [
     {

@@ -17,6 +17,7 @@ export const k1ValWasIstWert: MicroLessonData = {
   id: 'k1-val-1-was-ist-wert',
   module: MODULE,
   titleDe: 'Was ist ein Unternehmen wert?',
+  topicTag: 'valuation-basics',
   nextPath: '/lesson/k1-val-2-ev-equity',
   slides: [
     {

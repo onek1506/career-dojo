@@ -17,6 +17,7 @@ export const k1WorkingCapital: MicroLessonData = {
   id: 'k1-acc-8-working-capital',
   module: MODULE,
   titleDe: 'Geld, das im Laden feststeckt',
+  topicTag: 'three-statements',
   nextPath: '/lesson/k1-val-1-was-ist-wert',
   slides: [
     {

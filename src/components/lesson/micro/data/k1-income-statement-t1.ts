@@ -15,6 +15,7 @@ export const k1IncomeStatementT1: MicroLessonData = {
   id: 'k1-acc-1-income-statement',
   module: MODULE,
   titleDe: 'Income Statement, Teil 1',
+  topicTag: 'three-statements',
   nextPath: '/lesson/k1-acc-2-income-statement',
   slides: [
     {

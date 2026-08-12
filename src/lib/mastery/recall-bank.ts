@@ -53,6 +53,25 @@ export const RECALL_BANK: Record<string, RecallContent> = {
       'Nicht Vollständigkeit, sondern Auswahl und Priorisierung — der Interviewer hat den Lebenslauf vor sich. Ein Anker-Satz, zwei bis drei Stationen mit rotem Faden zu IB, ein Schluss zum "Warum jetzt".',
     hint: 'Denk an: Auswahl statt Nacherzählung, roter Faden Richtung IB.',
   },
+  'valuation-basics': {
+    prompt: 'Wofür zahlt ein Käufer beim Kauf eines Unternehmens vor allem?',
+    modelAnswer:
+      'Für den künftigen Gewinn, den das Unternehmen erwarten lässt — nicht für das Inventar oder die Sachwerte. Ein Unternehmen ist so viel wert wie der Ertrag, den es in Zukunft bringt. Das ist das Fundament jeder Bewertung.',
+    hint: 'Denk an: Zukunft, nicht Inventar.',
+  },
+  'valuation-methods': {
+    prompt: 'Nenn die drei Wege, den Wert eines Unternehmens zu bestimmen.',
+    modelAnswer:
+      '1. Comparable Companies: wie ähnliche Firmen heute an der Börse bewertet sind. 2. Precedent Transactions: was bei früheren echten Übernahmen tatsächlich gezahlt wurde. 3. DCF: der künftige Gewinn wird geschätzt und auf heute zurückgerechnet.',
+    hint: 'Denk an: Vergleichbare heute, echte Deals gestern, eigene Rechnung für morgen.',
+  },
+  'accounting-advanced': {
+    prompt:
+      'Stock-Based Compensation von 10 steht in der GuV, kein Cash fließt ab. Wie wirkt sich das auf den Free Cash Flow aus, verglichen mit dem Net Income allein?',
+    modelAnswer:
+      'FCF liegt 10 höher als das Net Income allein vermuten lässt — SBC ist wie D&A ein Non-Cash-Aufwand und wird im operativen Cash Flow zurückaddiert. Ökonomisch bleibt sie trotzdem ein realer Aufwand: Sie verwässert die bestehenden Aktionäre über neue Aktien, auch wenn kein Geld abfließt.',
+    hint: 'Denk an: kein Geld fließt ab — wie bei Abschreibung, zurückaddieren.',
+  },
 };
 
 export function hasRecallContent(conceptTag: string): boolean {

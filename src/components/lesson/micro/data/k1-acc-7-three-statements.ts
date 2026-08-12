@@ -18,6 +18,7 @@ export const k1ThreeStatements: MicroLessonData = {
   id: 'k1-acc-7-three-statements',
   module: MODULE,
   titleDe: 'Der Groschen fällt',
+  topicTag: 'three-statements',
   nextPath: '/lesson/k1-acc-8-working-capital',
   slides: [
     {

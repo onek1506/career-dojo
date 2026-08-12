@@ -17,6 +17,7 @@ export const k1CashFlowT2: MicroLessonData = {
   id: 'k1-acc-6-cash-flow',
   module: MODULE,
   titleDe: 'Die drei Schubladen',
+  topicTag: 'three-statements',
   nextPath: '/lesson/k1-acc-7-three-statements',
   slides: [
     {

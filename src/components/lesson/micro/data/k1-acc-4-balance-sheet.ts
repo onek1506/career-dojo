@@ -17,6 +17,7 @@ export const k1BalanceSheetT2: MicroLessonData = {
   id: 'k1-acc-4-balance-sheet',
   module: MODULE,
   titleDe: 'Woher das Geld kam',
+  topicTag: 'three-statements',
   nextPath: '/lesson/k1-acc-5-cash-flow',
   slides: [
     {

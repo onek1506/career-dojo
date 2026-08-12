@@ -17,6 +17,7 @@ export const k1CashFlowT1: MicroLessonData = {
   id: 'k1-acc-5-cash-flow',
   module: MODULE,
   titleDe: 'Gewinn ist nicht Geld',
+  topicTag: 'three-statements',
   nextPath: '/lesson/k1-acc-6-cash-flow',
   slides: [
     {

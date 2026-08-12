@@ -18,6 +18,7 @@ export const k1ValMethoden: MicroLessonData = {
   id: 'k1-val-4-methoden',
   module: MODULE,
   titleDe: 'Drei Wege zum Wert',
+  topicTag: 'valuation-methods',
   nextPath: '/lesson/k1-soft-1-why-ib',
   slides: [
     {

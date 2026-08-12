@@ -17,6 +17,7 @@ export const k1SoftSpringWeek: MicroLessonData = {
   id: 'k1-soft-3-spring-week',
   module: MODULE,
   titleDe: 'Wie eine Spring Week wirklich abläuft',
+  topicTag: 'fit',
   nextPath: '/lesson/k1-bridge-16-ausblick',
   slides: [
     {

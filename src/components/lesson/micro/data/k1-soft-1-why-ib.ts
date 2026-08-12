@@ -16,6 +16,7 @@ export const k1SoftWhyIb: MicroLessonData = {
   id: 'k1-soft-1-why-ib',
   module: MODULE,
   titleDe: 'Warum Investment Banking?',
+  topicTag: 'fit',
   nextPath: '/lesson/k1-soft-2-why-bank-why-you',
   slides: [
     {

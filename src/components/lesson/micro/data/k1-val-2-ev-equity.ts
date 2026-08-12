@@ -18,6 +18,7 @@ export const k1EvEquityT1: MicroLessonData = {
   id: 'k1-val-2-ev-equity',
   module: MODULE,
   titleDe: 'Ein Laden, zwei Preisschilder',
+  topicTag: 'ev-equity',
   nextPath: '/lesson/k1-val-3-ev-equity',
   slides: [
     {

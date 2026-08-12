@@ -16,6 +16,7 @@ export const k1SoftWhyBankWhyYou: MicroLessonData = {
   id: 'k1-soft-2-why-bank-why-you',
   module: MODULE,
   titleDe: 'Warum diese Bank, warum du?',
+  topicTag: 'fit',
   nextPath: '/lesson/k1-soft-3-spring-week',
   slides: [
     {

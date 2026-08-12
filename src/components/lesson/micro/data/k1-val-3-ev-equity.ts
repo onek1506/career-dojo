@@ -16,6 +16,7 @@ export const k1EvEquityT2: MicroLessonData = {
   id: 'k1-val-3-ev-equity',
   module: MODULE,
   titleDe: 'Die Brücke',
+  topicTag: 'ev-equity',
   nextPath: '/lesson/k1-val-4-methoden',
   slides: [
     {
