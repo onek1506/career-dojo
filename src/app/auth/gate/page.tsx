@@ -12,11 +12,18 @@ function GateContent() {
   const params = useSearchParams();
   const next = params.get('next') || '/course';
   const fromLessonGate = params.get('reason') === 'gate';
-  const { user, loading: authLoading, signInWithEmail, supabaseConfigured } = useAuth();
+  const { user, loading: authLoading, signInWithEmail, verifyEmailOtp, supabaseConfigured } = useAuth();
 
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [error, setError] = useState('');
+
+  // Fallback for when the mail link itself doesn't work (e.g. a mail
+  // security gateway pre-visited and consumed it before the user could
+  // click it) — the same email also carries a 6-digit code to type in.
+  const [code, setCode] = useState('');
+  const [codeStatus, setCodeStatus] = useState<'idle' | 'checking' | 'error'>('idle');
+  const [codeError, setCodeError] = useState('');
 
   // Already logged in (e.g. reached this route by mistake, or a stale link) — nothing to do here.
   useEffect(() => {
@@ -46,6 +53,24 @@ function GateContent() {
     setStatus('sent');
   };
 
+  const handleCodeSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = code.trim();
+    if (!trimmed) {
+      setCodeError('Bitte den Code aus der E-Mail eingeben.');
+      return;
+    }
+    setCodeStatus('checking');
+    setCodeError('');
+    const result = await verifyEmailOtp(email.trim(), trimmed);
+    if (result.error) {
+      setCodeError('Code stimmt nicht oder ist abgelaufen. Neuen Link/Code anfordern.');
+      setCodeStatus('error');
+      return;
+    }
+    router.push(`/auth/callback?next=${encodeURIComponent(next)}`);
+  };
+
   return (
     <div
       className="min-h-screen flex flex-col"
@@ -70,11 +95,49 @@ function GateContent() {
           </div>
 
           {status === 'sent' ? (
-            <div className="rounded-lg border p-4" style={{ borderColor: 'var(--is-bg-border)', background: 'var(--is-bg-secondary)' }}>
-              <p className="font-[family-name:var(--font-is-sans)] text-sm text-is-text-primary">
-                Link verschickt an <span className="text-is-accent">{email.trim()}</span>. Öffne
-                ihn auf diesem Gerät, dann geht's direkt weiter.
-              </p>
+            <div className="flex flex-col gap-4">
+              <div className="rounded-lg border p-4" style={{ borderColor: 'var(--is-bg-border)', background: 'var(--is-bg-secondary)' }}>
+                <p className="font-[family-name:var(--font-is-sans)] text-sm text-is-text-primary">
+                  Link verschickt an <span className="text-is-accent">{email.trim()}</span>. Öffne
+                  ihn auf diesem Gerät, dann geht's direkt weiter.
+                </p>
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <p className="font-[family-name:var(--font-is-sans)] text-xs text-is-text-muted">
+                  Link kommt nicht an oder meldet "abgelaufen"? Manche Uni-/Firmen-Postfächer
+                  öffnen Links automatisch zum Scannen und verbrauchen ihn dabei. Trag stattdessen
+                  den 6-stelligen Code aus derselben E-Mail ein.
+                </p>
+                <form onSubmit={handleCodeSubmit} className="flex flex-col gap-3">
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    value={code}
+                    onChange={(e) => {
+                      setCode(e.target.value);
+                      if (codeError) setCodeError('');
+                    }}
+                    placeholder="123456"
+                    disabled={codeStatus === 'checking'}
+                    className="w-full px-4 py-3 rounded-lg border font-[family-name:var(--font-is-mono)] text-sm bg-transparent outline-none disabled:opacity-50 tracking-widest"
+                    style={{ borderColor: 'var(--is-bg-border)', color: 'var(--is-text-primary)' }}
+                  />
+                  {codeError && (
+                    <p className="font-[family-name:var(--font-is-sans)] text-xs" style={{ color: 'var(--is-error)' }}>
+                      {codeError}
+                    </p>
+                  )}
+                  <button
+                    type="submit"
+                    disabled={codeStatus === 'checking'}
+                    className="w-full py-3 rounded-lg font-[family-name:var(--font-is-sans)] text-sm font-medium transition disabled:opacity-50"
+                    style={{ background: 'transparent', color: 'var(--is-text-primary)', border: '1px solid var(--is-bg-border)' }}
+                  >
+                    {codeStatus === 'checking' ? 'Wird geprüft …' : 'Code bestätigen'}
+                  </button>
+                </form>
+              </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="flex flex-col gap-3">
