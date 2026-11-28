@@ -11,6 +11,7 @@ import MarcusTestimonials from '@/components/profile/MarcusTestimonials';
 import InterviewDateEditor from '@/components/profile/InterviewDateEditor';
 import SettingsSection from '@/components/profile/SettingsSection';
 import AccountSection from '@/components/profile/AccountSection';
+import DataSection from '@/components/profile/DataSection';
 
 export default function ProfilePage() {
   const [state, setState] = useState<UserState | null>(null);
@@ -56,6 +57,7 @@ export default function ProfilePage() {
           <InterviewDateEditor currentDate={state.interviewDate} onSave={handleInterviewDate} />
           <AccountSection />
           <SettingsSection />
+          <DataSection />
         </div>
       </main>
       <BottomNav />
