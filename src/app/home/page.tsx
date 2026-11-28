@@ -15,6 +15,7 @@ import BottomNav from '@/components/home/BottomNav';
 import MarcusDailyMessage from '@/components/home/MarcusDailyMessage';
 import NextLessonCard from '@/components/home/NextLessonCard';
 import TodaySessionCard from '@/components/home/TodaySessionCard';
+import ReadinessTeaser from '@/components/home/ReadinessTeaser';
 import StreakBar from '@/components/home/StreakBar';
 import InterviewCountdown from '@/components/home/InterviewCountdown';
 
@@ -70,6 +71,8 @@ export default function HomePage() {
           ) : (
             <AllLessonsCompleteCard />
           )}
+
+          {showSessionCard && <ReadinessTeaser />}
 
           <StreakBar days={state.streakDays} status={streakStatus} targetDays={30} />
 

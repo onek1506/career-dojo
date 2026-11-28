@@ -2,27 +2,19 @@
 
 import { useEffect, useState } from 'react';
 import { getUserState, getNextLevelXp, type UserState } from '@/lib/home/user-state';
-import {
-  LEVEL_LABELS,
-  getTopicPerformance,
-  getXpByLesson,
-  type TopicPerformance,
-  type XpEntry,
-} from '@/lib/stats/stats-utils';
+import { LEVEL_LABELS, getXpByLesson, type XpEntry } from '@/lib/stats/stats-utils';
 import BottomNav from '@/components/home/BottomNav';
 import SkillLevelCard from '@/components/stats/SkillLevelCard';
 import TotalStatsRow from '@/components/stats/TotalStatsRow';
-import StrengthsWeaknessMatrix from '@/components/stats/StrengthsWeaknessMatrix';
+import ReadinessMirror from '@/components/stats/ReadinessMirror';
 import XpProgressCard from '@/components/stats/XpProgressCard';
 
 export default function StatsPage() {
   const [state, setState] = useState<UserState | null>(null);
-  const [topicPerf, setTopicPerf] = useState<TopicPerformance[]>([]);
   const [xpHistory, setXpHistory] = useState<XpEntry[]>([]);
 
   useEffect(() => {
     setState(getUserState());
-    setTopicPerf(getTopicPerformance());
     setXpHistory(getXpByLesson());
   }, []);
 
@@ -70,7 +62,7 @@ export default function StatsPage() {
             totalXp={state.totalXp}
           />
 
-          <StrengthsWeaknessMatrix topics={topicPerf} />
+          <ReadinessMirror />
 
           <XpProgressCard history={xpHistory} />
         </div>
