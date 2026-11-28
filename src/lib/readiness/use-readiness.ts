@@ -9,11 +9,18 @@ import { getWeakAreas } from '@/lib/weak-areas';
 import { getDaysUntilInterview } from '@/lib/home/user-state';
 import { getMasteryStages } from '@/lib/mastery/engine';
 import { computeReadiness, type Readiness } from './readiness';
+import { BELTS, readHighestBelt, resolveBelt, writeHighestBelt, type BeltProgress } from './belts';
 
 export type ReadinessState =
   | { status: 'loading' }
   | { status: 'unavailable' } // k4 or no category yet
-  | { status: 'ready'; readiness: Readiness; signedIn: boolean; daysUntilInterview: number | null };
+  | {
+      status: 'ready';
+      readiness: Readiness;
+      belt: BeltProgress;
+      signedIn: boolean;
+      daysUntilInterview: number | null;
+    };
 
 /** Readiness for the learner's own category tree, from local stats plus cloud mastery when signed in. */
 export function useReadiness(): ReadinessState {
@@ -41,10 +48,15 @@ export function useReadiness(): ReadinessState {
         accuracy: getWeakAreas(),
         masteryStage,
       });
+      const highest = readHighestBelt();
+      const belt = resolveBelt(readiness.overall, highest);
+      const reached = BELTS.indexOf(belt.belt);
+      if (reached > highest) writeHighestBelt(reached);
       if (!cancelled) {
         setState({
           status: 'ready',
           readiness,
+          belt,
           signedIn: Boolean(user),
           daysUntilInterview: getDaysUntilInterview(profile.interviewDate),
         });

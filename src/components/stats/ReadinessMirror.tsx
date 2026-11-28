@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { useReadiness } from '@/lib/readiness/use-readiness';
 import { READINESS_FORMULA, type ReadinessState as TopicState } from '@/lib/readiness/readiness';
+import BeltStrip from './BeltStrip';
+import ShareProgressButton from './ShareProgressButton';
 
 const mono = 'font-[family-name:var(--font-is-mono)]';
 const serif = 'font-[family-name:var(--font-is-serif)]';
@@ -24,8 +26,9 @@ function verdict(overall: number): string {
 export default function ReadinessMirror() {
   const state = useReadiness();
   if (state.status !== 'ready') return null;
-  const { readiness, signedIn, daysUntilInterview } = state;
+  const { readiness, belt, signedIn, daysUntilInterview } = state;
   const focus = readiness.focus;
+  const shareText = `Ich trainiere bei Career Dojo für Finance-Interviews: ${belt.belt.name}, Interview-Readiness ${readiness.overall} von 100.`;
 
   return (
     <section className="bg-is-bg-secondary border border-is-bg-border rounded-xl p-6 flex flex-col gap-6">
@@ -36,6 +39,18 @@ export default function ReadinessMirror() {
           <span className={`${mono} text-sm text-is-text-muted`}>von 100</span>
         </div>
         <p className={`${sans} text-sm text-is-text-secondary`}>{verdict(readiness.overall)}</p>
+        <div className="flex items-center gap-3 pt-2">
+          <BeltStrip belt={belt.belt} />
+          <span className={`${sans} text-sm font-semibold`}>{belt.belt.name}</span>
+          {belt.promoted && (
+            <span className={`${mono} text-[11px] uppercase tracking-wider text-is-gold`}>Neu erreicht</span>
+          )}
+        </div>
+        {belt.next && (
+          <p className={`${mono} text-xs text-is-text-muted`}>
+            {belt.next.name} ab {belt.next.minScore} Punkten. Einmal erreicht, bleibt ein Gürtel deiner.
+          </p>
+        )}
         {daysUntilInterview !== null && (
           <p className={`${mono} text-xs text-is-text-muted`}>
             Noch {daysUntilInterview} {daysUntilInterview === 1 ? 'Tag' : 'Tage'} bis zu deinem Interview.
@@ -74,6 +89,8 @@ export default function ReadinessMirror() {
           </li>
         ))}
       </ul>
+
+      {readiness.overall > 0 && <ShareProgressButton text={shareText} />}
 
       <p className={`${sans} text-xs text-is-text-muted leading-relaxed`}>
         {READINESS_FORMULA}
