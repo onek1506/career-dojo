@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LANDING } from '@/components/landing/content';
+import { SiteFooter, SiteHeader } from '@/components/site/SiteChrome';
 
 export const metadata: Metadata = {
   title: { absolute: 'Career Dojo · Interview-Vorbereitung für Investment Banking' },
@@ -32,15 +33,7 @@ export default function LandingPage() {
     <div className="min-h-screen flex flex-col bg-is-bg-primary text-is-text-primary">
       <script dangerouslySetInnerHTML={{ __html: ROUTING_SCRIPT }} />
 
-      <header className="w-full max-w-3xl mx-auto px-4 sm:px-6 pt-[max(1.5rem,env(safe-area-inset-top))] flex items-center justify-between">
-        <span className={`${serif} text-xl`}>Career Dojo</span>
-        <Link
-          href="/auth/gate"
-          className={`${mono} text-xs uppercase tracking-wider text-is-text-secondary hover:text-is-text-primary transition-colors min-h-[44px] flex items-center`}
-        >
-          Anmelden
-        </Link>
-      </header>
+      <SiteHeader />
 
       <main className="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6">
         {/* Hero */}
@@ -134,17 +127,7 @@ export default function LandingPage() {
         </section>
       </main>
 
-      <footer className="w-full max-w-3xl mx-auto px-4 sm:px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-8 border-t border-is-bg-border flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between">
-        <p className={`${sans} text-xs text-is-text-muted max-w-md`}>{footer.note}</p>
-        <nav className={`${mono} text-xs uppercase tracking-wider flex gap-6 text-is-text-secondary`}>
-          <Link href="/glossary" className="hover:text-is-text-primary min-h-[44px] flex items-center">
-            Glossar
-          </Link>
-          <Link href="/auth/gate" className="hover:text-is-text-primary min-h-[44px] flex items-center">
-            Anmelden
-          </Link>
-        </nav>
-      </footer>
+      <SiteFooter note={footer.note} />
     </div>
   );
 }
