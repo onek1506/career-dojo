@@ -74,10 +74,11 @@ export function getDaysUntilInterview(interviewDate: string | null): number | nu
   return Math.max(0, Math.ceil(diff / (1000 * 60 * 60 * 24)));
 }
 
-export type StreakStatus = 'active' | 'at_risk' | 'broken';
+// 'none' = never active yet (new learner): nothing was broken, so no warning.
+export type StreakStatus = 'none' | 'active' | 'at_risk' | 'broken';
 
 export function getStreakStatus(lastActiveDate: string | null): StreakStatus {
-  if (!lastActiveDate) return 'broken';
+  if (!lastActiveDate) return 'none';
   const daysSince = Math.floor(
     (Date.now() - new Date(lastActiveDate).getTime()) / (1000 * 60 * 60 * 24)
   );

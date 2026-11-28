@@ -14,10 +14,12 @@ export default function StreakBar({ days, status, targetDays = 30 }: StreakBarPr
 
   const footnote =
     status === 'at_risk'
-      ? { text: 'Heute noch keine Lektion.', color: 'text-is-error' }
+      ? { text: 'Heute noch offen. Eine Lektion hält deine Serie.', color: 'text-is-accent' }
       : status === 'broken'
-        ? { text: 'Streak unterbrochen. Heute neu starten.', color: 'text-is-error' }
-        : { text: 'Weiter so.', color: 'text-is-text-muted' };
+        ? { text: 'Serie unterbrochen. Mit einer Lektion heute startest du neu.', color: 'text-is-text-secondary' }
+        : status === 'none'
+          ? { text: 'Eine Lektion heute startet deine Serie.', color: 'text-is-text-muted' }
+          : { text: 'Weiter so.', color: 'text-is-text-muted' };
 
   return (
     <section className="bg-is-bg-secondary border border-is-bg-border rounded-xl p-5 flex flex-col gap-3">

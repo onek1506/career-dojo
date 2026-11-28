@@ -31,7 +31,7 @@ export function getMarcusDailyMessage(ctx: MessageContext): string {
   }
 
   if (streakStatus === 'broken') {
-    return `${daysUntilInterview} Tage bis zum Interview. Streak unterbrochen. Heute wiedereinstieg — morgen läuft er wieder.`;
+    return `${daysUntilInterview} Tage bis zum Interview. Streak unterbrochen. Heute Wiedereinstieg — morgen läuft er wieder.`;
   }
   if (streakStatus === 'at_risk') {
     return `Heute noch keine Lektion. ${daysUntilInterview} Tage Zeit. Streak schützen.`;
