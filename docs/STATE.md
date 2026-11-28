@@ -18,9 +18,15 @@ Merge-Reihenfolge = Liste von oben nach unten. Jeder Branch baut auf dem vorheri
 6. `claude/chore-guardrails` — Inhaltsprüfung (`npm run check:content`), Vitest (`npm test`), GitHub-CI, Lint-Basis.
    CI auf GitHub grün.
 7. `claude/feat-landing` — öffentliche Landingpage bei `/`, Metadaten, robots.txt, sitemap.xml, Manifest-Farben.
+8. `claude/feat-home-session-card` — Home-Karte zeigt echte Fälligkeiten (`useTodaySession`, geteilt mit `/session`).
+9. `claude/fix-streak-first-day` — kein „Streak unterbrochen" für neue Nutzer, ruhigere Streak-Texte.
+10. `claude/feat-glossary-seo` — serverseitiges Glossar + eine Seite pro Begriff (125), Sitemap mit 127 URLs.
+11. `claude/docs-feature-inventory` — `docs/feature-inventory.md`: ~26.000 Zeilen Altlast, **wartet auf Löschfreigabe**.
+12. `claude/feat-readiness` — Interview-Readiness-Spiegel (Etappe 3) auf `/stats` + Zeile auf `/home`; ersetzt die
+    Stärken/Schwächen-Matrix, die für aktuelle Lektionen nie Daten bekam.
 
-Am einfachsten: Branch 1 sofort mergen. Danach Branch 7 (enthält 2–6) in einem Schritt, sobald der Code-Login
-mit echter Mail getestet ist.
+Am einfachsten: Branch 1 sofort mergen. Danach den jeweils letzten Branch der Kette (enthält alle davor) in einem
+Schritt, sobald der Code-Login mit echter Mail getestet ist.
 
 ## Offene Aktionen für den Nutzer
 - Supabase-Dashboard: Mail-Template und Redirect-URLs laut `docs/supabase-email-template.md`.
@@ -50,11 +56,10 @@ mit echter Mail getestet ist.
 - RLS aktiv auf allen 4 Tabellen; Supabase Security Advisor einmal im Dashboard laufen lassen.
 
 ## Nächste Schritte
-1. Home-Karte „Deine heutige Session" zeigt echte Anzahl fälliger Wiederholungen.
-2. Glossar serverseitig und SEO-fähig.
-3. Feature-Inventur und Aufräumen der Altlasten.
-4. Etappe 3: Interview-Readiness-Spiegel.
-5. Bindung: Dojo-Gürtel, Streak-Freeze, Erinnerungen, Einladen/Challenge (siehe ROADMAP.md).
+1. Bindung: Dojo-Gürtel (aus Readiness, steigt nur), Teilen-Funktion; später Streak-Freeze, Erinnerungen, Challenge.
+2. Altlasten löschen (nach Freigabe, siehe `docs/feature-inventory.md`), danach `/lesson/[id]` verschlanken.
+3. Stilguide Deutsch + Musterlektionen (Floskeln wie „Aber das hat Zeit." ersetzen).
+4. CLAUDE.md: Befehle `npm test` und `npm run check:content` ergänzen (am Session-Ende).
 
 ## Entscheidungen
 - Projekt liegt unter `C:\dev\career-dojo`. Vorerst keine Monetarisierung, öffentlich und kostenlos.
