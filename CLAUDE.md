@@ -1,54 +1,37 @@
 @AGENTS.md
 
-# Projekt-Regeln & Workflow
+# Career-Dojo — Arbeitsregeln
 
-## 1. Sicherheit (Strikte Einschränkungen)
-Du hast weitreichende Rechte, aber folgende Aktionen sind **ohne explizite Bestätigung** untersagt:
-- **Löschen:** `rm`, `rmdir` oder das Überschreiben von Dateien durch Umleitungen (`>`).
-- **Git:** `git commit`, `git push`, `git merge`. (Status-Abfragen und Diff sind erlaubt).
-- **Infrastruktur:** Änderungen an `.env`, `.gitignore` oder Systemkonfigurationen.
+Duolingo-artige Interview-Vorbereitung (aktuell: Investment Banking). Next.js 16 (Turbopack), Supabase, Vercel.
+Chat auf Deutsch; Code, Kommentare und Commit-Messages auf Englisch.
 
-## 2. Der Team-Workflow (Git & Todos)
-Ausnahme von den Sicherheitsregeln: Für diesen Workflow bist du autorisiert, Git-Befehle eigenständig auszuführen. Beachte, dass dieses Projekt plattformübergreifend (Windows & WSL/Linux) entwickelt wird.
+Sessionstart: `docs/STATE.md` lesen. Sessionende: aktualisieren. Plan und Reihenfolge: `docs/ROADMAP.md`.
 
-Wenn ich sage "Setz dich an die Todos" oder ähnlich, folge exakt diesem Ablauf:
+## Standing Rules
+- Kein Agenten-Fanout, kein Workflow-Tool. Alles im Main-Loop (ein Multi-Agent-Lauf hat ~2,5 Mio Token verbrannt). Subagents nur auf ausdrückliche Anweisung.
+- Nach jeder Änderung im echten Browser-Preview verifizieren, nie nur tsc/Build/HTTP 200. Vorher bestätigen, welche Registry tatsächlich rendert (siehe Karte).
+- Design-Tokens exakt: #0A0A0B / #F5F5F0 / #FF6B00 / #D4AF37. Schriften: Instrument Serif / JetBrains Mono / Inter. Keine Icons in neuer UI. Tokens liegen in `src/app/globals.css` (`--is-*`).
+- Git: Branch von master, chirurgische Änderungen, Branch pushen, **Merge nach master nur nach ausdrücklichem „merge das"**. Neue Aufgaben dürfen auf dem Branch der vorherigen aufbauen.
+- Löschen/Überschreiben (auch getrackte Dateien entfernen) sowie Änderungen an `.env*`, `.gitignore`, Infrastruktur nur nach Bestätigung.
+- Keine Secrets in Chat, Code oder Commits. `.env.local` bleibt lokal.
 
-1. **System-Agnostischer Sync:** Führe `git checkout master` und anschließend `git pull` aus. Verwende immer die nativen Git-Befehle des aktuellen Terminals.
-2. **Abwarten bei Fehlern:** Wenn Git einen Fehler wirft, versuche NICHT, das Projekt anderweitig zu lesen. Brich ab und präsentiere mir den exakten Fehler.
-3. **Aufgabe wählen (Strict Lock Rule):** Lies die `TODO.md`. 
-   - Wähle **NUR** die oberste Aufgabe, die den Status `[ ]` (Offen) hat UND entweder das Tag `@Claude` trägt oder noch keinem zugewiesen ist.
-   - **Rühre NIEMALS Aufgaben an, die auf `[~]` (In Arbeit) oder `[x]` (Erledigt) stehen.** 4. **Lock (Zuweisung & Status):** Trage `@Claude` hinter der gewählten Aufgabe ein und ändere das Symbol von `[ ]` auf `[~]`. 
-5. **Push Lock:** Führe aus: `git add TODO.md`, gefolgt von `git commit -m "chore: Claude locked task"` und `git push`.
-6. **Branch erstellen:** Erstelle einen neuen Zweig für deine Arbeit: `git checkout -b claude/feat-[kurzer-task-name]`
-7. **Bearbeiten:** Erledige die Aufgabe im Code. Fokussiere dich ausschließlich auf diese eine Funktionalität.
-8. **Abschluss & Push (Feature-Branch):** Ändere das Symbol in der `TODO.md` auf `[x]`. Führe aus: `git add .`, danach `git commit -m "feat: completed task"` und pushe den Branch mit `git push -u origin HEAD`.
-9. **Review:** Warte auf mein Feedback oder meinen Test.
-10. **Merge (NUR auf Bestätigung):** Wenn ich explizit sage "Sieht gut aus, merge das" oder ähnlich, führe aus: `git checkout master`, dann `git pull` (um Konflikte zu vermeiden), dann `git merge claude/feat-[kurzer-task-name]` und abschließend `git push`.
+## Karte
+- Lektionen: Daten in `src/components/lesson/micro/data/<id>.ts`. Gerendert wird NUR über `src/components/lesson/micro/registry.ts` (`/lesson/[id]`). `src/lib/home/lesson-registry.ts`, `src/lib/course/course-utils.ts` u.a. sind Metadaten für Navigation/Skill-Tree.
+- K1/K2/K3 = Niveaus (Einstiegskategorien), K4 = nur Orientierung ohne Lektionsbaum. IDs: `k1-…`, `k2-…`, `k3-…`.
+- Langzeit-Layer: `src/lib/mastery/` (`config.ts` = einzige Stelle für Intervalle/Mix; `engine.ts`, `session.ts`, `recall-bank.ts`). Ohne `topicTag` an der Lektion (oder `conceptTag` je Frage) wird nichts getrackt. Ohne Eintrag in `recall-bank.ts` wird ein fälliges Konzept in der Session übersprungen.
+- Auth/Supabase: `src/lib/supabase/` (AuthProvider, Client), Seiten in `src/app/auth/`. Schema in `supabase/migrations/` (Änderung = neue nummerierte Datei). RLS ist auf jeder Tabelle Pflicht.
+- Onboarding: `src/components/onboarding/`, Profil: `src/lib/onboarding/profile.ts`.
+- Legacy (vor Nutzung prüfen, ob noch aktiv): `src/data/{ib,consulting,pe,vc}-content.ts`, `src/data/tracks.ts`, `/solve`, `/quiz`, `/review`.
 
-## 3. Technischer Standard & Architektur
-- **Erweiterbarkeit (Modularity):** Schreibe modularen, stark entkoppelten Code. Baue Funktionen und Klassen so auf, dass neue Features in Zukunft hinzugefügt werden können, ohne die bestehende Kernlogik umbauen zu müssen (Open/Closed-Prinzip). 
-- **Trennung der Zuständigkeiten:** Trenne Datenverarbeitung/Logik immer sauber von der Benutzeroberfläche (UI).
-- **Clean Code:** Bevorzuge modernen, lesbaren Code. Vermeide Codeduplikate (DRY - Don't Repeat Yourself).
-- **Sprache im Code:** Schreibe ALLE Code-Kommentare, Variablen, Funktionsnamen und Commit-Messages ausschließlich auf **Englisch**. (Unsere Konversation im Chat bleibt auf Deutsch).
-- **Fehlerbehandlung:** Wenn ein Befehl fehlschlägt, analysiere den Error-Log selbstständig und versuche, das Problem zu beheben, bevor du mich fragst.
+## Token-Hygiene
+- Große Dateien nie komplett lesen, sondern Grep/Zeilenbereich: `src/data/ib-content.ts` (5k Zeilen), `consulting-content.ts`, `glossary.ts`, `src/app/lesson/[id]/page.tsx`.
+- Lange Ausgaben kürzen (`| tail`). Screenshots nur zur finalen Abnahme, sonst Seitentext/read_page.
+- CLAUDE.md nicht mitten in einer Session ändern.
 
-## 4. Workflow: Neue Todos hinzufügen
-Wenn ich sage "Füge die folgende Todo ein: [Beschreibung]" oder ähnlich, folge diesem Ablauf:
+## Befehle
+- Dev: Preview-Config `career-dojo` (Port 3000). `npm run typecheck`, `npm run lint`, `npm run format -- <dateien>`.
+- Next 16 hat Breaking Changes: bei unbekannten APIs gezielt das passende Kapitel in `node_modules/next/dist/docs/` lesen.
 
-1. **Sync:** Führe `git checkout master` und `git pull` aus.
-2. **Doubletten-Check:** Lies die `TODO.md` und prüfe, ob bereits eine Aufgabe mit einer sehr ähnlichen Beschreibung existiert.
-   - **Falls ja:** Nenne mir die existierende Aufgabe und frage explizit nach.
-   - **Falls nein:** Fahre fort.
-3. **Einfügen:** Füge die neue Aufgabe am Ende des passenden Abschnitts ein (Format: `- [ ] [Beschreibung]`).
-4. **Sync & Push:** Führe `git add TODO.md`, `git commit -m "chore: add new todo: [Beschreibung]"` und `git push` aus.
-5. **Bestätigung:** Gib mir eine kurze Rückmeldung.
-
-## 5. Allgemeiner Feature-Workflow (Direkte Anweisungen)
-Ausnahme von den Sicherheitsregeln bezüglich Git. Wenn ich dir eine direkte Anweisung gebe, etwas zu bauen (z.B. "Baue Feature X ein" oder "Passe das Layout an"), ohne den Todo-Workflow zu triggern, nutze diesen Ablauf:
-
-1. **Sync:** Führe `git checkout master` und `git pull` aus.
-2. **Branch erstellen:** Erstelle einen aussagekräftigen neuen Zweig: `git checkout -b claude/feat-[feature-name]`
-3. **Bearbeiten:** Implementiere die gewünschte Änderung im Code.
-4. **Push (Feature-Branch):** Führe `git add .`, gefolgt von `git commit -m "feat/fix: [kurze Beschreibung]"` und `git push -u origin HEAD` aus.
-5. **Review:** Präsentiere mir die Änderungen und warte auf mein Feedback.
-6. **Merge (NUR auf Bestätigung):** Nach meiner expliziten Freigabe zum Mergen, führe aus: `git checkout master`, danach `git pull`, `git merge claude/feat-[feature-name]` und schließlich `git push`.
+## Weiteres
+- „Wo ändere ich was?": `docs/EDITING.md`.
+- Alter Todo-Lock-Workflow (TODO.md): `docs/archive/CLAUDE.old.md`, nur auf Zuruf „Setz dich an die Todos".
