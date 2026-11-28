@@ -116,7 +116,7 @@ Net Income (Überschuss)    20`,
       doneLabel: 'Lektion 03 abgeschlossen.',
       marcus: {
         subject: 'Re: GuV komplett',
-        body: 'Die erste große Hürde ist geschafft: Du kennst die ganze GuV, von 100 € Umsatz bis 20 € Net Income. Als Nächstes wechseln wir den Bericht und schauen, was dein Laden eigentlich besitzt. Immer noch derselbe Kaffeeladen. Aber das hat Zeit.',
+        body: 'Die erste große Hürde ist geschafft: Du kennst die ganze GuV, von 100 € Umsatz bis 20 € Net Income. Als Nächstes wechseln wir den Bericht und schauen, was dein Laden eigentlich besitzt. Immer noch derselbe Kaffeeladen.',
       },
       next: { title: 'Lektion 04: Balance Sheet, Teil 1', meta: '8 Min · +30 XP' },
     },

@@ -53,7 +53,7 @@ export const k1EvEquityT2: MicroLessonData = {
       correctIndex: 0,
       solution: 'Enterprise Value = Equity + Schulden − Cash = 500 + 200 − 20 = 680.',
       marcusCorrect: 'Genau — plus Schulden, minus Cash. Die Brücke sitzt.',
-      marcusWrong: 'Fast — Schulden kommen dazu, Cash geht weg: 500 + 200 − 20. Schau nochmal, du hast es gleich.',
+      marcusWrong: 'Schulden kommen dazu, Cash geht weg: 500 + 200 − 20.',
     },
     {
       kind: 'concept',
@@ -91,7 +91,7 @@ export const k1EvEquityT2: MicroLessonData = {
       correctIndex: 0,
       solution: 'Vor Zinsen (EBIT) gehört zum Enterprise Value, nach Zinsen (Net Income) zum Equity Value — EV mit Net Income mischt beide Welten.',
       marcusCorrect: 'Stark. Enterprise Value oben, Net Income unten — das mischt zwei Welten. Genau die Falle.',
-      marcusWrong: 'Fast — vor Zinsen gehört zum Enterprise Value, nach Zinsen zum Equity Value. Gesucht ist das Paar, das diese Regel bricht. Schau nochmal, du hast es gleich.',
+      marcusWrong: 'Vor Zinsen gehört zum Enterprise Value, nach Zinsen zum Equity Value. Gesucht ist das Paar, das diese Regel bricht.',
     },
     {
       kind: 'concept',
@@ -106,7 +106,7 @@ export const k1EvEquityT2: MicroLessonData = {
       doneLabel: 'Lektion 11 abgeschlossen.',
       marcus: {
         subject: 'Re: Die Brücke steht',
-        body: 'Jetzt kennst du die Brücke: Enterprise Value = Equity Value + Schulden − Cash. Und du weißt, welche Kennzahlen zu welchem Wert gehören — vor Zinsen zum Enterprise Value, nach Zinsen zum Equity Value. Als Nächstes schauen wir uns die drei Wege an, einen konkreten Wert zu berechnen. Aber das hat Zeit.',
+        body: 'Jetzt kennst du die Brücke: Enterprise Value = Equity Value + Schulden − Cash. Und du weißt, welche Kennzahlen zu welchem Wert gehören — vor Zinsen zum Enterprise Value, nach Zinsen zum Equity Value. Als Nächstes schauen wir uns die drei Wege an, einen konkreten Wert zu berechnen.',
       },
       next: { title: 'Die drei Wege, einen Wert zu berechnen', meta: '7 Min · +30 XP' },
     },

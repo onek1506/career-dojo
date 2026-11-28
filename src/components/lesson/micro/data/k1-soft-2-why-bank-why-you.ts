@@ -50,7 +50,7 @@ export const k1SoftWhyBankWhyYou: MicroLessonData = {
       correctIndex: 0,
       solution: 'Ein konkretes Detail — ein Deal oder ein Team — zeigt echte Vorbereitung.',
       marcusCorrect: 'Genau. Konkretes Wissen zeigt echtes Interesse.',
-      marcusWrong: 'Fast — Superlative kann jeder sagen, ein konkretes Detail zeigt echte Vorbereitung. Schau nochmal, du hast es gleich.',
+      marcusWrong: 'Superlative kann jeder sagen, ein konkretes Detail zeigt echte Vorbereitung.',
     },
     {
       kind: 'concept',
@@ -73,7 +73,7 @@ export const k1SoftWhyBankWhyYou: MicroLessonData = {
       correctIndex: 0,
       solution: 'Ein kurzes konkretes Beispiel belegt die Aussage — eine Behauptung allein nicht.',
       marcusCorrect: 'Richtig. Ein Beispiel überzeugt, eine Behauptung nicht.',
-      marcusWrong: 'Fast — behaupten kann jeder, erst ein kurzes konkretes Beispiel macht es glaubwürdig. Schau nochmal, du hast es gleich.',
+      marcusWrong: 'Behaupten kann jeder, erst ein kurzes konkretes Beispiel macht es glaubwürdig.',
     },
     {
       kind: 'concept',

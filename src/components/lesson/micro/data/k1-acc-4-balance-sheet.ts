@@ -54,7 +54,7 @@ export const k1BalanceSheetT2: MicroLessonData = {
       correctIndex: 0,
       solution: 'Eine Liability ist geliehenes Geld, das du zurückzahlen musst. Der Bankkredit gehört dazu.',
       marcusCorrect: 'Genau. Ein Kredit muss zurück — das macht ihn zur Schuld.',
-      marcusWrong: 'Fast — eine Liability ist geliehenes Geld, das zurück muss. Maschine und Bargeld gehören dir, der Kredit nicht. Schau nochmal, du hast es gleich.',
+      marcusWrong: 'Eine Liability ist geliehenes Geld, das zurück muss. Maschine und Bargeld gehören dir, der Kredit nicht.',
     },
     {
       kind: 'concept',
@@ -80,7 +80,7 @@ export const k1BalanceSheetT2: MicroLessonData = {
       correctIndex: 0,
       solution: 'Equity ist dein eigenes Geld und bleibt deins. Liabilities sind Schulden und gehen zurück.',
       marcusCorrect: 'Richtig. Equity ist dein eigenes Geld. Schulden gehen zurück, dein Anteil bleibt.',
-      marcusWrong: 'Fast — Schulden (Liabilities) gehen zurück, dein eigenes Geld (Equity) bleibt deins. Schau nochmal, du hast es gleich.',
+      marcusWrong: 'Schulden (Liabilities) gehen zurück, dein eigenes Geld (Equity) bleibt deins.',
     },
     {
       kind: 'concept',
@@ -108,7 +108,7 @@ export const k1BalanceSheetT2: MicroLessonData = {
       correctIndex: 0,
       solution: 'Equity = Assets − Liabilities = 70 − 30 = 40.',
       marcusCorrect: 'Sauber. Was übrig bleibt nach den Schulden, gehört dir.',
-      marcusWrong: 'Fast — was dir gehört, ist Assets minus Schulden: 70 − 30. Schau nochmal, du hast es gleich.',
+      marcusWrong: 'Was dir gehört, ist Assets minus Schulden: 70 − 30.',
     },
     {
       kind: 'concept',

@@ -55,7 +55,7 @@ export const k1WorkingCapital: MicroLessonData = {
       correctIndex: 0,
       solution: 'Gebunden ist Geld, das schon ausgegeben ist, aber noch keinen Umsatz gebracht hat: die bezahlten Bohnen im Lager.',
       marcusCorrect: 'Genau. Bezahlt, aber noch nicht zu Umsatz geworden — Geld steckt fest.',
-      marcusWrong: 'Fast — gebunden ist Geld, das du schon ausgegeben hast, das aber noch keinen Umsatz gebracht hat. Die bezahlten Bohnen im Lager sind genau so ein Fall. Schau nochmal, du hast es gleich.',
+      marcusWrong: 'Gebunden ist Geld, das du schon ausgegeben hast, das aber noch keinen Umsatz gebracht hat. Die bezahlten Bohnen im Lager sind genau so ein Fall.',
     },
     {
       kind: 'concept',

@@ -59,7 +59,7 @@ export const k1SoftWhyIb: MicroLessonData = {
       correctIndex: 0,
       solution: 'Ein konkreter, persönlicher Grund überzeugt. Allgemeine oder geliehene Antworten sagen nichts über dich.',
       marcusCorrect: 'Genau. Konkret und persönlich schlägt allgemein und geliehen.',
-      marcusWrong: 'Fast — die stärkste Antwort ist konkret und persönlich, nicht allgemein oder geliehen. Schau nochmal, du hast es gleich.',
+      marcusWrong: 'Die stärkste Antwort ist konkret und persönlich, nicht allgemein oder geliehen.',
     },
     {
       kind: 'concept',
@@ -83,7 +83,7 @@ export const k1SoftWhyIb: MicroLessonData = {
       doneLabel: 'Lektion 13 abgeschlossen.',
       marcus: {
         subject: 'Re: Deine Antwort',
-        body: 'Du kennst jetzt die Struktur einer guten \'Warum IB\'-Antwort: konkret, persönlich, ehrlich. Als Nächstes kommen die zwei Fragen, die fast immer folgen: warum genau diese Bank, und warum du? Aber das hat Zeit.',
+        body: 'Du kennst jetzt die Struktur einer guten \'Warum IB\'-Antwort: konkret, persönlich, ehrlich. Als Nächstes kommen die zwei Fragen, die fast immer folgen: warum genau diese Bank, und warum du?',
       },
       next: { title: 'Warum genau diese Bank — und warum du?', meta: '6 Min · +25 XP' },
     },

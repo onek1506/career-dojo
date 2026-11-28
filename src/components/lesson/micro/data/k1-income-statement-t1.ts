@@ -115,7 +115,7 @@ Gross Profit (Brutto)     60`,
       doneLabel: 'Lektion 02 abgeschlossen.',
       marcus: {
         subject: 'Re: Erste Stufen sitzen',
-        body: 'Stark. Du kennst jetzt Revenue, COGS, Bruttogewinn und OpEx, und du hast den Weg von 100 € bis 35 € selbst gerechnet. In der nächsten Lektion gehen wir die letzten Stufen bis zum echten Gewinn ganz unten. Aber das hat Zeit.',
+        body: 'Stark. Du kennst jetzt Revenue, COGS, Bruttogewinn und OpEx, und du hast den Weg von 100 € bis 35 € selbst gerechnet. In der nächsten Lektion gehen wir die letzten Stufen bis zum echten Gewinn ganz unten.',
       },
       next: { title: 'Lektion 03: Income Statement, Teil 2', meta: '9 Min · +40 XP' },
     },

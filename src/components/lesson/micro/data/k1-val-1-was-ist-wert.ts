@@ -58,7 +58,7 @@ export const k1ValWasIstWert: MicroLessonData = {
       correctIndex: 0,
       solution: 'Ein Käufer zahlt für den künftigen Gewinn des Ladens, nicht für das Inventar.',
       marcusCorrect: 'Genau. Sachen kann man überall kaufen. Ein laufendes, gewinnbringendes Geschäft nicht.',
-      marcusWrong: 'Fast — ein Käufer zahlt für das, was der Laden künftig verdient, nicht für die Sachen darin. Schau nochmal, du hast es gleich.',
+      marcusWrong: 'Ein Käufer zahlt für das, was der Laden künftig verdient, nicht für die Sachen darin.',
     },
     {
       kind: 'concept',
@@ -89,7 +89,7 @@ export const k1ValWasIstWert: MicroLessonData = {
       doneLabel: 'Lektion 09 abgeschlossen.',
       marcus: {
         subject: 'Re: Das Fundament steht',
-        body: 'Damit steht das Fundament der Bewertung: Ein Unternehmen ist so viel wert wie der Gewinn, den es in Zukunft erwarten lässt. Als Nächstes schauen wir, warum derselbe Laden zwei Preisschilder haben kann. Aber das hat Zeit.',
+        body: 'Damit steht das Fundament der Bewertung: Ein Unternehmen ist so viel wert wie der Gewinn, den es in Zukunft erwarten lässt. Als Nächstes schauen wir, warum derselbe Laden zwei Preisschilder haben kann.',
       },
       next: { title: 'Ein Laden, zwei Preisschilder', meta: '7 Min · +30 XP' },
     },

@@ -54,7 +54,7 @@ export const k1BalanceSheetT1: MicroLessonData = {
       correctIndex: 0,
       solution: 'Ein Asset ist etwas mit Wert, das dein Laden besitzt. Die Espressomaschine gehört dir.',
       marcusCorrect: 'Genau. Sie gehört dir und hat einen Wert — ein klares Asset.',
-      marcusWrong: 'Fast — ein Asset ist etwas, das dein Laden besitzt und das einen Wert hat. Kaffeegeruch und gute Laune gehören nicht dazu. Schau nochmal, du hast es gleich.',
+      marcusWrong: 'Ein Asset ist etwas, das dein Laden besitzt und das einen Wert hat. Kaffeegeruch und gute Laune gehören nicht dazu.',
     },
     {
       kind: 'concept',
@@ -73,7 +73,7 @@ export const k1BalanceSheetT1: MicroLessonData = {
       correctIndex: 0,
       solution: 'Bargeld kannst du sofort ausgeben. Die Maschine ist wertvoll, aber nicht sofort verfügbar.',
       marcusCorrect: 'Richtig. Die Maschine ist wertvoll, aber du kannst sie nicht einfach ausgeben.',
-      marcusWrong: 'Fast — Bargeld kannst du sofort ausgeben, die Maschine nicht. Schau nochmal, du hast es gleich.',
+      marcusWrong: 'Bargeld kannst du sofort ausgeben, die Maschine nicht.',
     },
     {
       kind: 'concept',

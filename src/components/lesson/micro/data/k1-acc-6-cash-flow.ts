@@ -70,7 +70,7 @@ export const k1CashFlowT2: MicroLessonData = {
       correctIndex: 0,
       solution: 'Die Maschine ist eine langfristige Anschaffung, kein Tagesgeschäft. Das ist Investing.',
       marcusCorrect: 'Genau. Eine Maschine ist eine langfristige Investition, kein Tagesgeschäft.',
-      marcusWrong: 'Fast — Tagesgeschäft ist Kaffee, Bohnen, Miete. Eine Maschine ist eine langfristige Anschaffung, also Investing. Schau nochmal, du hast es gleich.',
+      marcusWrong: 'Tagesgeschäft ist Kaffee, Bohnen, Miete. Eine Maschine ist eine langfristige Anschaffung, also Investing.',
     },
     {
       kind: 'concept',
@@ -97,7 +97,7 @@ export const k1CashFlowT2: MicroLessonData = {
       correctIndex: 0,
       solution: 'Geld von einem Geldgeber (der Bank) gehört immer in Financing.',
       marcusCorrect: 'Richtig. Geld von einem Geldgeber — das ist immer Financing.',
-      marcusWrong: 'Fast — die Bank ist ein Geldgeber, kein Kunde und keine Anschaffung. Geld von Geldgebern ist Financing. Schau nochmal, du hast es gleich.',
+      marcusWrong: 'Die Bank ist ein Geldgeber, kein Kunde und keine Anschaffung. Geld von Geldgebern ist Financing.',
     },
     {
       kind: 'concept',
@@ -112,7 +112,7 @@ export const k1CashFlowT2: MicroLessonData = {
       doneLabel: 'Lektion 06 abgeschlossen.',
       marcus: {
         subject: 'Re: Drei Schubladen sortiert',
-        body: 'Jetzt kennst du die drei Schubladen, in die jede Geldbewegung gehört: Operating (Tagesgeschäft), Investing (Anschaffungen) und Financing (Geldgeber). Als Nächstes schauen wir, wie alle drei Dokumente zusammenhängen. Aber das hat Zeit.',
+        body: 'Jetzt kennst du die drei Schubladen, in die jede Geldbewegung gehört: Operating (Tagesgeschäft), Investing (Anschaffungen) und Financing (Geldgeber). Als Nächstes schauen wir, wie alle drei Dokumente zusammenhängen.',
       },
       next: { title: 'Wie alle drei Dokumente zusammenhängen', meta: '9 Min · +40 XP' },
     },

@@ -54,7 +54,7 @@ export const k1SoftSpringWeek: MicroLessonData = {
       correctIndex: 0,
       solution: 'Eine Spring Week ist ein Kennenlernen. Es zählt, dass du Interesse zeigst und ins Team passt.',
       marcusCorrect: 'Genau. Es ist ein Kennenlernen, keine Klausur.',
-      marcusWrong: 'Fast — eine Spring Week ist ein Kennenlernen, keine Klausur. Niemand erwartet dort ein DCF oder Formeln. Schau nochmal, du hast es gleich.',
+      marcusWrong: 'Eine Spring Week ist ein Kennenlernen, keine Klausur. Niemand erwartet dort ein DCF oder Formeln.',
     },
     {
       kind: 'concept',

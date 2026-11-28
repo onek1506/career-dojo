@@ -55,7 +55,7 @@ export const k1CashFlowT1: MicroLessonData = {
       correctIndex: 0,
       solution: 'Der Verkauf zählt sofort im Gewinn, das Geld kommt erst später.',
       marcusCorrect: 'Genau. Der Verkauf zählt, das Geld kommt später.',
-      marcusWrong: 'Fast — beim Verkauf auf Rechnung zählt der Gewinn sofort, das Geld kommt aber erst nächsten Monat. Schau nochmal, du hast es gleich.',
+      marcusWrong: 'Beim Verkauf auf Rechnung zählt der Gewinn sofort, das Geld kommt aber erst nächsten Monat.',
     },
     {
       kind: 'concept',
@@ -78,7 +78,7 @@ export const k1CashFlowT1: MicroLessonData = {
       correctIndex: 0,
       solution: 'Gewinn entsteht beim Verkauf, Geld fließt oft zu einem anderen Zeitpunkt.',
       marcusCorrect: 'Richtig. Deshalb reicht die GuV allein nicht — man braucht den Blick aufs echte Geld.',
-      marcusWrong: 'Fast — Gewinn entsteht beim Verkauf, das Geld fließt oft zu einem anderen Zeitpunkt. Deshalb reicht der Gewinn allein nicht. Schau nochmal, du hast es gleich.',
+      marcusWrong: 'Gewinn entsteht beim Verkauf, das Geld fließt oft zu einem anderen Zeitpunkt. Deshalb reicht der Gewinn allein nicht.',
     },
     {
       kind: 'concept',
@@ -101,7 +101,7 @@ export const k1CashFlowT1: MicroLessonData = {
       doneLabel: 'Lektion 05 abgeschlossen.',
       marcus: {
         subject: 'Re: Gewinn ist nicht Geld',
-        body: 'Du weißt jetzt, warum Gewinn und Cash nicht dasselbe sind: Der Verkauf zählt sofort, das Geld bewegt sich oft erst später. Als Nächstes schauen wir uns das Dokument an, das nur das echte Geld verfolgt, mit seinen drei Schubladen. Aber das hat Zeit.',
+        body: 'Du weißt jetzt, warum Gewinn und Cash nicht dasselbe sind: Der Verkauf zählt sofort, das Geld bewegt sich oft erst später. Als Nächstes schauen wir uns das Dokument an, das nur das echte Geld verfolgt, mit seinen drei Schubladen.',
       },
       next: { title: 'Die drei Schubladen des Geldflusses', meta: '8 Min · +30 XP' },
     },

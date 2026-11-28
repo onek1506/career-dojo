@@ -63,7 +63,7 @@ export const k1ThreeStatements: MicroLessonData = {
       correctIndex: 0,
       solution: 'Kosten +10 drücken den Gewinn, aber 40% Steuerersparnis (4) federn ab: 10 − 4 = 6.',
       marcusCorrect: 'Sauber. Die 4 € Steuerersparnis ist genau der Punkt, an dem die meisten scheitern. Du nicht.',
-      marcusWrong: 'Fast — die Kosten drücken den Gewinn um 10, aber du sparst 40% Steuern, also 4. Bleiben 6. Schau nochmal, du hast es gleich.',
+      marcusWrong: 'Die Kosten drücken den Gewinn um 10, aber du sparst 40% Steuern, also 4. Bleiben 6.',
     },
     {
       kind: 'concept',
@@ -93,7 +93,7 @@ export const k1ThreeStatements: MicroLessonData = {
       correctIndex: 0,
       solution: 'Die Abschreibung ist nur eine Buchung ohne Geldabfluss; die Steuerersparnis bringt echtes Cash.',
       marcusCorrect: 'Genau. Kein Geld floss ab, aber Steuern wurden gespart — also mehr Cash.',
-      marcusWrong: 'Fast — die Abschreibung ist nur eine Buchung, kein Euro verlässt die Kasse. Gespart werden aber echte Steuern. Schau nochmal, du hast es gleich.',
+      marcusWrong: 'Die Abschreibung ist nur eine Buchung, kein Euro verlässt die Kasse. Gespart werden aber echte Steuern.',
     },
     {
       kind: 'concept',
@@ -116,7 +116,7 @@ export const k1ThreeStatements: MicroLessonData = {
       doneLabel: 'Lektion 07 abgeschlossen.',
       marcus: {
         subject: 'Re: Der Groschen ist gefallen',
-        body: 'Du hast heute eine einzige Änderung durch alle drei Dokumente verfolgt: Gewinn runter, Cash rauf, Bilanz balanciert. Die drei Statements sind für dich jetzt ein System, kein Stapel einzelner Papiere. Als Nächstes wartet eine letzte, leichtere Idee zum Abschluss des Accounting-Blocks. Aber das hat Zeit.',
+        body: 'Du hast heute eine einzige Änderung durch alle drei Dokumente verfolgt: Gewinn runter, Cash rauf, Bilanz balanciert. Die drei Statements sind für dich jetzt ein System, kein Stapel einzelner Papiere. Als Nächstes wartet eine letzte, leichtere Idee zum Abschluss des Accounting-Blocks.',
       },
       next: { title: 'Eine letzte, leichtere Idee zum Abschluss', meta: '6 Min · +25 XP' },
     },

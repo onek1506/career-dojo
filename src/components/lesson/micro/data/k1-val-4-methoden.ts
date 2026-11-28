@@ -61,7 +61,7 @@ export const k1ValMethoden: MicroLessonData = {
       correctIndex: 0,
       solution: 'Precedent Transactions schaut auf frühere echte Deals: was bei Übernahmen wirklich gezahlt wurde.',
       marcusCorrect: 'Genau. Vergangene echte Deals als Maßstab.',
-      marcusWrong: 'Fast — Precedent Transactions schaut zurück: was bei früheren Übernahmen wirklich gezahlt wurde. Schau nochmal, du hast es gleich.',
+      marcusWrong: 'Precedent Transactions schaut zurück: was bei früheren Übernahmen wirklich gezahlt wurde.',
     },
     {
       kind: 'concept',
@@ -80,7 +80,7 @@ export const k1ValMethoden: MicroLessonData = {
       correctIndex: 0,
       solution: 'DCF schätzt den künftigen Gewinn und rechnet ihn auf heute zurück.',
       marcusCorrect: 'Richtig. DCF rechnet vom künftigen Gewinn zurück auf heute.',
-      marcusWrong: 'Fast — Comparables und Precedents vergleichen mit anderen, nur DCF rechnet den künftigen Gewinn selbst auf heute zurück. Schau nochmal, du hast es gleich.',
+      marcusWrong: 'Comparables und Precedents vergleichen mit anderen, nur DCF rechnet den künftigen Gewinn selbst auf heute zurück.',
     },
     {
       kind: 'concept',

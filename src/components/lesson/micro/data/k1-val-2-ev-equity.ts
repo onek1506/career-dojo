@@ -47,7 +47,7 @@ export const k1EvEquityT1: MicroLessonData = {
       correctIndex: 0,
       solution: 'Equity Value ist der Wert, der den Eigentümern zufließt: die 500.000 € für den Verkäufer.',
       marcusCorrect: 'Genau. Equity Value ist das, was den Eigentümern zufließt.',
-      marcusWrong: 'Fast — Equity Value ist das, was der Eigentümer bekommt: das Preisschild von 500.000 €. Schau nochmal, du hast es gleich.',
+      marcusWrong: 'Equity Value ist das, was der Eigentümer bekommt: das Preisschild von 500.000 €.',
     },
     {
       kind: 'concept',
@@ -75,7 +75,7 @@ export const k1EvEquityT1: MicroLessonData = {
       correctIndex: 0,
       solution: 'Enterprise Value ist der volle Wert des Objekts, Schulden eingerechnet.',
       marcusCorrect: 'Richtig. Enterprise Value ist der ganze Betrieb inklusive Schulden.',
-      marcusWrong: 'Fast — Equity Value ist nur der Teil, der den Eigentümern gehört. Die Schulden stecken im Enterprise Value. Schau nochmal, du hast es gleich.',
+      marcusWrong: 'Equity Value ist nur der Teil, der den Eigentümern gehört. Die Schulden stecken im Enterprise Value.',
     },
     {
       kind: 'concept',
@@ -98,7 +98,7 @@ export const k1EvEquityT1: MicroLessonData = {
       doneLabel: 'Lektion 10 abgeschlossen.',
       marcus: {
         subject: 'Re: Zwei Preisschilder',
-        body: 'Jetzt kennst du beide Preisschilder: Equity Value ist, was den Eigentümern gehört, Enterprise Value der ganze Betrieb inklusive Schulden. Nächstes Mal bauen wir daraus die Formel, die beide verbindet. Aber das hat Zeit.',
+        body: 'Jetzt kennst du beide Preisschilder: Equity Value ist, was den Eigentümern gehört, Enterprise Value der ganze Betrieb inklusive Schulden. Nächstes Mal bauen wir daraus die Formel, die beide verbindet.',
       },
       next: { title: 'Die Brücke zwischen beiden Preisschildern', meta: '8 Min · +35 XP' },
     },
