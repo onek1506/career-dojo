@@ -66,7 +66,7 @@ export default function K4Orientation({ currentStep, totalSteps, onBack, onNext 
         {!saved ? (
           <div className="flex flex-col gap-2">
             <label className="font-[family-name:var(--font-is-sans)] text-sm text-is-text-secondary">
-              Erinnere mich, wenn's relevant wird (optional)
+              Erinnere mich, wenn’s relevant wird (optional)
             </label>
             <div className="flex gap-2">
               <input

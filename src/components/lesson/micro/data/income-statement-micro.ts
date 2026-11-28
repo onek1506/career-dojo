@@ -79,6 +79,7 @@ export const lessonRevenueToOpex: MicroLessonData = {
   id: 'acc-1-income-statement',
   module: MODULE,
   titleDe: 'GuV: Umsatz bis OpEx',
+  topicTag: 'three-statements',
   nextPath: '/lesson/acc-1c-ebit',
   slides: [
     {
@@ -192,6 +193,7 @@ export const lessonEbitToNetIncome: MicroLessonData = {
   id: 'acc-1c-ebit',
   module: MODULE,
   titleDe: 'GuV: EBIT bis Net Income',
+  topicTag: 'three-statements',
   nextPath: '/lesson/balance-sheet',
   slides: [
     {

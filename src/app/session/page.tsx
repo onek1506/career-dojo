@@ -161,7 +161,7 @@ export default function TodaySessionPage() {
             }}
             className="w-full min-h-[44px] py-3 sm:py-4 rounded-lg font-semibold font-[family-name:var(--font-is-sans)] bg-is-accent text-is-bg-primary hover:bg-is-accent-hover transition-all duration-200"
           >
-            Los geht's
+            Los geht’s
           </button>
           <Link href="/course" className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted hover:text-is-text-primary">
             Lieber direkt zum Kursbaum

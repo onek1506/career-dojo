@@ -102,7 +102,7 @@ function GoalContent() {
 
           <div className="flex flex-col gap-3">
             <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted tracking-wider uppercase">
-              Wann geht's ungefähr los
+              Wann geht’s ungefähr los
             </span>
             <div className="flex flex-wrap gap-2">
               {TIMEFRAME_OPTIONS.map((opt) => (
