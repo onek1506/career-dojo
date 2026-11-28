@@ -4,13 +4,14 @@ import { Suspense, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useAuth } from '@/lib/supabase/AuthProvider';
 import { markSignupGateSeen } from '@/lib/auth-gate';
+import { safeNext } from '@/lib/auth/safe-next';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function GateContent() {
   const router = useRouter();
   const params = useSearchParams();
-  const next = params.get('next') || '/course';
+  const next = safeNext(params.get('next'));
   const fromLessonGate = params.get('reason') === 'gate';
   const { user, loading: authLoading, signInWithEmail, verifyEmailOtp, supabaseConfigured } = useAuth();
 
@@ -18,9 +19,10 @@ function GateContent() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [error, setError] = useState('');
 
-  // Fallback for when the mail link itself doesn't work (e.g. a mail
-  // security gateway pre-visited and consumed it before the user could
-  // click it) — the same email also carries a 6-digit code to type in.
+  // Primary sign-in path: the code from the email, typed in here. More
+  // reliable than the magic link, which mail security scanners can consume
+  // before the user clicks it, and which opens in Safari instead of the
+  // installed PWA on iOS. The link in the same email still works as a backup.
   const [code, setCode] = useState('');
   const [codeStatus, setCodeStatus] = useState<'idle' | 'checking' | 'error'>('idle');
   const [codeError, setCodeError] = useState('');
@@ -55,20 +57,27 @@ function GateContent() {
 
   const handleCodeSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const trimmed = code.trim();
-    if (!trimmed) {
-      setCodeError('Bitte den Code aus der E-Mail eingeben.');
+    const token = code.replace(/\s+/g, '');
+    if (!/^\d{6,10}$/.test(token)) {
+      setCodeError('Bitte die Zahl aus der E-Mail eingeben, nur Ziffern.');
       return;
     }
     setCodeStatus('checking');
     setCodeError('');
-    const result = await verifyEmailOtp(email.trim(), trimmed);
+    const result = await verifyEmailOtp(email.trim(), token);
     if (result.error) {
-      setCodeError('Code stimmt nicht oder ist abgelaufen. Neuen Link/Code anfordern.');
+      setCodeError('Der Code stimmt nicht oder ist abgelaufen.');
       setCodeStatus('error');
       return;
     }
     router.push(`/auth/callback?next=${encodeURIComponent(next)}`);
+  };
+
+  const requestNewCode = () => {
+    setCode('');
+    setCodeError('');
+    setCodeStatus('idle');
+    setStatus('idle');
   };
 
   return (
@@ -89,55 +98,57 @@ function GateContent() {
             </h1>
             <p className="font-[family-name:var(--font-is-sans)] text-base text-is-text-secondary leading-relaxed">
               {fromLessonGate
-                ? 'Dauert zehn Sekunden. Ohne Account lebt dein Fortschritt nur in diesem Browser — lösch den Cache oder wechsle das Gerät, und er ist weg. Kein Passwort nötig: E-Mail eintragen, Link öffnen, fertig.'
-                : 'Lösch den Cache, wechsle das Gerät oder öffne ein Inkognito-Fenster — und alles ist weg. Ein Account braucht kein Passwort: E-Mail eintragen, Link öffnen, fertig.'}
+                ? 'Dauert zehn Sekunden. Ohne Account lebt dein Fortschritt nur in diesem Browser — lösch den Cache oder wechsle das Gerät, und er ist weg. Kein Passwort nötig: E-Mail eintragen, Code eintippen, fertig.'
+                : 'Lösch den Cache, wechsle das Gerät oder öffne ein Inkognito-Fenster — und alles ist weg. Ein Account braucht kein Passwort: E-Mail eintragen, Code eintippen, fertig.'}
             </p>
           </div>
 
           {status === 'sent' ? (
-            <div className="flex flex-col gap-4">
-              <div className="rounded-lg border p-4" style={{ borderColor: 'var(--is-bg-border)', background: 'var(--is-bg-secondary)' }}>
-                <p className="font-[family-name:var(--font-is-sans)] text-sm text-is-text-primary">
-                  Link verschickt an <span className="text-is-accent">{email.trim()}</span>. Öffne
-                  ihn auf diesem Gerät, dann geht's direkt weiter.
-                </p>
-              </div>
-
-              <div className="flex flex-col gap-2">
-                <p className="font-[family-name:var(--font-is-sans)] text-xs text-is-text-muted">
-                  Link kommt nicht an oder meldet "abgelaufen"? Manche Uni-/Firmen-Postfächer
-                  öffnen Links automatisch zum Scannen und verbrauchen ihn dabei. Trag stattdessen
-                  den 6-stelligen Code aus derselben E-Mail ein.
-                </p>
-                <form onSubmit={handleCodeSubmit} className="flex flex-col gap-3">
-                  <input
-                    type="text"
-                    inputMode="numeric"
-                    value={code}
-                    onChange={(e) => {
-                      setCode(e.target.value);
-                      if (codeError) setCodeError('');
-                    }}
-                    placeholder="123456"
-                    disabled={codeStatus === 'checking'}
-                    className="w-full px-4 py-3 rounded-lg border font-[family-name:var(--font-is-mono)] text-sm bg-transparent outline-none disabled:opacity-50 tracking-widest"
-                    style={{ borderColor: 'var(--is-bg-border)', color: 'var(--is-text-primary)' }}
-                  />
-                  {codeError && (
-                    <p className="font-[family-name:var(--font-is-sans)] text-xs" style={{ color: 'var(--is-error)' }}>
-                      {codeError}
-                    </p>
-                  )}
-                  <button
-                    type="submit"
-                    disabled={codeStatus === 'checking'}
-                    className="w-full py-3 rounded-lg font-[family-name:var(--font-is-sans)] text-sm font-medium transition disabled:opacity-50"
-                    style={{ background: 'transparent', color: 'var(--is-text-primary)', border: '1px solid var(--is-bg-border)' }}
-                  >
-                    {codeStatus === 'checking' ? 'Wird geprüft …' : 'Code bestätigen'}
-                  </button>
-                </form>
-              </div>
+            <div className="flex flex-col gap-3">
+              <p className="font-[family-name:var(--font-is-sans)] text-sm text-is-text-primary">
+                Wir haben dir einen Code an <span className="text-is-accent">{email.trim()}</span> geschickt.
+                Tipp ihn hier ein.
+              </p>
+              <form onSubmit={handleCodeSubmit} className="flex flex-col gap-3">
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  autoFocus
+                  value={code}
+                  onChange={(e) => {
+                    setCode(e.target.value);
+                    if (codeError) setCodeError('');
+                  }}
+                  placeholder="123456"
+                  disabled={codeStatus === 'checking'}
+                  className="w-full px-4 py-3 rounded-lg border font-[family-name:var(--font-is-mono)] text-lg bg-transparent outline-none disabled:opacity-50 tracking-[0.4em]"
+                  style={{ borderColor: 'var(--is-bg-border)', color: 'var(--is-text-primary)' }}
+                />
+                {codeError && (
+                  <p className="font-[family-name:var(--font-is-sans)] text-xs" style={{ color: 'var(--is-error)' }}>
+                    {codeError}
+                  </p>
+                )}
+                <button
+                  type="submit"
+                  disabled={codeStatus === 'checking'}
+                  className="w-full py-3 rounded-lg font-[family-name:var(--font-is-sans)] text-sm font-medium transition disabled:opacity-50"
+                  style={{ background: 'var(--is-accent)', color: 'var(--is-bg-primary)' }}
+                >
+                  {codeStatus === 'checking' ? 'Wird geprüft …' : 'Anmelden'}
+                </button>
+              </form>
+              <p className="font-[family-name:var(--font-is-sans)] text-xs text-is-text-muted">
+                Der Link in derselben Mail geht auch, wenn du sie auf diesem Gerät öffnest.
+              </p>
+              <button
+                type="button"
+                onClick={requestNewCode}
+                className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted hover:text-is-text-primary transition-colors self-start"
+              >
+                Keine Mail bekommen? Neuen Code anfordern
+              </button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="flex flex-col gap-3">
@@ -170,7 +181,7 @@ function GateContent() {
                 className="w-full py-3 rounded-lg font-[family-name:var(--font-is-sans)] text-sm font-medium transition disabled:opacity-50"
                 style={{ background: 'var(--is-accent)', color: 'var(--is-bg-primary)' }}
               >
-                {status === 'sending' ? 'Wird verschickt …' : 'Login-Link senden'}
+                {status === 'sending' ? 'Wird verschickt …' : 'Code senden'}
               </button>
             </form>
           )}

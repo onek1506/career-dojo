@@ -6,6 +6,7 @@ import { useAuth } from '@/lib/supabase/AuthProvider';
 import { useStore } from '@/lib/store';
 import { saveProfile, type Goal, type GoalTimeframe } from '@/lib/onboarding/profile';
 import { pushProfile } from '@/lib/supabase/sync';
+import { safeNext } from '@/lib/auth/safe-next';
 
 const GOAL_OPTIONS: { id: Goal; label: string }[] = [
   { id: 'spring_week', label: 'Spring Week' },
@@ -23,7 +24,7 @@ const TIMEFRAME_OPTIONS: { id: GoalTimeframe; label: string }[] = [
 function GoalContent() {
   const router = useRouter();
   const params = useSearchParams();
-  const next = params.get('next') || '/course';
+  const next = safeNext(params.get('next'));
   const { user } = useAuth();
   const { progress } = useStore();
 

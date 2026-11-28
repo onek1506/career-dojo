@@ -7,21 +7,25 @@ K1/K2/K3-Lektionsbäume, Supabase-Login (Magic Link) mit Cloud-Sync, Onboarding,
 ## Offene Branches (gepusht, NICHT gemerged — warten auf „merge das")
 - `claude/fix-remove-public-example-api` — entfernt den öffentlichen Endpunkt `/api/example` (leitete beliebige
   Prompts mit dem OpenAI-Key weiter, ohne Auth). **Dringend, sobald möglich mergen.**
-- `claude/feat-recall-bank-and-magic-link-fix` — K1-`topicTag`s, Recall-Bank-Lücken, Magic-Link-Landung auf `/`,
-  Code-Eingabe als Fallback auf der Gate-Seite.
 - `claude/chore-project-foundation` — Umzug nach `C:\dev\career-dojo`, CLAUDE.md, docs/, Prettier, VS Code.
+- `claude/feat-code-login` — enthält `claude/feat-recall-bank-and-magic-link-fix` (K1-`topicTag`s, Recall-Bank,
+  Magic-Link-Landung auf `/`) + Fundament + `safeNext()` (kein Open Redirect mehr), Security-Header in
+  `next.config.ts`, Login mit Code als Hauptweg. **Erst mergen, wenn das Mail-Template `{{ .Token }}` enthält**,
+  sonst bekommen Nutzer keinen Code. Ersetzt den Merge von `claude/feat-recall-bank-and-magic-link-fix`.
 
 ## Offene Aktionen für den Nutzer
-- Supabase-Dashboard: Redirect-URLs (`http://localhost:3000/auth/callback` + Prod-URL) und `{{ .Token }}` im
-  Magic-Link-E-Mail-Template ergänzen. Ohne das ist der Login-Test nicht möglich.
+- Supabase-Dashboard: Mail-Template und Redirect-URLs laut `docs/supabase-email-template.md`.
+  Ohne das ist der Login-Test nicht möglich.
 - OpenAI-Konsole: Nutzung auf unbekannte Aufrufe prüfen, Ausgabenlimit setzen, ggf. Key rotieren.
 - 2FA aktivieren: GitHub, Supabase, Vercel, OpenAI, Anthropic.
 - Vor öffentlichem Launch: Domain (~10 €/Jahr) und eigenes SMTP (Supabase-Standardversand ist stark limitiert).
 - Alter Ordner `C:\Users\kenow\.claude\Interview vorbereitung\career-dojo` bleibt als Backup, bis das Löschen bestätigt wird.
 
 ## Befunde der Prüfung (für den Sicherheits-Sprint)
-- `next`-Parameter wird ungeprüft an `router.push/replace` übergeben (`auth/callback`, `auth/gate`, `auth/goal`) → `safeNext()`.
-- Keine Security-Header (`vercel.json` enthält nur Cache-Regeln). CSP erst später, sie kann Seiten brechen.
+- Erledigt auf `claude/feat-code-login`: `safeNext()` (im Browser geprüft: `?next=https://example.com` landet auf
+  `/course`), Security-Header (lokal per curl geprüft), Code-Login-Ansicht. CSP fehlt bewusst noch (braucht Nonces).
+- Bestehender Lint-Fehler: `src/app/auth/goal/page.tsx:105` (unmaskiertes Apostroph) → in Session C beheben.
+- Vorschau-Server: Eine Session im alten Ordner startet den alten Code. Sessions immer in `C:\dev\career-dojo` starten.
 - `npm audit --omit=dev` meldet high/critical (u.a. sharp/libvips). Details prüfen und gezielt aktualisieren.
 - RLS ist aktiv auf `profiles`, `lesson_progress`, `concept_mastery`, `quiz_attempts` (Eigentümer-Regeln). Einmal den
   Supabase Security Advisor im Dashboard laufen lassen.
@@ -30,8 +34,8 @@ K1/K2/K3-Lektionsbäume, Supabase-Login (Magic Link) mit Cloud-Sync, Onboarding,
 - Root `/` ist ein reiner Client-Redirect („Lade…") → wird die öffentliche Landingpage (Session E).
 
 ## Nächster Schritt
-Session B (Sicherheits-Sprint): `safeNext()`, Security-Header, Login mit Code als Hauptweg, Konto löschen/exportieren,
-Turnstile-Captcha, `npm audit`, danach frischer `/code-review`. Modell: Opus 5.5, Plan-Modus. Siehe `ROADMAP.md`.
+Rest von Session B: Konto löschen/exportieren, Turnstile-Captcha, `npm audit`, danach frischer `/code-review`.
+Modell: Opus 5.5, Plan-Modus. Vorher: Template im Dashboard setzen und echten Login einmal testen. Siehe `ROADMAP.md`.
 
 ## Entscheidungen
 - Projekt liegt unter `C:\dev\career-dojo` (vorher im `.claude`-Ordner).
