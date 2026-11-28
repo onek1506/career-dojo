@@ -30,6 +30,9 @@ Sessionstart: `docs/STATE.md` lesen. Sessionende: aktualisieren. Plan und Reihen
 
 ## Befehle
 - Dev: Preview-Config `career-dojo` (Port 3000). `npm run typecheck`, `npm run lint`, `npm run format -- <dateien>`.
+- Vor jedem Commit: `npm test` (Vitest, inkl. Inhaltsprüfung) und `npm run check:content` (lesbarer Bericht). Die
+  GitHub-CI führt typecheck, lint, test und check:content bei jedem Push aus.
+- Texte: `docs/style-guide-de.md`. Readiness/Gürtel: `src/lib/readiness/`.
 - Next 16 hat Breaking Changes: bei unbekannten APIs gezielt das passende Kapitel in `node_modules/next/dist/docs/` lesen.
 
 ## Weiteres

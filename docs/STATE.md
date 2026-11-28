@@ -24,6 +24,9 @@ Merge-Reihenfolge = Liste von oben nach unten. Jeder Branch baut auf dem vorheri
 11. `claude/docs-feature-inventory` — `docs/feature-inventory.md`: ~26.000 Zeilen Altlast, **wartet auf Löschfreigabe**.
 12. `claude/feat-readiness` — Interview-Readiness-Spiegel (Etappe 3) auf `/stats` + Zeile auf `/home`; ersetzt die
     Stärken/Schwächen-Matrix, die für aktuelle Lektionen nie Daten bekam.
+13. `claude/feat-belts-share` — Dojo-Gürtel (Weiß/Gelb/Orange/Schwarz, nur Palette, steigen nur) + „Fortschritt teilen".
+14. `claude/copy-detemplate-k1` — Schablonen-Floskeln aus K1 entfernt (32 Stellen), `docs/style-guide-de.md` (Entwurf).
+    **Letzter Branch der Kette — ein Merge dieses Branches übernimmt 2–14.**
 
 Am einfachsten: Branch 1 sofort mergen. Danach den jeweils letzten Branch der Kette (enthält alle davor) in einem
 Schritt, sobald der Code-Login mit echter Mail getestet ist.
@@ -56,10 +59,11 @@ Schritt, sobald der Code-Login mit echter Mail getestet ist.
 - RLS aktiv auf allen 4 Tabellen; Supabase Security Advisor einmal im Dashboard laufen lassen.
 
 ## Nächste Schritte
-1. Bindung: Dojo-Gürtel (aus Readiness, steigt nur), Teilen-Funktion; später Streak-Freeze, Erinnerungen, Challenge.
-2. Altlasten löschen (nach Freigabe, siehe `docs/feature-inventory.md`), danach `/lesson/[id]` verschlanken.
-3. Stilguide Deutsch + Musterlektionen (Floskeln wie „Aber das hat Zeit." ersetzen).
-4. CLAUDE.md: Befehle `npm test` und `npm run check:content` ergänzen (am Session-Ende).
+1. Altlasten löschen (nach Freigabe, siehe `docs/feature-inventory.md`), danach `/lesson/[id]` verschlanken.
+2. Stilguide freigeben → 2–3 Musterlektionen neu schreiben → Rest je Modul.
+3. Bindung Teil 2: Streak-Freeze, Erinnerungen (braucht SMTP/Domain), Freundes-Challenge.
+4. Analytics (PostHog EU + Einwilligung) und Rechtstexte, sobald Angaben/Keys vorliegen.
+5. Gürtel und Readiness in die Cloud synchronisieren (heute nur lokal).
 
 ## Entscheidungen
 - Projekt liegt unter `C:\dev\career-dojo`. Vorerst keine Monetarisierung, öffentlich und kostenlos.
