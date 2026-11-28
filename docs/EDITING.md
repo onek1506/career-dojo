@@ -4,6 +4,7 @@ Nach jeder Änderung: `npm run typecheck`, dann im Browser ansehen (`npm run dev
 
 | Ich will … | Datei |
 |---|---|
+| Texte der Startseite (`/`) ändern | `src/components/landing/content.ts` |
 | Text/Quiz einer Lektion ändern | `src/components/lesson/micro/data/<lektions-id>.ts` |
 | Recall-Frage (Wiederholung in der Session) ändern | `src/lib/mastery/recall-bank.ts` |
 | Wiederholungs-Intervalle, Session-Mix, Härte ändern | `src/lib/mastery/config.ts` |

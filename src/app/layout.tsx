@@ -4,6 +4,7 @@ import "./globals.css";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import ThemeInit from "@/components/ThemeInit";
 import { AuthProvider } from "@/lib/supabase/AuthProvider";
+import { SITE_URL } from "@/lib/site-url";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -35,13 +36,15 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "CareerDojo — Master Finance Interviews",
-  description: "Duolingo-style app for Investment Banking, Consulting & PE interview prep",
+  metadataBase: new URL(SITE_URL),
+  title: { default: "Career Dojo", template: "%s · Career Dojo" },
+  description:
+    "Kostenlose Vorbereitung auf Finance-Interviews: Accounting, Bewertung, M&A und LBO in kurzen Lektionen, mit Wiederholung zur richtigen Zeit.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "CareerDojo",
+    title: "Career Dojo",
   },
   icons: {
     icon: [
