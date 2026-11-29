@@ -6,6 +6,14 @@ import ThemeInit from "@/components/ThemeInit";
 import { AuthProvider } from "@/lib/supabase/AuthProvider";
 import { SITE_URL } from "@/lib/site-url";
 
+const ROOT_ROUTING_SCRIPT = `(function(){try{
+if(location.pathname!=='/')return;
+var h=location.hash;
+if(h&&(h.indexOf('access_token=')>-1||h.indexOf('error=')>-1)){location.replace('/auth/callback'+h);return;}
+var p=JSON.parse(localStorage.getItem('career_dojo_profile')||'null');
+if(p&&p.onboardingCompletedAt){location.replace('/home');}
+}catch(e){}})();`;
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -84,6 +92,11 @@ export default function RootLayout({
             __html: `(function(){try{var s=localStorage.getItem('career-dojo-progress');if(!s)return;var d=JSON.parse(s);if(d&&d.theme==='light'){document.documentElement.setAttribute('data-theme','light');}}catch(e){}})();`,
           }}
         />
+        {/* Root routing before first paint, only on "/": magic-link hashes
+            that fell back to the Site URL go to /auth/callback; returning
+            learners skip the landing page and go to /home. Lives here, not
+            in the page body, so React never renders a <script> on the client. */}
+        <script dangerouslySetInnerHTML={{ __html: ROOT_ROUTING_SCRIPT }} />
       </head>
       <body
         className="min-h-full flex flex-col bg-[var(--bg)] text-[var(--text-primary)]"

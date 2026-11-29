@@ -9,18 +9,8 @@ export const metadata: Metadata = {
     'Kostenlose Vorbereitung auf Finance-Interviews: Accounting, Bewertung, M&A und LBO in kurzen Lektionen, mit Wiederholung zur richtigen Zeit.',
 };
 
-// Runs during HTML parse, before first paint:
-// 1. Magic-link redirects that fell back to the Site URL carry the session
-//    in the hash. Forward them to /auth/callback, where sign-in completes.
-// 2. Returning learners skip the landing page and go straight to /home.
-// Client-side navigations to "/" do not execute this, so in-app links to the
-// landing page still show it.
-const ROUTING_SCRIPT = `(function(){try{
-var h=location.hash;
-if(h&&(h.indexOf('access_token=')>-1||h.indexOf('error=')>-1)){location.replace('/auth/callback'+h);return;}
-var p=JSON.parse(localStorage.getItem('career_dojo_profile')||'null');
-if(p&&p.onboardingCompletedAt){location.replace('/home');}
-}catch(e){}})();`;
+// Routing for returning learners and magic-link hashes runs before first paint
+// from the root layout's <head> script (see app/layout.tsx).
 
 const mono = 'font-[family-name:var(--font-is-mono)]';
 const serif = 'font-[family-name:var(--font-is-serif)]';
@@ -31,7 +21,6 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-is-bg-primary text-is-text-primary">
-      <script dangerouslySetInnerHTML={{ __html: ROUTING_SCRIPT }} />
 
       <SiteHeader />
 
