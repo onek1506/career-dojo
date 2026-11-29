@@ -3,7 +3,6 @@
 // New micro-lessons only need to be added to this map.
 
 import type { MicroLessonData } from './types';
-import { incomeStatementMicroLessons } from './data/income-statement-micro';
 import { k1OrientSpielfeld } from './data/k1-orient-1-spielfeld';
 import { k1IncomeStatementT1 } from './data/k1-income-statement-t1';
 import { k1IncomeStatementT2 } from './data/k1-acc-2-income-statement';
@@ -115,7 +114,7 @@ const k3Lessons: MicroLessonData[] = [
   k3MockSuperday,
 ];
 
-const ALL: MicroLessonData[] = [...incomeStatementMicroLessons, ...k1Lessons, ...k2Lessons, ...k3Lessons];
+const ALL: MicroLessonData[] = [...k1Lessons, ...k2Lessons, ...k3Lessons];
 
 export const MICRO_LESSONS: Record<string, MicroLessonData> = Object.fromEntries(
   ALL.map((lesson) => [lesson.id, lesson]),
