@@ -1,74 +1,63 @@
-# Projektstand (zuletzt aktualisiert: 2026-11-28)
+# Projektstand (zuletzt aktualisiert: 2026-11-29)
 
 ## Live (master)
 K1/K2/K3-Lektionsbäume, Supabase-Login (Magic Link) mit Cloud-Sync, Onboarding, Langzeit-Layer Etappe 1+2
-(Spacing-Motor, `/session`), Mobile-Polish. **Noch live: öffentlicher Endpunkt `/api/example` (siehe unten).**
+(Spacing-Motor, `/session`), Mobile-Polish. Hotfix gemerged: der öffentliche OpenAI-Endpunkt `/api/example` ist entfernt.
 
 ## Offene Branches — gepusht, NICHT gemerged (warten auf „merge das")
-Merge-Reihenfolge = Liste von oben nach unten. Jeder Branch baut auf dem vorherigen auf.
+Die Kette baut aufeinander auf. **Ein Merge von `claude/chore-remove-legacy` übernimmt alles bis dahin.**
 
-1. `claude/fix-remove-public-example-api` — entfernt `/api/example` (leitete beliebige Prompts mit dem OpenAI-Key
-   weiter, ohne Auth). Eigenständig von master. **Dringend.**
-2. `claude/chore-project-foundation` — Umzug, CLAUDE.md, docs/, Prettier, VS Code.
-3. `claude/feat-code-login` — enthält `claude/feat-recall-bank-and-magic-link-fix` (K1-Tags, Recall-Bank, Magic-Link-
-   Landung) + `safeNext()` + Security-Header + Login mit Code als Hauptweg.
-   **Erst mergen, wenn das Mail-Template `{{ .Token }}` enthält** (sonst kein Code in der Mail).
-4. `claude/chore-security-deps` — Next 16.4.6, sharp 0.35, audit fix → `npm audit` 0 Lücken.
-5. `claude/feat-account-data` — Profil „Deine Daten": Export (JSON) und Konto löschen (`/api/account/delete`).
-6. `claude/chore-guardrails` — Inhaltsprüfung (`npm run check:content`), Vitest (`npm test`), GitHub-CI, Lint-Basis.
-   CI auf GitHub grün.
-7. `claude/feat-landing` — öffentliche Landingpage bei `/`, Metadaten, robots.txt, sitemap.xml, Manifest-Farben.
-8. `claude/feat-home-session-card` — Home-Karte zeigt echte Fälligkeiten (`useTodaySession`, geteilt mit `/session`).
-9. `claude/fix-streak-first-day` — kein „Streak unterbrochen" für neue Nutzer, ruhigere Streak-Texte.
-10. `claude/feat-glossary-seo` — serverseitiges Glossar + eine Seite pro Begriff (125), Sitemap mit 127 URLs.
-11. `claude/docs-feature-inventory` — `docs/feature-inventory.md`: ~26.000 Zeilen Altlast, **wartet auf Löschfreigabe**.
-12. `claude/feat-readiness` — Interview-Readiness-Spiegel (Etappe 3) auf `/stats` + Zeile auf `/home`; ersetzt die
-    Stärken/Schwächen-Matrix, die für aktuelle Lektionen nie Daten bekam.
-13. `claude/feat-belts-share` — Dojo-Gürtel (Weiß/Gelb/Orange/Schwarz, nur Palette, steigen nur) + „Fortschritt teilen".
-14. `claude/copy-detemplate-k1` — Schablonen-Floskeln aus K1 entfernt (32 Stellen), `docs/style-guide-de.md` (Entwurf).
-    **Letzter Branch der Kette — ein Merge dieses Branches übernimmt 2–14.**
+- `claude/chore-project-foundation` — Umzug, CLAUDE.md, docs/, Prettier, VS Code.
+- `claude/feat-code-login` — K1-Tags, Recall-Bank, `safeNext()`, Security-Header, Login mit Code als Hauptweg.
+- `claude/chore-security-deps` — Next 16.4.6, `npm audit` 0 Lücken.
+- `claude/feat-account-data` — Daten-Export und Konto löschen (`/api/account/delete`).
+- `claude/chore-guardrails` — `npm test`, `npm run check:content`, GitHub-CI, Lint-Basis.
+- `claude/feat-landing` — Landingpage bei `/`, Metadaten, robots.txt, sitemap.xml.
+- `claude/feat-home-session-card` — Home-Karte mit echten Fälligkeiten.
+- `claude/fix-streak-first-day` — kein „Streak unterbrochen" für neue Nutzer.
+- `claude/feat-glossary-seo` — Glossar serverseitig + 125 Begriffsseiten.
+- `claude/docs-feature-inventory` — Inventur der Altlasten.
+- `claude/feat-readiness` — Interview-Readiness-Spiegel (Etappe 3).
+- `claude/feat-belts-share` — Dojo-Gürtel + „Fortschritt teilen".
+- `claude/copy-detemplate-k1` — 32 Schablonen-Floskeln aus K1 entfernt, Stilguide-Entwurf.
+- `claude/chore-remove-legacy` — **Kettenende.** ~25.300 Zeilen Altlast entfernt (Freigabe erteilt), `/lesson/[id]`
+  nur noch Micro-Lektionen, Routing-Skript in den Layout-`<head>` verschoben (keine React-Warnung mehr).
 
-Am einfachsten: Branch 1 sofort mergen. Danach den jeweils letzten Branch der Kette (enthält alle davor) in einem
-Schritt, sobald der Code-Login mit echter Mail getestet ist.
+Separat, als Vorschlag: `claude/copy-sample-lessons` (baut auf dem Kettenende auf) — zwei Musterlektionen nach dem
+Stilguide (gezielte Eingriffe statt Neufassung) + typografische Apostrophe in der UI. Merge erst nach Durchsicht.
+
+**Merge-Voraussetzung:** Mail-Template mit `{{ .Token }}` in Supabase gesetzt und ein echter Login per Code geklappt
+(sonst bekommen Nutzer nach dem Merge keinen Code).
 
 ## Offene Aktionen für den Nutzer
-- Supabase-Dashboard: Mail-Template und Redirect-URLs laut `docs/supabase-email-template.md`.
-- `SUPABASE_SERVICE_ROLE_KEY` ist in `.env.local` leer → aus Supabase (Settings → API) eintragen, ebenso in Vercel
-  (Production). Ohne ihn meldet „Konto löschen" „gerade nicht verfügbar".
-- Domain: `NEXT_PUBLIC_SITE_URL=https://deine-domain` in Vercel setzen, sobald die Domain verbunden ist
-  (Sitemap, Robots, Metadaten nutzen sonst die Vercel-URL). Domain auch in Supabase Redirect-URLs eintragen.
-- OpenAI-Konsole: Nutzung prüfen, Ausgabenlimit setzen, ggf. Key rotieren.
-- 2FA: GitHub, Supabase, Vercel, OpenAI, Anthropic.
-- Vor öffentlichem Launch: eigenes SMTP (z.B. Resend mit der eigenen Domain), Impressum und Datenschutz (Angaben
-  des Nutzers nötig).
+- Supabase: im Browser anmelden, dann setzt Claude Template und Redirect-URLs laut `docs/supabase-email-template.md`
+  (Projekt `grjgmoiqzvnrpjxvlyaw`). Danach einmal echt per Code anmelden (Code kommt ins eigene Postfach).
+- `SUPABASE_SERVICE_ROLE_KEY` selbst in `.env.local` und Vercel eintragen (Secret — darf Claude nicht übertragen).
+- Vercel: im Browser anmelden und die Domain nennen; dann setzt Claude `NEXT_PUBLIC_SITE_URL` (kein Secret).
+- OpenAI-Ausgabenlimit, 2FA (GitHub, Supabase, Vercel, OpenAI, Anthropic) — selbst.
+- Vor öffentlichem Launch: eigenes SMTP (Resend + Domain), Impressum/Datenschutz (Angaben nötig).
 - Alter Ordner `C:\Users\kenow\.claude\Interview vorbereitung\career-dojo` bleibt als Backup bis Löschfreigabe.
 
 ## Hinweise für Sessions
-- Sessions immer in `C:\dev\career-dojo` starten. Eine Session, die im alten Ordner begann, startet die Vorschau
-  aus dem alten Ordner (dann: `npx next dev --port 3001` aus dem neuen Ordner und im Browser-Tab öffnen).
-- `next dev` (ab 16.4) schreibt `AGENTS.md` selbst um — das ist gewollt, einfach mitcommitten.
+- Sessions in `C:\dev\career-dojo` starten; dann läuft die Vorschau (`career-dojo`, Port 3000) aus dem richtigen Ordner.
+- `next dev` schreibt `AGENTS.md` selbst um — mitcommitten. Nach gelöschten Routen erst `next dev` starten, sonst
+  meldet der Typecheck veraltete Typen in `.next/dev/types`.
 - Prüf-Befehle: `npm run typecheck`, `npm run lint`, `npm test`, `npm run check:content`.
 
-## Befunde / Altlasten
-- `check:content`: 2 Hinweise — `acc-1-income-statement`, `acc-1c-ebit` (Prototyp-Lektionen) sind nicht in der
-  K-Navigation; gehören zur Feature-Inventur zusammen mit `/lesson/balance-sheet`, `/cash-flow-statement`,
-  `/three-statements-linked`, `/solve`, `/quiz`, `/review`, `src/data/*-content.ts`, `src/data/tracks.ts`.
-- Lint: 32 Warnungen (meist `set-state-in-effect` beim Laden aus localStorage) — bewusst als Warnung, Umbau später.
-- `/glossary` ist clientseitig gerendert mit Icons → für SEO serverseitig umbauen.
-- CSP fehlt bewusst noch (braucht Nonces).
-- RLS aktiv auf allen 4 Tabellen; Supabase Security Advisor einmal im Dashboard laufen lassen.
+## Befunde / Stand der Qualität
+- Lint: 9 Warnungen (0 Fehler). `check:content`: 49 Lektionen, 0 Fehler, 0 Hinweise. 37 Tests.
+- CSP fehlt bewusst noch (braucht Nonces). RLS aktiv auf allen 4 Tabellen.
+- Gürtel und Readiness-Höchststand liegen nur lokal (nicht in der Cloud).
 
 ## Nächste Schritte
-1. Altlasten löschen (nach Freigabe, siehe `docs/feature-inventory.md`), danach `/lesson/[id]` verschlanken.
-2. Stilguide freigeben → 2–3 Musterlektionen neu schreiben → Rest je Modul.
-3. Bindung Teil 2: Streak-Freeze, Erinnerungen (braucht SMTP/Domain), Freundes-Challenge.
-4. Analytics (PostHog EU + Einwilligung) und Rechtstexte, sobald Angaben/Keys vorliegen.
-5. Gürtel und Readiness in die Cloud synchronisieren (heute nur lokal).
+1. Nach Freigabe der Muster: Stilguide-Eingriffe modulweise auf alle Lektionen (gezielt, nicht neu schreiben).
+2. Bindung Teil 2: Streak-Freeze, Erinnerungen (braucht SMTP/Domain), Freundes-Challenge.
+3. Analytics (PostHog EU + Einwilligung) und Rechtstexte, sobald Angaben/Keys vorliegen.
+4. Gürtel/Readiness in Supabase synchronisieren.
 
 ## Entscheidungen
-- Projekt liegt unter `C:\dev\career-dojo`. Vorerst keine Monetarisierung, öffentlich und kostenlos.
-- `/` ist der neutrale Hub (Gold = Marke, Orange = IB). Routen bleiben (`/home`, `/course` …). Track-Spalte in der DB
-  erst beim zweiten Track. Keine KI-Live-Interview-Funktion vorerst.
-- Login: Code aus der Mail ist der Hauptweg, Link der Zweitweg.
-- Lektionen bleiben TypeScript. Keine Skills, keine E2E-Tests jetzt, kein Branch-Schutz auf master.
-- Prettier ohne Massenformatierung (VS Code formatiert nur geänderte Zeilen).
+- Projekt unter `C:\dev\career-dojo`. Vorerst keine Monetarisierung, öffentlich und kostenlos.
+- `/` ist der neutrale Hub (Gold = Marke, Orange = IB). Track-Spalte in der DB erst beim zweiten Track.
+- Keine KI-Live-Interview-Funktion vorerst. Login: Code zuerst, Link als Zweitweg.
+- Lektionen bleiben TypeScript. Texte: gezielte Eingriffe nach Stilguide statt Neufassung.
+- Kein Branch-Schutz auf master; Prettier ohne Massenformatierung.
