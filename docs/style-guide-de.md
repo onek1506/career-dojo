@@ -21,4 +21,11 @@ Ziel: Texte sollen klingen wie ein erfahrener Mensch, der etwas erklärt, nicht 
    „Game-Changer", Emojis in Lektionstexten.
 
 ## Vorgehen für die große Überarbeitung
-Zwei bis drei Musterlektionen nach diesem Guide neu schreiben → Freigabe → Rest je Modul.
+Befund aus den Musterlektionen: Die Inhalte sind gut (konkret, fachlich korrekt). Eine Neufassung würde mehr
+zerstören als verbessern. Deshalb **gezielte Eingriffe statt Neufassung**:
+- Bestätigungen („Genau.", „Richtig." als Satzanfang: K1 15×, K3 20×) durch eine inhaltliche Aussage ersetzen.
+- Gedankenstriche auf höchstens einen pro Absatz.
+- Formeln wie „Der ganze Kern, ein Satz:" streichen, die Aussage direkt hinschreiben.
+
+Muster (Branch `claude/copy-sample-lessons`): `k1-acc-5-cash-flow` und `k3-lbo-3-edge-cases`.
+Nach Freigabe: dieselben Eingriffe für die übrigen Lektionen, modulweise.

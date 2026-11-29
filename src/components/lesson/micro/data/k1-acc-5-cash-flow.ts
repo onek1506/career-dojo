@@ -27,7 +27,7 @@ export const k1CashFlowT1: MicroLessonData = {
       subtitle: 'Cash Flow, Teil 1',
       marcus: {
         subject: 'Re: 20 € mehr in der Kasse?',
-        body: 'Dein Laden hat dieses Jahr 20 € Gewinn gemacht. Heißt das, du hast 20 € mehr in der Kasse? Klingt logisch. Ist aber nicht immer so — und der Grund dafür bringt erstaunlich viele Bewerber ins Straucheln.',
+        body: 'Dein Laden hat dieses Jahr 20 € Gewinn gemacht. Heißt das, du hast 20 € mehr in der Kasse? Klingt logisch, stimmt aber oft nicht. Der Grund dafür bringt erstaunlich viele Bewerber ins Straucheln.',
       },
     },
     {
@@ -35,7 +35,7 @@ export const k1CashFlowT1: MicroLessonData = {
       eyebrow: 'BEISPIEL · DEIN KAFFEELADEN',
       heading: 'Verkauf auf Rechnung',
       paragraphs: [
-        'Stell dir vor, du verkaufst Kaffee an ein Büro nebenan für 100 €. Auf Rechnung — sie zahlen erst nächsten Monat.',
+        'Stell dir vor, du verkaufst Kaffee an ein Büro nebenan für 100 €. Auf Rechnung: Sie zahlen erst nächsten Monat.',
         'In deinem Gewinn zählt der Verkauf schon *heute*. Aber das Geld? Ist noch nicht da.',
       ],
     },
@@ -44,7 +44,7 @@ export const k1CashFlowT1: MicroLessonData = {
       eyebrow: 'DER UNTERSCHIED',
       heading: 'Zwei verschiedene Momente',
       paragraphs: [
-        'Da ist er, der Unterschied: **Gewinn** entsteht, wenn du etwas verkaufst. **Cash** — echtes Geld — bewegt sich erst, wenn tatsächlich bezahlt wird. Das ist oft nicht derselbe Moment.',
+        '**Gewinn** entsteht in dem Moment, in dem du verkaufst. **Cash**, also echtes Geld, bewegt sich erst, wenn jemand tatsächlich bezahlt. Das ist oft nicht derselbe Tag.',
       ],
     },
     {
@@ -54,7 +54,7 @@ export const k1CashFlowT1: MicroLessonData = {
       options: ['Gewinn, aber noch kein Cash', 'Beides', 'Nur Cash'],
       correctIndex: 0,
       solution: 'Der Verkauf zählt sofort im Gewinn, das Geld kommt erst später.',
-      marcusCorrect: 'Genau. Der Verkauf zählt, das Geld kommt später.',
+      marcusCorrect: 'Der Verkauf zählt heute, das Geld kommt nächsten Monat. Um genau diese Lücke geht es.',
       marcusWrong: 'Beim Verkauf auf Rechnung zählt der Gewinn sofort, das Geld kommt aber erst nächsten Monat.',
     },
     {
@@ -62,7 +62,7 @@ export const k1CashFlowT1: MicroLessonData = {
       eyebrow: 'BEISPIEL · DEIN KAFFEELADEN',
       heading: 'Geld weg, Gewinn fast unberührt',
       paragraphs: [
-        'Es geht auch umgekehrt. Du kaufst die große Espressomaschine für 50 € — bar bezahlt. Dein Cash ist sofort 50 € weniger.',
+        'Es geht auch umgekehrt. Du kaufst die große Espressomaschine für 50 € und zahlst bar. Dein Cash ist sofort 50 € weniger.',
         'Aber in deinem Gewinn taucht das kaum auf, weil eine Maschine ja jahrelang hält. Geld weg, Gewinn fast unberührt.',
       ],
     },
@@ -77,15 +77,15 @@ export const k1CashFlowT1: MicroLessonData = {
       ],
       correctIndex: 0,
       solution: 'Gewinn entsteht beim Verkauf, Geld fließt oft zu einem anderen Zeitpunkt.',
-      marcusCorrect: 'Richtig. Deshalb reicht die GuV allein nicht — man braucht den Blick aufs echte Geld.',
+      marcusCorrect: 'Deshalb reicht die GuV allein nicht. Wer wissen will, wie viel Geld da ist, muss aufs echte Geld schauen.',
       marcusWrong: 'Gewinn entsteht beim Verkauf, das Geld fließt oft zu einem anderen Zeitpunkt. Deshalb reicht der Gewinn allein nicht.',
     },
     {
       kind: 'concept',
       eyebrow: 'DER KERN',
-      heading: 'Ein Satz',
+      heading: 'Zum Mitnehmen',
       paragraphs: [
-        'Der ganze Kern, ein Satz: **Gewinn zeigt, ob dein Geschäft funktioniert. Cash zeigt, ob gerade Geld da ist. Beides ist nicht dasselbe.**',
+        '**Gewinn zeigt, ob dein Geschäft funktioniert. Cash zeigt, ob gerade Geld da ist. Beides ist nicht dasselbe.**',
       ],
     },
     {
@@ -93,7 +93,7 @@ export const k1CashFlowT1: MicroLessonData = {
       eyebrow: 'AUSBLICK',
       heading: 'Das dritte Dokument',
       paragraphs: [
-        'Weil das so wichtig ist, gibt es ein eigenes drittes Dokument, das nur das echte Geld verfolgt. Wie das aufgebaut ist, siehst du als Nächstes — in drei einfachen Schubladen.',
+        'Weil das so wichtig ist, gibt es ein eigenes drittes Dokument, das nur das echte Geld verfolgt. Es sortiert jede Geldbewegung in drei Schubladen. Die schauen wir uns als Nächstes an.',
       ],
     },
     {

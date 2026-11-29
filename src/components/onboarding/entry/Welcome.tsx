@@ -11,7 +11,7 @@ export default function Welcome({ currentStep, totalSteps, onNext }: OnboardingS
 
   return (
     <OnboardingLayout currentStep={currentStep} totalSteps={totalSteps} showProgress={false} footer={
-      <LessonFooterCTA onClick={onNext} label="Los geht's" />
+      <LessonFooterCTA onClick={onNext} label="Los geht’s" />
     }>
       <div className="flex flex-col gap-6">
         <div className="flex flex-col gap-2">

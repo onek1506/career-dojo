@@ -37,7 +37,7 @@ export default function Ready({ currentStep, totalSteps, profile, onBack, onNext
         <h2 className="font-[family-name:var(--font-is-serif)] text-2xl sm:text-4xl text-is-text-primary leading-tight">
           {copy.heading}
         </h2>
-        <MarcusNote subject="Re: Los geht's" body={copy.body} />
+        <MarcusNote subject="Re: Los geht’s" body={copy.body} />
       </div>
     </OnboardingLayout>
   );

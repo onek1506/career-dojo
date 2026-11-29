@@ -252,7 +252,7 @@ export default function MiniCheckSlide({
                   {hasMarcus && (
                     <MarcusNote
                       tone="gentle"
-                      body="Kein Problem, das verstehst du jetzt fürs nächste Mal. Weiter geht's."
+                      body="Kein Problem, das verstehst du jetzt fürs nächste Mal. Weiter geht’s."
                     />
                   )}
                   <div className="self-start flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-is-bg-secondary border border-is-error">

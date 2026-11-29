@@ -19,7 +19,7 @@ export const k3LboEdgeCases: MicroLessonData = {
       subtitle: 'Block D · LBO, Advanced',
       marcus: {
         subject: 'Re: Der Rest des Werkzeugkastens',
-        body: 'Drei Dinge, die in einem Superday gern als Nachfrage kommen, gerade weil sie nicht im Standardgerüst stehen: Dividend Recaps, Add-ons, und die Frage, die die meisten kalt erwischt — wie du mit Zirkularität im Modell umgehst. Testfrage zuerst.',
+        body: 'Drei Dinge, die in einem Superday gern als Nachfrage kommen, gerade weil sie nicht im Standardgerüst stehen: Dividend Recaps, Add-ons und die Frage, die die meisten kalt erwischt: Wie gehst du mit Zirkularität im Modell um? Erst die Testfrage.',
       },
     },
     {
@@ -34,8 +34,8 @@ export const k3LboEdgeCases: MicroLessonData = {
       ],
       correctIndex: 0,
       solution: 'Ein günstiger zugekaufter Betrieb zieht das gewichtete Gesamtmultiple nach unten.',
-      marcusCorrect: 'Richtig, sofort erkannt. Weiter zu Dividend Recaps und Zirkularität.',
-      marcusWrong: 'Das Add-on wird günstiger eingekauft als die Plattform selbst — das drückt das EBITDA-gewichtete Gesamtmultiple nach unten, näher an das Add-on-Multiple. Genau das ist Multiple Arbitrage.',
+      marcusCorrect: 'Multiple Arbitrage sitzt. Die Auffrischung überspringst du, weiter mit Dividend Recaps und Zirkularität.',
+      marcusWrong: 'Das Add-on wird günstiger eingekauft als die Plattform selbst. Das drückt das EBITDA-gewichtete Gesamtmultiple nach unten, näher an das Add-on-Multiple. Genau das ist Multiple Arbitrage.',
       skipIfCorrectToIndex: 5,
     },
     {
@@ -96,7 +96,7 @@ export const k3LboEdgeCases: MicroLessonData = {
       ],
       correctIndex: 0,
       solution: 'Beginn-Stand ist bereits bekannt, bevor die Periode gerechnet wird — kein Kreis nötig.',
-      marcusCorrect: 'Richtig. Die pragmatische Lösung, die im Interview sofort überzeugt.',
+      marcusCorrect: 'Das ist die pragmatische Lösung, und genau die überzeugt im Interview sofort.',
       marcusWrong: 'Der Schuldenstand zu Periodenbeginn ist bereits bekannt, bevor irgendetwas anderes berechnet wird — Zinsen darauf zu basieren durchbricht den Kreis, ohne einen Excel-Schalter zu brauchen. Durchschnitts- oder Endstand-basierte Zinsen erzeugen die Zirkularität erst.',
     },
     {
@@ -104,8 +104,8 @@ export const k3LboEdgeCases: MicroLessonData = {
       eyebrow: 'DIE FALLE',
       heading: 'Auf die Zirkularitäts-Frage keine Antwort haben',
       paragraphs: [
-        'Die eigentliche Falle hier ist nicht ein Rechenfehler — es ist Schweigen. Wer die Zirkularitäts-Frage noch nie gehört hat, wirkt, als hätte er nie selbst ein LBO-Modell gebaut, nur die fertige Struktur auswendig gelernt.',
-        'Die Standardantwort sitzt: Zinsen auf den Beginn-Stand rechnen als pragmatische Lösung nennen, den Excel-Zirkularitäts-Schalter als Alternative erwähnen. Zwei Sätze reichen — aber sie müssen kommen, ohne zu zögern.',
+        'Die eigentliche Falle ist hier kein Rechenfehler, sondern Schweigen. Wer die Zirkularitäts-Frage noch nie gehört hat, wirkt, als hätte er nie selbst ein LBO-Modell gebaut, nur die fertige Struktur auswendig gelernt.',
+        'Die Standardantwort sitzt: Zinsen auf den Beginn-Stand rechnen als pragmatische Lösung nennen, den Excel-Zirkularitäts-Schalter als Alternative erwähnen. Zwei Sätze reichen. Sie müssen nur ohne Zögern kommen.',
       ],
     },
     {
@@ -120,7 +120,7 @@ export const k3LboEdgeCases: MicroLessonData = {
       ],
       correctIndex: 0,
       solution: 'Frühere Cash-Rückflüsse heben den annualisierten IRR, auch wenn das Risiko durch mehr Leverage steigt.',
-      marcusCorrect: 'Richtig. Zeit-Logik, aktiv herbeigeführt.',
+      marcusCorrect: 'Zeit-Logik, diesmal aktiv herbeigeführt: Früheres Geld hebt den IRR.',
       marcusWrong: 'Ein Dividend Recap gibt Kapital früher an die Fondsinvestoren zurück — das hebt den annualisierten IRR, selbst wenn der spätere Exit-Erlös dadurch etwas geringer ausfällt. Der Preis: höheres Risiko durch mehr Verschuldung.',
     },
     {
@@ -147,7 +147,7 @@ export const k3LboEdgeCases: MicroLessonData = {
       doneLabel: 'Lektion 11 abgeschlossen.',
       marcus: {
         subject: 'Re: LBO-Block abgeschlossen',
-        body: 'Multiple Arbitrage, Dividend Recaps, Zirkularität sauber beantwortet — der LBO-Block ist komplett. Als Nächstes ein Themenwechsel: klassische Brain Teaser, strukturiert statt geraten gelöst.',
+        body: 'Multiple Arbitrage, Dividend Recaps und Zirkularität kannst du jetzt sauber beantworten. Damit ist der LBO-Block komplett. Als Nächstes ein Themenwechsel: klassische Brain Teaser, strukturiert statt geraten gelöst.',
       },
       next: { title: 'Brain Teaser, strukturiert gelöst', meta: '8 Min · +40 XP' },
     },
