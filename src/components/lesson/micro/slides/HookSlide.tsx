@@ -1,6 +1,5 @@
 'use client';
 
-import { ArrowRight } from 'lucide-react';
 import LessonLayout from '../../LessonLayout';
 import LessonFooterCTA from '../../LessonFooterCTA';
 import MarcusNote from '../../MarcusNote';
@@ -27,7 +26,7 @@ export default function HookSlide({ slide, currentStep, totalSteps, onBack, onNe
       currentStep={currentStep}
       totalSteps={totalSteps}
       onBack={onBack}
-      footer={<LessonFooterCTA onClick={handleNext} label="Los geht's" icon={<ArrowRight size={16} />} />}
+      footer={<LessonFooterCTA onClick={handleNext} label="Los geht’s" />}
     >
       <div className="flex flex-col gap-5 sm:gap-6">
         <div className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted tracking-wider uppercase">

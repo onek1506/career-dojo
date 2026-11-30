@@ -10,11 +10,14 @@ import { getProfile } from '@/lib/onboarding/profile';
 import { toMasteryCategory, RECALL_HARDNESS } from '@/lib/mastery/config';
 import { recordConceptAttempt } from '@/lib/mastery/engine';
 import type { SelfRating } from './slides/RecallSlide';
-import LessonSidePanel from '../LessonSidePanel';
-import { LessonSidePanelProvider } from '../LessonSidePanelContext';
+import { LessonGuideProvider, type LessonGuideData } from '../LessonGuide';
+import { coveredSoFar, currentGoal, isQuestionOpen, lessonPhases, phaseOf, termsOnSlide } from './guide';
+import { GLOSSARY_ENTRIES } from '@/lib/glossary/entries';
+import { clearResume, readResume, saveResume } from '@/lib/lesson/resume';
 import MicroSlideView from './MicroSlideView';
 import { microTotalXp, microAccuracy, calculateQuizXp } from './xp';
 import { takeHandoff } from '@/lib/lesson/handoff';
+import { resolveEntryStep } from './entry-step';
 import type {
   MicroLessonData,
   MicroRetentionResults,
@@ -29,24 +32,6 @@ function isGraded(slide: MicroSlide): slide is MiniCheckSlide | NumberSlide {
   return slide.kind === 'minicheck' || slide.kind === 'number';
 }
 
-function slideLabel(slide: MicroSlide, index: number): string {
-  const n = String(index + 1).padStart(2, '0');
-  switch (slide.kind) {
-    case 'hook':
-      return `${n} Briefing`;
-    case 'minicheck':
-    case 'number':
-      return `${n} Mini-Check`;
-    case 'recall':
-      return `${n} Wiederholung`;
-    case 'summary':
-      return `${n} Zusammenfassung`;
-    case 'retention':
-      return `${n} Abschluss`;
-    default:
-      return `${n} Konzept`;
-  }
-}
 
 export default function MicroLesson({ data }: { data: MicroLessonData }) {
   const router = useRouter();
@@ -71,7 +56,6 @@ export default function MicroLesson({ data }: { data: MicroLessonData }) {
     () => data.slides.flatMap((s) => (isGraded(s) ? [s.id] : [])),
     [data],
   );
-  const slideLabels = useMemo(() => data.slides.map((s, i) => slideLabel(s, i)), [data]);
 
   const totalSteps = data.slides.length;
   const slide = data.slides[currentStep];
@@ -127,21 +111,31 @@ export default function MicroLesson({ data }: { data: MicroLessonData }) {
     setQuizResults((prev) => ({ ...prev, [key]: result }));
   };
 
-  // Landing-page handoff: the first question was already answered on "/",
-  // so record that answer and continue on slide 2. Rendering waits one
-  // frame for this check to avoid flashing the already-answered question.
+  // Landing-page handoff: a question of this lesson was already answered on
+  // "/", so continue where that leaves the learner (see entry-step.ts).
+  // Rendering waits one frame for this check to avoid flashing slide 1.
   const [handoffChecked, setHandoffChecked] = useState(false);
   useEffect(() => {
     const handoff = takeHandoff(data.id);
-    const first = data.slides[0];
-    if (handoff && isGraded(first) && first.id === handoff.slideId) {
-      const attempts: 1 | 2 = handoff.correct ? 1 : 2;
-      handleAnswer(first.id, {
-        correct: handoff.correct,
-        attempts,
-        ...calculateQuizXp(handoff.correct, attempts, first.baseXp ?? 10),
-      });
-      setCurrentStep(1);
+    const entry = handoff ? resolveEntryStep(data.slides, handoff.slideId, handoff.correct) : null;
+    if (handoff && entry) {
+      const answered = data.slides.find((s) => isGraded(s) && s.id === handoff.slideId);
+      if (entry.recordAnswer && answered && isGraded(answered)) {
+        const attempts: 1 | 2 = handoff.correct ? 1 : 2;
+        handleAnswer(answered.id, {
+          correct: handoff.correct,
+          attempts,
+          ...calculateQuizXp(handoff.correct, attempts, answered.baseXp ?? 10),
+        });
+      }
+      setCurrentStep(entry.step);
+    } else {
+      // Paused earlier ("Pause" in the header): continue at the same slide.
+      const resume = readResume();
+      if (resume && resume.lessonId === data.id && resume.totalSteps === data.slides.length) {
+        setQuizResults((prev) => ({ ...prev, ...resume.quizResults }));
+        setCurrentStep(Math.min(resume.step, data.slides.length - 2));
+      }
     }
     setHandoffChecked(true);
     // Runs once per lesson; handleAnswer only reads stable lesson data here.
@@ -187,8 +181,18 @@ export default function MicroLesson({ data }: { data: MicroLessonData }) {
       setFinalElapsed(Math.floor((Date.now() - startTime) / 1000));
       completeLesson(data.id, microTotalXp(quizResults));
       setCompletionFinalized(true);
+      clearResume(data.id);
     }
     setCurrentStep(nextStep);
+  };
+
+  // "Pause": keep the place (and answers so far), go home. Home offers to
+  // continue; reopening the lesson restores the step (see effect above).
+  const handlePause = () => {
+    if (!isLast) {
+      saveResume({ lessonId: data.id, title: data.titleDe, step: currentStep, totalSteps, quizResults });
+    }
+    router.push('/home');
   };
 
   const goBack = () => {
@@ -203,20 +207,22 @@ export default function MicroLesson({ data }: { data: MicroLessonData }) {
     setCurrentStep((s) => s - 1);
   };
 
-  const sidePanel = (
-    <LessonSidePanel
-      moduleLabel={data.module}
-      lessonTitle={data.titleDe}
-      slideLabels={slideLabels}
-      currentStep={currentStep + 1}
-      totalSteps={totalSteps}
-    />
-  );
+  const phases = lessonPhases(data.slides);
+  const guide: LessonGuideData = {
+    phases,
+    phaseIndex: phases.indexOf(phaseOf(data.slides, currentStep)),
+    stepLabel: `${currentStep + 1} / ${totalSteps}`,
+    current: currentGoal(slide, quizIndex, quizOrder.length),
+    sofar: coveredSoFar(data.slides, currentStep),
+    terms: termsOnSlide(slide, GLOSSARY_ENTRIES),
+    locked: isQuestionOpen(slide, quizResults),
+    onPause: handlePause,
+  };
 
   if (!handoffChecked) return null;
 
   return (
-    <LessonSidePanelProvider value={sidePanel}>
+    <LessonGuideProvider value={guide}>
       <MicroSlideView
         key={currentStep}
         slide={slide}
@@ -232,6 +238,6 @@ export default function MicroLesson({ data }: { data: MicroLessonData }) {
         recallHardness={recallHardness}
         onRecall={handleRecall}
       />
-    </LessonSidePanelProvider>
+    </LessonGuideProvider>
   );
 }

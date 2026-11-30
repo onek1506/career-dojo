@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
 import { LANDING } from '@/components/landing/content';
-import EntryQuestion from '@/components/landing/EntryQuestion';
+import EntryQuestion, { type EntryQuestionData } from '@/components/landing/EntryQuestion';
 import { SiteFooter, SiteHeader } from '@/components/site/SiteChrome';
 import { MICRO_LESSONS } from '@/components/lesson/micro/registry';
-import { k1StartJahreskarte } from '@/components/lesson/micro/data/k1-start-jahreskarte';
 
 export const metadata: Metadata = {
   title: { absolute: 'Career Dojo · Interview-Vorbereitung für Investment Banking' },
@@ -18,14 +17,27 @@ const mono = 'font-[family-name:var(--font-is-mono)]';
 const serif = 'font-[family-name:var(--font-is-serif)]';
 const sans = 'font-[family-name:var(--font-is-sans)]';
 
-function entryQuestion() {
-  const s = k1StartJahreskarte.slides[0];
-  if (s.kind !== 'minicheck' || !s.prompt || !s.options || !s.optionFeedback || s.correctIndex === undefined) {
-    throw new Error('Entry lesson must start with a static mini-check that has optionFeedback.');
-  }
-  return { id: s.id, prompt: s.prompt, options: s.options, correctIndex: s.correctIndex, optionFeedback: s.optionFeedback };
+// Resolve each configured entry question from the lesson data, so the landing
+// page always shows exactly what the lesson would ask.
+function entryQuestions(): EntryQuestionData[] {
+  return LANDING.hero.entries.map((e) => {
+    const s = MICRO_LESSONS[e.lessonId]?.slides.find((x) => x.kind === 'minicheck' && x.id === e.slideId);
+    if (!s || s.kind !== 'minicheck' || !s.prompt || !s.options || !s.optionFeedback || s.correctIndex === undefined) {
+      throw new Error(`Entry question ${e.slideId} must be a static mini-check with optionFeedback.`);
+    }
+    return {
+      level: e.level,
+      label: e.label,
+      lessonId: e.lessonId,
+      slideId: s.id,
+      prompt: s.prompt,
+      options: s.options,
+      correctIndex: s.correctIndex,
+      optionFeedback: s.optionFeedback,
+    };
+  });
 }
-const entry = entryQuestion();
+const entries = entryQuestions();
 
 function lessonCount(prefix: string): number {
   return Object.keys(MICRO_LESSONS).filter((id) => id.startsWith(`${prefix}-`)).length;
@@ -43,15 +55,11 @@ export default function LandingPage() {
         <section className="pt-8 sm:pt-20 pb-16 sm:pb-24 flex flex-col gap-8">
           <h1 className={`${sans} text-sm sm:text-base text-is-text-secondary`}>{hero.title}</h1>
           <EntryQuestion
-            lessonId={k1StartJahreskarte.id}
-            slideId={entry.id}
-            prompt={entry.prompt}
-            options={entry.options}
-            correctIndex={entry.correctIndex}
-            optionFeedback={entry.optionFeedback}
+            entries={entries}
             trust={hero.trust}
             continueCta={hero.continueCta}
-            continueNote={hero.continueNote}
+            harder={hero.harder}
+            hardest={hero.hardest}
             levelLink={hero.levelLink}
           />
         </section>

@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, RotateCcw } from 'lucide-react';
 import LessonLayout from '../../LessonLayout';
 import MarcusNote from '../../MarcusNote';
 import {
@@ -116,11 +115,9 @@ export default function MiniCheckSlide({
   let ctaLabel: string;
   let ctaAction: () => void;
   let ctaDisabled = false;
-  let ctaArrow = false;
   if (isResolved) {
     ctaLabel = 'Weiter';
     ctaAction = handleNext;
-    ctaArrow = true;
   } else if (isWrongFirst) {
     if (selected !== null) {
       ctaLabel = 'Antwort prüfen';
@@ -148,19 +145,16 @@ export default function MiniCheckSlide({
           : 'bg-is-accent text-is-bg-primary hover:bg-is-accent-hover',
       ].join(' ')}
     >
-      {isWrongFirst && selected !== null ? <RotateCcw size={14} /> : null}
       {ctaLabel}
-      {ctaArrow && <ArrowRight size={16} />}
     </button>
   );
 
-  const xpShown = isWrongFirst || isWrongFinal ? Math.floor(baseXp / 2) : baseXp;
 
   return (
     <LessonLayout currentStep={currentStep} totalSteps={totalSteps} onBack={onBack} footer={footer}>
       <div className="flex flex-col gap-5">
         <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted tracking-wider uppercase">
-          Frage {quizIndex} / {quizTotal} · +{xpShown} XP
+          Frage {quizIndex} / {quizTotal}
         </span>
 
         <h2 className="font-[family-name:var(--font-is-serif)] text-xl sm:text-3xl font-medium text-is-text-primary leading-tight">
@@ -244,7 +238,7 @@ export default function MiniCheckSlide({
                   <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted">
                     {solvedOnAttempt === 1
                       ? `${priorStreak + 1} in Folge richtig`
-                      : `Beim zweiten Versuch geschafft · +${Math.floor(baseXp / 2)} XP`}
+                      : 'Im zweiten Versuch geschafft'}
                   </span>
                 </>
               )}

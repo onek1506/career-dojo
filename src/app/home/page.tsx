@@ -11,10 +11,12 @@ import {
 import { getNextLesson, getLessonById } from '@/lib/home/lesson-registry';
 import { getMarcusDailyMessage } from '@/lib/home/marcus-messages';
 import { getProfile } from '@/lib/onboarding/profile';
+import { readResume } from '@/lib/lesson/resume';
 import BottomNav from '@/components/home/BottomNav';
 import MarcusDailyMessage from '@/components/home/MarcusDailyMessage';
 import NextLessonCard from '@/components/home/NextLessonCard';
 import TodaySessionCard from '@/components/home/TodaySessionCard';
+import ResumeLessonCard from '@/components/home/ResumeLessonCard';
 import ReadinessTeaser from '@/components/home/ReadinessTeaser';
 import StreakBar from '@/components/home/StreakBar';
 import InterviewCountdown from '@/components/home/InterviewCountdown';
@@ -22,9 +24,11 @@ import InterviewCountdown from '@/components/home/InterviewCountdown';
 export default function HomePage() {
   const router = useRouter();
   const [state, setState] = useState<UserState | null>(null);
+  const [pausedLessonId, setPausedLessonId] = useState<string | null>(null);
 
   useEffect(() => {
     setState(getUserState());
+    setPausedLessonId(readResume()?.lessonId ?? null);
   }, []);
 
   if (!state) {
@@ -64,10 +68,15 @@ export default function HomePage() {
         <div className="max-w-2xl mx-auto px-6 pt-[max(3rem,env(safe-area-inset-top))] flex flex-col gap-6">
           <MarcusDailyMessage message={marcusMessage} />
 
+          <ResumeLessonCard />
+
           {showSessionCard ? (
             <TodaySessionCard />
           ) : nextLesson ? (
-            <NextLessonCard lesson={nextLesson} onStart={() => router.push(nextLesson.route)} />
+            // The paused-lesson line above already offers this lesson.
+            nextLesson.id === pausedLessonId ? null : (
+              <NextLessonCard lesson={nextLesson} onStart={() => router.push(nextLesson.route)} />
+            )
           ) : (
             <AllLessonsCompleteCard />
           )}

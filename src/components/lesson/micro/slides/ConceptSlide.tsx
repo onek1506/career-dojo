@@ -1,6 +1,5 @@
 'use client';
 
-import { ArrowRight } from 'lucide-react';
 import LessonLayout from '../../LessonLayout';
 import LessonFooterCTA from '../../LessonFooterCTA';
 import MarcusNote from '../../MarcusNote';
@@ -27,7 +26,7 @@ export default function ConceptSlide({ slide, currentStep, totalSteps, onBack, o
       currentStep={currentStep}
       totalSteps={totalSteps}
       onBack={onBack}
-      footer={<LessonFooterCTA onClick={handleNext} label="Weiter" icon={<ArrowRight size={16} />} />}
+      footer={<LessonFooterCTA onClick={handleNext} label="Weiter" />}
     >
       <div className="flex flex-col gap-5">
         {slide.eyebrow && (

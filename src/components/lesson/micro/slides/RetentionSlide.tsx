@@ -1,13 +1,13 @@
 'use client';
 
-import { useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, X } from 'lucide-react';
 import LessonLayout from '../../LessonLayout';
 import MarcusNote from '../../MarcusNote';
 import { playClickSound, playCompleteSound } from '@/lib/sounds';
-import { formatDuration } from '@/lib/lesson/format';
+import { useAuth } from '@/lib/supabase/AuthProvider';
+import { getProfile, saveProfile } from '@/lib/onboarding/profile';
+import { INTERVAL_STAGE_DAYS, toMasteryCategory } from '@/lib/mastery/config';
 import { rich } from '../rich';
 import type { MicroRetentionResults, RetentionSlide as RetentionSlideData } from '../types';
 
@@ -20,14 +20,36 @@ interface Props {
   results?: MicroRetentionResults;
 }
 
+const mono = 'font-[family-name:var(--font-is-mono)]';
+const serif = 'font-[family-name:var(--font-is-serif)]';
+const sans = 'font-[family-name:var(--font-is-sans)]';
+
+function daysUntil(isoDate: string): number {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const target = new Date(`${isoDate}T00:00:00`);
+  return Math.round((target.getTime() - today.getTime()) / 86_400_000);
+}
+
+/**
+ * Lesson end. Peak-end: what you can now, when it comes back, one clear next
+ * step. No XP, no score circle; the interview date is asked here once, after
+ * the first success, because it turns practice into a plan.
+ */
 export default function RetentionSlide({ slide, currentStep, totalSteps, onBack, onNext, results }: Props) {
   const router = useRouter();
+  const { user } = useAuth();
 
-  const accuracy = results?.accuracy ?? 0;
-  const elapsed = formatDuration(results?.elapsedSeconds ?? 0);
-  const xp = results?.totalXp ?? 0;
+  const [profile] = useState(() => getProfile());
+  const returnDays = INTERVAL_STAGE_DAYS[toMasteryCategory(profile.entryCategory)][1];
+  const [interviewDate, setInterviewDate] = useState<string | null>(profile.interviewDate);
+  const [draftDate, setDraftDate] = useState('');
+  const [dateDismissed, setDateDismissed] = useState(false);
+
   const correctCount = results?.correctCount ?? 0;
-  const totalCount = Math.max(results?.totalCount ?? 0, 1);
+  const totalCount = results?.totalCount ?? 0;
+  const minutes = Math.round((results?.elapsedSeconds ?? 0) / 60);
+  const elapsed = minutes < 1 ? 'unter einer Minute' : minutes === 1 ? '1 Minute' : `${minutes} Minuten`;
 
   useEffect(() => {
     playCompleteSound();
@@ -38,169 +60,99 @@ export default function RetentionSlide({ slide, currentStep, totalSteps, onBack,
     onNext();
   };
 
-  const handleExit = () => {
+  const handleStop = () => {
     playClickSound();
-    router.push('/course');
+    router.push('/home');
   };
 
+  const saveDate = () => {
+    if (!draftDate) return;
+    saveProfile({ interviewDate: draftDate });
+    setInterviewDate(draftDate);
+  };
+
+  const showDateAsk = !profile.interviewDate && !dateDismissed;
+  const remaining = interviewDate ? daysUntil(interviewDate) : null;
+
+  const footer = (
+    <button
+      type="button"
+      onClick={handleStartNext}
+      className={`${sans} w-full min-h-[44px] py-3 sm:py-4 rounded-lg font-semibold bg-is-accent text-is-bg-primary hover:bg-is-accent-hover transition-colors`}
+    >
+      {slide.next ? `Weiter: ${slide.next.title}` : 'Zurück zum Kurs'}
+    </button>
+  );
+
   return (
-    <LessonLayout currentStep={currentStep} totalSteps={totalSteps} onBack={onBack} footer={null}>
-      <div className="flex flex-col gap-6 sm:gap-8">
-        {/* Result header */}
-        <section className="flex flex-col items-center gap-4 text-center">
-          <ResultCircle correctCount={correctCount} totalCount={totalCount} />
-          <h2 className="font-[family-name:var(--font-is-serif)] text-2xl sm:text-3xl text-is-text-primary mt-2">
-            {slide.doneLabel}
-          </h2>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full bg-is-bg-secondary border border-is-bg-border rounded-lg p-4">
-            <Stat label="ACCURACY" value={`${accuracy}%`} />
-            <Stat label="TIME" value={elapsed} />
-            <Stat label="XP EARNED" value={`+${xp}`} />
-          </div>
-        </section>
-
-        {/* Marcus feedback */}
-        <section>
-          <MarcusNote tone="gentle" subject={slide.marcus.subject} body={rich(slide.marcus.body)} />
-        </section>
-
-        {/* Next action + exit */}
-        <section className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {slide.next ? (
-            <ActionCard
-              tag={slide.next.tag ?? 'EMPFOHLEN'}
-              title={slide.next.title}
-              subtitle={slide.next.meta}
-              ctaLabel="Jetzt starten"
-              primary
-              onClick={handleStartNext}
-              icon={<ArrowRight size={14} />}
-            />
-          ) : (
-            <ActionCard
-              tag="GESCHAFFT"
-              title="Alle Lektionen abgeschlossen"
-              subtitle="Zurück zum Kurs"
-              ctaLabel="Weiter"
-              primary
-              onClick={handleStartNext}
-              icon={<ArrowRight size={14} />}
-            />
+    <LessonLayout currentStep={currentStep} totalSteps={totalSteps} onBack={onBack} footer={footer}>
+      <div className="flex flex-col gap-8">
+        <section className="flex flex-col gap-3">
+          <h2 className={`${serif} text-3xl sm:text-4xl text-is-text-primary leading-tight`}>{slide.doneLabel}</h2>
+          {totalCount > 0 && (
+            <p className={`${mono} text-sm text-is-text-secondary tabular-nums`}>
+              {correctCount} von {totalCount} richtig · {elapsed}
+            </p>
           )}
-          <ActionCard
-            tag="PAUSE"
-            title="Lektion beenden"
-            subtitle="Streak gesichert"
-            ctaLabel="Beenden"
-            onClick={handleExit}
-            icon={<X size={14} />}
-            dimmed
-          />
+          <p className={`${sans} text-sm text-is-text-secondary`}>
+            {user
+              ? `Das Thema kommt in ${returnDays} Tagen wieder, kurz bevor du es vergessen würdest.`
+              : `Mit Konto kommt das Thema in ${returnDays} Tagen wieder, kurz bevor du es vergessen würdest.`}
+          </p>
         </section>
+
+        <MarcusNote body={rich(slide.marcus.body)} />
+
+        {showDateAsk && (
+          <section className="flex flex-col gap-3 border-t border-is-bg-border pt-6">
+            {interviewDate && remaining !== null ? (
+              <p className={`${sans} text-base text-is-text-primary`}>
+                {remaining > 0
+                  ? `Notiert. Noch ${remaining} Tage bis zum Interview.`
+                  : 'Notiert. Viel Erfolg im Interview.'}
+              </p>
+            ) : (
+              <>
+                <label htmlFor="interview-date" className={`${sans} text-base text-is-text-primary`}>
+                  Wann ist dein Interview?
+                </label>
+                <div className="flex flex-wrap items-center gap-3">
+                  <input
+                    id="interview-date"
+                    type="date"
+                    value={draftDate}
+                    onChange={(e) => setDraftDate(e.target.value)}
+                    className={`${mono} min-h-[44px] rounded-lg border border-is-bg-border bg-is-bg-secondary px-3 text-is-text-primary [color-scheme:dark]`}
+                  />
+                  <button
+                    type="button"
+                    onClick={saveDate}
+                    disabled={!draftDate}
+                    className={`${sans} min-h-[44px] px-4 rounded-lg border border-is-text-muted text-sm text-is-text-primary disabled:opacity-40`}
+                  >
+                    Speichern
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setDateDismissed(true)}
+                    className={`${sans} min-h-[44px] text-sm text-is-text-muted underline underline-offset-4`}
+                  >
+                    Noch offen
+                  </button>
+                </div>
+              </>
+            )}
+          </section>
+        )}
+
+        <button
+          type="button"
+          onClick={handleStop}
+          className={`${sans} self-start min-h-[44px] text-sm text-is-text-muted underline underline-offset-4 hover:text-is-text-primary`}
+        >
+          Für heute aufhören
+        </button>
       </div>
     </LessonLayout>
-  );
-}
-
-function ResultCircle({ correctCount, totalCount }: { correctCount: number; totalCount: number }) {
-  const radius = 38;
-  const stroke = 4;
-  const circumference = 2 * Math.PI * radius;
-  const dash = (correctCount / totalCount) * circumference;
-
-  return (
-    <div className="relative w-[80px] h-[80px] sm:w-[120px] sm:h-[120px]">
-      <svg viewBox="0 0 84 84" className="w-full h-full -rotate-90">
-        <circle cx={42} cy={42} r={radius} fill="none" stroke="var(--is-bg-border)" strokeWidth={stroke} />
-        <motion.circle
-          cx={42}
-          cy={42}
-          r={radius}
-          fill="none"
-          stroke="var(--is-accent)"
-          strokeWidth={stroke}
-          strokeLinecap="round"
-          strokeDasharray={circumference}
-          initial={{ strokeDashoffset: circumference }}
-          animate={{ strokeDashoffset: circumference - dash }}
-          transition={{ duration: 1.2, ease: 'easeOut' }}
-        />
-      </svg>
-      <div className="absolute inset-0 flex items-center justify-center">
-        <span className="font-[family-name:var(--font-is-serif)] text-2xl sm:text-4xl text-is-text-primary">
-          {correctCount} / {totalCount}
-        </span>
-      </div>
-    </div>
-  );
-}
-
-function Stat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex flex-col gap-0.5 items-start">
-      <span className="font-[family-name:var(--font-is-mono)] text-[10px] text-is-text-muted uppercase tracking-widest">
-        {label}
-      </span>
-      <span className="font-[family-name:var(--font-is-mono)] text-xl sm:text-3xl text-is-text-primary tabular-nums">
-        {value}
-      </span>
-    </div>
-  );
-}
-
-function ActionCard({
-  tag,
-  title,
-  subtitle,
-  ctaLabel,
-  primary,
-  dimmed,
-  onClick,
-  icon,
-}: {
-  tag?: string;
-  title: string;
-  subtitle: string;
-  ctaLabel: string;
-  primary?: boolean;
-  dimmed?: boolean;
-  onClick: () => void;
-  icon?: React.ReactNode;
-}) {
-  return (
-    <div
-      className={[
-        'flex flex-col gap-3 p-4 rounded-lg bg-is-bg-secondary border transition-opacity duration-200',
-        primary ? 'border-is-accent' : 'border-is-bg-border',
-        dimmed ? 'opacity-80' : '',
-      ].join(' ')}
-    >
-      {tag && (
-        <span className="font-[family-name:var(--font-is-mono)] text-[10px] text-is-accent uppercase tracking-wider">
-          {tag}
-        </span>
-      )}
-      <div className="flex flex-col gap-1 flex-1">
-        <span className="font-[family-name:var(--font-is-sans)] text-sm font-semibold text-is-text-primary">
-          {title}
-        </span>
-        <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted">{subtitle}</span>
-      </div>
-      <button
-        type="button"
-        onClick={onClick}
-        className={[
-          'flex items-center justify-center gap-1.5 py-2 min-h-[44px] rounded-md font-[family-name:var(--font-is-sans)] text-sm font-semibold',
-          'transition-all duration-200',
-          primary
-            ? 'bg-is-accent text-is-bg-primary hover:bg-is-accent-hover'
-            : 'bg-is-bg-tertiary border border-is-bg-border text-is-text-primary hover:border-is-text-muted',
-        ].join(' ')}
-      >
-        {ctaLabel}
-        {icon}
-      </button>
-    </div>
   );
 }

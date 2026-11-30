@@ -34,6 +34,12 @@ export const k3AccAdvancedLinkages: MicroLessonData = {
       solution: 'Nur die Abschreibung trifft die GuV: NI −7. CFO = −7 + 10 = +3. CFI = −20. Netto: 3 − 20 = −17.',
       marcusCorrect: 'Richtig, ohne Umweg. Weiter zum Kern — die Auffrischung brauchst du nicht.',
       marcusWrong: 'CapEx berührt die GuV nicht, nur die Abschreibung. NI sinkt um 10 × 0,7 = 7. CFO = −7 + 10 (Add-back) = +3. CFI = −20 (voller Kaufpreis). Netto: 3 − 20 = −17. Nächste zwei Slides holen das nach.',
+      optionFeedback: [
+        'NI −7, Abschreibung zurück: CFO +3. CapEx −20. Zusammen −17.',
+        'Du hast die Abschreibung voll zurückgerechnet, aber nicht berücksichtigt, dass sie vorher das Net Income um 7 senkt. CFO: −7 + 10 = +3, dazu −20 CapEx.',
+        'Die −20 CapEx stimmen. Die Abschreibung spart aber Steuern: 10 × 30 % = +3 im operativen Cash Flow.',
+        'CapEx ist im selben Jahr echter Geldabfluss. Verteilt wird nur die Abschreibung in der GuV.',
+      ],
       skipIfCorrectToIndex: 5,
     },
     {

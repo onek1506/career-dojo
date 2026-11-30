@@ -71,6 +71,12 @@ export const k2AccBridge: MicroLessonData = {
       solution: 'NI-Effekt = −10 × (1 − 0,4) = −6.',
       marcusCorrect: 'Korrekt. 10 × (1 − 0,4). Die Steuerersparnis dämpft den Effekt.',
       marcusWrong: 'Nein. Vorsteuer −10, Steuern −4, netto −6. Der Steuersatz gehört in jede dieser Antworten.',
+      optionFeedback: [
+        'Vor Steuern −10, die Steuer sinkt um 4. Netto bleiben −6.',
+        'Das ist der Effekt vor Steuern. Die Abschreibung senkt auch die Steuerlast: 10 × 40 % = 4.',
+        '−4 ist die Steuerersparnis, nicht die Änderung des Net Income.',
+        '+4 ist die Änderung beim Cash, weil die Abschreibung zurückgerechnet wird. Gefragt ist das Net Income.',
+      ],
     },
     {
       kind: 'minicheck',

@@ -9,10 +9,18 @@
 export const LANDING = {
   hero: {
     title: 'Finance-Interviews, eine Frage nach der anderen.',
-    trust: 'Kostenlos, ohne Anmeldung. Die Lektion dauert 7 Minuten.',
+    trust: 'Kostenlos, ohne Anmeldung. Eine Lektion dauert 5 bis 10 Minuten.',
     continueCta: 'Weiter in der Lektion',
-    continueNote: 'noch 6 Minuten',
-    levelLink: 'Schon weiter? Einstieg selbst wählen',
+    harder: 'Zu leicht? Schwierigere Frage',
+    hardest: 'Das ist die schwerste Einstiegsfrage.',
+    levelLink: 'Einstieg selbst wählen',
+    // One entry question per level, each the opening question of that level's
+    // first lesson. Order = difficulty; "harder" steps through them.
+    entries: [
+      { level: 'k1', lessonId: 'k1-start-jahreskarte', slideId: 'k1-start-jahreskarte-umsatz', label: 'Grundlagen' },
+      { level: 'k2', lessonId: 'k2-acc-1-bridge', slideId: 'k2-l1-ni', label: 'Interview-Logik' },
+      { level: 'k3', lessonId: 'k3-acc-1-advanced-linkages', slideId: 'k3-l1-diagnose', label: 'Superday' },
+    ],
   },
   method: {
     title: 'So lernst du hier',

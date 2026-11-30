@@ -39,6 +39,7 @@ const jetbrainsMono = JetBrains_Mono({
 const instrumentSerif = Instrument_Serif({
   variable: "--font-instrument",
   weight: "400",
+  style: ["normal", "italic"],
   subsets: ["latin"],
   display: "swap",
 });

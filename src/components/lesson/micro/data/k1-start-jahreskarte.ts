@@ -123,9 +123,9 @@ export const k1StartJahreskarte: MicroLessonData = {
       kind: 'retention',
       doneLabel: 'Erste Lektion abgeschlossen.',
       marcus: {
-        body: 'Gewinn gegen Cash: An dieser Frage hängen im ersten Interview erstaunlich viele. Du hast jetzt zwei Beispiele, die du nicht mehr vergisst. Mit Konto kommt die Frage in ein paar Tagen wieder, kurz bevor du sie vergessen würdest.',
+        body: 'Gewinn gegen Cash: An dieser Frage hängen im ersten Interview erstaunlich viele. Du hast jetzt zwei Beispiele, die du nicht mehr vergisst.',
       },
-      next: { title: 'Das Spielfeld: was eine Investmentbank macht', meta: '7 Min' },
+      next: { title: 'Das Spielfeld', meta: '7 Min' },
     },
   ],
 };
