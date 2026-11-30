@@ -50,6 +50,8 @@ Stilguide (gezielte Eingriffe statt Neufassung) + typografische Apostrophe in de
 - Gürtel und Readiness-Höchststand liegen nur lokal (nicht in der Cloud).
 
 ## Nächste Schritte
+0. **Überarbeitungskonzept** `docs/concept-redesign.md` (Branch `claude/docs-redesign-concept`): wartet auf die
+   5 Entscheidungen in Abschnitt 10. Danach Etappe A (Stil-Prüfung, Icons raus, Orange-Regel, Home).
 1. Nach Freigabe der Muster: Stilguide-Eingriffe modulweise auf alle Lektionen (gezielt, nicht neu schreiben).
 2. Bindung Teil 2: Streak-Freeze, Erinnerungen (braucht SMTP/Domain), Freundes-Challenge.
 3. Analytics (PostHog EU + Einwilligung) und Rechtstexte, sobald Angaben/Keys vorliegen.
