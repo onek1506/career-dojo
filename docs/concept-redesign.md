@@ -1,262 +1,350 @@
-# Konzept: Komplette Überarbeitung (Stand 2026-11-30)
+# Konzept: Komplette Überarbeitung, Version 2 (Stand 2026-11-30)
 
-Grundlage: Durchlauf als neuer Nutzer (Mobil 375 px und Desktop) über Landing, Onboarding, erste Lektion, Home und Kurs,
-plus Auswertung aller 49 Lektionen. Kein Code geändert. Was eine Entscheidung von dir braucht, steht in Abschnitt 10.
+Version 1 (gleicher Tag) wurde kritisch überarbeitet. Grundlage: Durchlauf als neuer Nutzer auf Handy und Desktop,
+Auswertung aller 49 Lektionen, Blick in die Lektions-Engine (`LessonLayout`, `LessonSidePanel`, Slide-Typen).
+Kein Code geändert. Offene Entscheidungen stehen am Ende.
 
----
-
-## 1. Befund: was heute nicht trägt
-
-### Onboarding (Welcome → Testfrage → Niveau → Ready → Lektion „Das Spielfeld")
-1. **Der erste Eindruck ist Text, nicht Können.** Bildschirm 1 ist ein Zitat von Marcus, darunter 50 % leerer
-   Bildschirm. Der erste Moment, in dem der Nutzer etwas *tut*, kommt erst auf Bildschirm 2.
-2. **Die erste Frage ist zu leicht für die Zielgruppe.** „100 € minus 40 €" ist für jemanden, der sich auf ein
-   IB-Praktikum bewirbt, eher peinlich als motivierend. Das Lob dazu („Du denkst schon in den richtigen Bahnen")
-   wirkt dadurch herablassend. Kompetenzerleben entsteht nur bei einer Aufgabe, die man auch hätte verfehlen können.
-3. **Das Niveau wird erfragt statt gemessen.** Selbsteinschätzung ist bei Anfängern systematisch zu optimistisch
-   (Kruger & Dunning 1999). Wer „Mitten drin" wählt, aber Working Capital nicht kann, startet falsch.
-4. **Danach folgt eine reine Leselektion.** „Das Spielfeld" hat neun Folien ohne eine einzige Frage. Genau dort, wo
-   die Absprungrate am höchsten ist, ist der Nutzer passiv.
-5. **Dreimal „keine Eile" in den ersten zwei Minuten** (Ready, Lektionsstart, Hook). Wiederholung fällt auf.
-
-### Lernmechanik (alle 49 Lektionen)
-6. **Verhältnis 241 Erklärfolien zu 166 Fragen, und jede Frage ist Multiple Choice.** Im Interview muss man frei
-   antworten. Wiedererkennen ist leichter als selbst Abrufen; trainiert wird also die leichtere Fähigkeit.
-7. **Die Lektion beginnt fast immer mit Erklären.** Nur K3 startet mit einer Diagnosefrage. Vorab-Fragen verbessern das
-   Lernen messbar, selbst wenn man sie falsch beantwortet (Pretesting-Effekt, Richland et al. 2009).
-8. **Kein Abschluss mit eigener Formulierung.** Am Ende fehlt der Schritt „sag es in zwei Sätzen wie im Interview".
-
-### Storyline
-9. **Der Kaffeeladen ist die stärkste Idee im ganzen Produkt** und endet nach K1. K2 und K3 arbeiten mit losen
-   Zahlenbeispielen. Ein durchgehender Fall würde Struktur und Merkfähigkeit geben.
-10. **Marcus' Mail-Rahmen auf jeder Folie** („FROM: MARCUS HART, SENIOR COACH", „Re: …") ist nach dem dritten Mal
-    Rauschen. Eine erfundene Figur mit Titel wirkt auf eine skeptische Zielgruppe schnell unecht.
-
-### Layout und Farbe
-11. **Orange ist überall** (jede Kurskarte hat einen orangen Rahmen, jede Überschrift ein oranges Label). Wenn alles
-    hervorgehoben ist, ist nichts hervorgehoben. Orange verliert seine Funktion „hier handeln".
-12. **Kartenstapel als Standardlayout.** Home = vier gerahmte Karten untereinander, Kurs = 49 gleich aussehende Zeilen.
-    Kein Gefühl von Weg oder Fortschritt.
-13. **Mono-Großbuchstaben-Label über jedem Block** (MODUL 00 · ORIENTIERUNG, DEINE HEUTIGE SESSION, INTERVIEW-READINESS,
-    STREAK). Ein bekanntes Muster generierter Oberflächen.
-14. **Icons und Emoji trotz Regel:** 🔥 bei Streak, Play-Dreiecke und Pfeile im Kurs, Info-„i", Icons in der Bottom-Nav.
-
-### Motivation
-15. **Vier Fortschrittssysteme gleichzeitig** (XP, Streak 0/30, Gürtel, Readiness 0/100). Am ersten Tag zeigen alle
-    null. Der erste Eindruck ist „du hast nichts".
-
-### Text
-16. **659 Gedankenstriche in den Lektionen**, dazu „nicht X, sondern Y" an prominenter Stelle (Welcome, Home).
-    Beides sind die bekanntesten Kennzeichen generierter Texte. Englische und deutsche Titel gemischt
-    („Income Statement, Teil 1" neben „Was der Laden besitzt").
-
-Was gut ist und bleibt: Tokens und Grundpalette (dunkel, ruhig, seriös), Instrument Serif für Überschriften,
-Inhalte fachlich korrekt (Rechnungen geprüft), Spacing-Engine, Start ohne Konto, Landing mit echter Interviewfrage.
+Gliederung:
+1. Kritische Analyse und Schwachstellen (Produkt und Konzept v1)
+2. Startseite: Absprung-Logik
+3. Lektion und ausklappbarer Leitfaden
+4. Aufgaben- und Antwortmechaniken
+5. Eigene Ideen und Umsetzungsplan
 
 ---
 
-## 2. Zielgruppe (Annahme, mit 5 Gesprächen prüfen)
+## 1. Kritische Analyse und Schwachstellen
 
-BWL-, VWL- und Wirtschaftsingenieur-Studierende, 19 bis 26, Ziel Spring Week, Praktikum oder Analyst-Stelle in
-Frankfurt, London oder bei einer Boutique. Eigenschaften:
-- **Zeitknapp, leistungsorientiert, statusbewusst.** Will Effizienz und Beweis, dass es wirkt. Reagiert allergisch auf
-  Kindliches (Maskottchen, Konfetti, Lob für Leichtes).
-- **Skeptisch gegenüber Marketing.** Vertraut Peers, konkreten Zahlen und Ehrlichkeit über Grenzen.
-- **Angst vor einem Moment:** an einer technischen Frage zu stocken. Das ist der emotionale Kern, nicht „Wissen".
-- **Alternativen:** englische PDF-Guides mit 400 Seiten, YouTube, Foren. Langweilig, passiv, nicht auf Deutsch.
+### 1.1 Wo heute Nutzer abspringen (Weg eines neuen Besuchers)
 
-**Stil, der passt:** ruhig, dicht, präzise, wie ein gutes Research-Dokument oder ein Terminal. Ernst genommen werden
-statt bespaßt. Spielmechanik ja, aber erwachsen: Messung, Rang, Gürtel, kein Feuerwerk.
-
-**Prüfung der Annahme:** fünf Gespräche à 20 Minuten mit Studierenden aus der Zielgruppe, die den neuen Einstieg
-live durchklicken. Drei Fragen: Wo hast du gezögert? Was hat dich überrascht? Würdest du morgen wiederkommen, warum?
-
----
-
-## 3. Was die Forschung sagt und was daraus folgt
-
-| Befund | Quelle | Konsequenz für Career Dojo |
+| Schritt | Was passiert | Warum dort Leute gehen |
 |---|---|---|
-| Nur zwei von zehn Lerntechniken haben hohen Nutzen: Selbsttest und verteiltes Lernen. Wiederlesen und Markieren bringen wenig. | Dunlosky et al. 2013 | Fragen sind der Kern, Erklärungen nur so viel wie nötig. Spacing-Engine bleibt das Rückgrat. |
-| Abruf festigt Wissen stärker als erneutes Lernen. | Roediger & Karpicke 2006 | Jede Lektion endet mit Abruf, nicht mit Zusammenfassung. |
-| Eine Frage *vor* der Erklärung verbessert das Lernen, auch bei falscher Antwort. | Richland, Kornell & Kao 2009 | Jede Lektion beginnt mit einer echten Interviewfrage. |
-| Fehler, bei denen man sich sicher war, werden besonders gut korrigiert. | Butterfield & Metcalfe 2001 | Nach der Antwort kurz „Wie sicher warst du?" (sicher / unsicher). Sicherer Fehler = stärkeres Feedback, früher wiederholen. |
-| Ausgearbeitete Beispiele helfen Anfängern, schaden aber Fortgeschrittenen. | Sweller; Kalyuga 2003 (Expertise-Umkehr); Renkl & Atkinson 2003 (Ausblenden) | K1: Beispiel vorrechnen, dann Schritt für Schritt Lücken lassen. K3: direkt Aufgabe, Erklärung nur bei Fehler. |
-| Vom Konkreten zum Abstrakten. | Fyfe et al. 2014 (Concreteness Fading) | Kaffeeladen → echtes Unternehmen → Formel. Genau diese Abfolge als Storyline (Abschnitt 4). |
-| Gemischtes Üben schlägt Blocküben bei der Unterscheidung von Aufgabentypen. | Rohrer & Taylor 2007 | Tagessession mischt Themen (ist angelegt), dazu „Interview-Runde" mit gemischten Fragen. |
-| Wiederholen, bis man einmal richtig liegt, über mehrere Tage. | Rawson & Dunlosky 2011 (Successive Relearning) | Falsch beantwortete Wiederholungen kommen in derselben Session noch einmal. |
-| Multiple Choice trainiert Abruf nur, wenn die falschen Antworten plausibel sind. | Little et al. 2012 | Distraktoren prüfen; dazu neue Formate: Zahl eintippen, Antwort selbst formulieren und mit Musterantwort vergleichen. |
-| Wenig überflüssige Elemente, klare Hervorhebung des Wichtigen. | Mayer (Kohärenz- und Signalprinzip) | Ein Label pro Bildschirm, keine Deko, Orange nur für das eine Wichtige. |
+| Startseite | Überschrift, Text, Button „Mit Investment Banking starten" | Der Klick verspricht nichts Konkretes. Die Beispielfrage steht darunter und führt nicht in die App. |
+| Onboarding 1 | Zitat von Marcus, halber Bildschirm leer | Kein Nutzen, nur Ankündigung. |
+| Onboarding 2 | „100 € minus 40 €" | Für IB-Bewerber zu leicht, das Lob wirkt herablassend. |
+| Onboarding 3 | Niveau selbst wählen, vier Karten | Formular-Gefühl; Selbsteinschätzung ist ungenau. |
+| Onboarding 4 | „Dann fangen wir sauber von vorn an" | Noch ein Bildschirm ohne Handlung. |
+| Lektion 1 | „Das Spielfeld", 9 Folien, 0 Fragen | Passiv genau dort, wo Aufmerksamkeit am knappsten ist. |
+| In der Lektion | „Menü" oben rechts führt zum Kurs | Ein Tipp verlässt die Lektion, ohne Hinweis, wo man war. |
+| Home, Tag 1 | „Konto anlegen", Readiness 0/100, Streak 0/30 | Bitte um Anmeldung vor jedem Erfolg; vier Nullen. |
+
+Bis zur ersten echten Lernhandlung braucht ein neuer Besucher heute **fünf Bildschirme**. Ziel: **null**. Die erste
+Handlung passiert auf der Startseite.
+
+### 1.2 Schwachstellen in meinem eigenen Konzept v1
+
+1. **Einstufungstest vor dem ersten Nutzen.** „Teste dich mit 5 Fragen" klingt nach Prüfung. Wer zwei davon nicht
+   weiß, fühlt sich bestätigt in seiner Angst und geht. Korrektur: Der Einstieg ist *eine* Frage, die gleichzeitig
+   die erste Folie der ersten Lektion ist. Eingestuft wird nebenbei durch das, was man ohnehin beantwortet.
+2. **Tippen auf dem Handy als Pflicht.** „Schreib zwei Sätze" ist auf dem Handy die größte Hürde im ganzen Ablauf.
+   Korrektur: laut antworten mit Selbstcheck, oder Antwort aus Bausteinen zusammenlegen. Tippen nur optional.
+3. **Sicherheitsabfrage nach jeder Frage.** Ein zusätzlicher Tipp pro Frage summiert sich. Korrektur: nur nach
+   *richtigen* Antworten ein kleiner Link „Hab ich geraten". Das ist der Fall, der die Wiederholung verfälscht.
+4. **„Neues Format: Antwort formulieren" war schon gebaut.** Der Slide-Typ `recall` (frei abrufen, Musterantwort,
+   Selbsteinschätzung) existiert und läuft in `/session`, wird aber in **keiner** der 49 Lektionen verwendet. Kein
+   Neubau nötig, nur Nutzung.
+5. **Storyline ohne Rücksicht auf Quereinsteiger.** Wer bei K2 oder K3 startet, kennt den Laden nicht. Korrektur:
+   jedes Kapitel beginnt mit einer Fallkarte, die allein verständlich ist, und der Fall wächst mit dem Niveau
+   (K3 rechnet mit einer Kette von 400 Mio. € Umsatz, nicht mit Espressobechern).
+6. **Der Leitfaden in der Lektion fehlte ganz.** Heute gibt es eine „Lesson-Map" nur auf großen Bildschirmen
+   (rechte Spalte mit allen Folientiteln), auf dem Handy gar nichts. Abschnitt 3 ergänzt das.
+7. **Zu viele Etappen auf einmal.** Sechs Etappen ohne Pilot riskieren, dass alles halb fertig ist. Korrektur:
+   ein vollständiger Durchstich (Startseite → eine neue Lektion → Ende) zuerst, dann ausrollen.
+
+### 1.3 Was überflüssig ist
+- **Welcome- und Ready-Bildschirm** im Onboarding: Ankündigung ohne Handlung.
+- **„Das Spielfeld" als erste Lektion:** gute Inhalte, falscher Moment. Wird zur optionalen Lektion nach der ersten
+  Rechenaufgabe („Was macht eine Bank eigentlich?").
+- **XP:** niemand bewirbt sich mit XP. Gürtel und Serie reichen.
+- **Streak-Ziel „0 / 30 Tage":** zeigt am ersten Tag die Distanz statt des Fortschritts.
+- **Zwei Kästen „In Vorbereitung"** auf der Startseite: signalisieren Leere. Eine Zeile reicht.
+- **Mail-Kopf auf jeder Marcus-Notiz** („FROM: … SENIOR COACH", „Re: …").
 
 ---
 
-## 4. Storyline neu: ein Fall von K1 bis K3
+## 2. Startseite: Absprung-Logik
 
-**„Bohne & Co." wächst mit dir.** Der Kaffeeladen aus K1 wird zur durchgehenden Geschichte:
+### 2.1 Prinzip: die Lektion beginnt auf der Startseite
+Eine offene Frage zieht stärker als ein Button. Neugier entsteht aus einer Wissenslücke, die man fast schließen kann
+(Loewenstein 1994). Eine kleine erste Handlung erhöht die Bereitschaft zur nächsten (Foot-in-the-door,
+Freedman & Fraser 1966). Daraus folgt: Die erste Folie der ersten Lektion steht direkt im sichtbaren Bereich.
 
-| Niveau | Kapitel | Was mit Bohne & Co. passiert | Fachthema |
+```
+Career Dojo                                               Anmelden
+──────────────────────────────────────────────────────────────────
+Finance-Interviews, eine Frage nach der anderen.
+
+  Die Abschreibung steigt um 10. Steuersatz 40 %.
+  Um wie viel ändert sich der Cash-Bestand?
+
+  [ −10 ]   [ −6 ]   [ +4 ]   [ unverändert ]
+
+  Kostenlos, ohne Anmeldung. Die Lektion dauert 7 Minuten.
+  Zu leicht? Schwierigere Frage
+──────────────────────────────────────────────────────────────────
+```
+
+Ablauf nach dem Tipp auf eine Antwort:
+1. Die Antwort wird sofort bewertet, mit **einer** Zeile Feedback genau zu diesem Fehler (siehe 4.2).
+2. Darunter ein Button: „Weiter in der Lektion, noch 6 Minuten".
+3. Die Lektion startet auf Folie 2. Die Antwort ist übernommen, der Fortschrittsbalken steht schon bei 1 von 8
+   (Startvorsprung statt Nullpunkt, Nunes & Drèze 2006).
+
+**Warum diese Frage:** Sie ist die bekannteste technische Interviewfrage, für Anfänger nicht lösbar, aber
+nachvollziehbar, und für Fortgeschrittene ein schneller Selbsttest. Falsch beantworten ist kein Problem, weil die
+Lektion genau das erklärt (Pretesting-Effekt, Richland et al. 2009).
+
+**„Zu leicht? Schwierigere Frage"** tauscht die Frage gegen eine K2- oder K3-Frage. So wählen Fortgeschrittene ihr
+Niveau durch Handeln statt durch ein Formular. Wer die schwere Frage richtig hat, startet im passenden Kurs.
+
+### 2.2 Kontext und Vertrauen: genau so viel wie nötig
+Für den ersten Klick braucht es drei Antworten, die direkt unter der Frage in einer Zeile stehen:
+- **Kostet es etwas?** Nein.
+- **Muss ich mich anmelden?** Nein.
+- **Wie lange dauert es?** 7 Minuten.
+
+Alles Weitere steht unter dem sichtbaren Bereich, für die Skeptischen, die scrollen:
+1. **So lernst du hier** (drei Zeilen und eine Zeitleiste statt Versprechen):
+   `heute lernen · in 2 Tagen wieder abgefragt · in 7 Tagen · in 21 Tagen`
+2. **Inhaltsverzeichnis** wie in einem Buch: Accounting, Bewertung, M&A, LBO, Fit-Fragen, mit Anzahl Lektionen.
+   Konkreter als jede Werbezeile.
+3. **Wer steckt dahinter?** Ein Absatz in der Ich-Form mit echtem Namen, warum es das Projekt gibt. Das ist das
+   stärkste Vertrauenssignal, das wir haben, und gleichzeitig das, was keine generierte Seite hat. (Entscheidung offen.)
+4. **Drei ehrliche Antworten:** Was passiert mit meinen Daten? Warum kostenlos? Für wen ist das nichts?
+   („Wenn dein Interview morgen ist, hilft dir das hier nur begrenzt.")
+
+Keine erfundenen Nutzerzahlen, keine Logos von Banken, keine Testimonials, solange es keine echten gibt.
+
+### 2.3 Was nach der ersten Lektion passiert
+Erst wenn die erste Lektion geschafft ist, also nach dem ersten echten Erfolg:
+1. **Abschluss-Bildschirm:** was du jetzt kannst, ein Satz. Wann es wiederkommt („Am Donnerstag fragen wir dich das
+   noch einmal"). Das Ende einer Erfahrung prägt die Erinnerung daran am stärksten (Peak-End-Regel, Kahneman).
+2. **Eine Frage:** „Wann ist dein Interview?" (Datum / noch offen). Daraus entsteht der Plan.
+3. **Fortschritt sichern:** „Code per Mail, kein Passwort." Ablehnen ist ein gleich großer Link, kein Trick.
+
+Das bisherige Onboarding unter `/onboarding/start` entfällt für neue Nutzer. Die Niveauwahl bleibt erreichbar als
+Link „Ich weiß, wo ich stehe" auf der Startseite und im Profil.
+
+---
+
+## 3. Lektion und ausklappbarer Leitfaden
+
+### 3.1 Grundsätze
+- **Das Arbeitsgedächtnis hält etwa vier Einheiten** (Cowan 2001). Alles, was dauerhaft sichtbar ist, belegt davon
+  etwas. Deshalb ist der eingeklappte Zustand der Normalfall.
+- **Was zusammengehört, steht zusammen** (Split-Attention, Sweller). Rechnung und Erklärung auf derselben Folie,
+  nicht auf zwei.
+- **Der Leitfaden darf beim Abrufen nicht helfen.** Wenn man während einer Frage die Lösung nachschlagen kann, ist
+  der Testeffekt weg. Das ist die wichtigste Regel in diesem Abschnitt.
+
+### 3.2 Vier Phasen statt neun Folien
+Jede Lektion wird in vier Phasen gegliedert, die für alle Lektionen gleich heißen:
+
+`Frage · Kern · Üben · Interview`
+
+Die Phase ergibt sich automatisch aus dem Folientyp (Einstiegsfrage = Frage, Erklärfolien = Kern, Abruffragen =
+Üben, Laut-Antworten und Abschluss = Interview). Für die bestehenden Lektionsdaten ist keine Änderung nötig.
+
+### 3.3 Eingeklappt: eine ruhige Zeile
+```
+Pause                                                        3 / 8
+Frage   Kern   ▸Üben   Interview
+```
+- Oben links „Pause" statt Pfeil und „Menü". Pause speichert die Position; auf Home steht dann
+  „Weiter bei Folie 3". Niemand verliert seinen Stand durch einen Tipp.
+- Darunter die vier Phasen als Wörter. Die aktuelle Phase in Off-White, die anderen gedimmt. Keine Prozentbalken,
+  keine Folientitel.
+- Der Tipp auf die Phasenzeile klappt den Leitfaden auf.
+
+### 3.4 Ausgeklappt: genau drei Dinge
+Auf dem Handy als Blatt von unten (60 % der Höhe, Lektion bleibt oben sichtbar), auf dem Desktop als Spalte rechts.
+
+```
+Gerade
+  Warum Abschreibung den Cash erhöht
+
+Bisher in dieser Lektion
+  Abschreibung senkt den Gewinn, aber es fließt kein Geld.
+  Steuern sinken um Abschreibung × Steuersatz.
+
+Begriffe auf dieser Folie
+  Abschreibung      Wertverlust einer Anlage, verteilt auf Jahre
+  Net Income        Gewinn nach Steuern
+                                                   Schließen
+```
+
+1. **Gerade:** das Ziel der aktuellen Folie in einem Satz.
+2. **Bisher in dieser Lektion:** die Kernaussagen der schon gesehenen Erklärfolien, je ein Satz. Nie mehr als vier.
+3. **Begriffe auf dieser Folie:** nur die Glossarbegriffe, die auf der aktuellen Folie vorkommen, mit Kurzdefinition.
+
+**Während eine Frage offen ist:** „Bisher" wird ausgeblendet und durch den Satz „Nach deiner Antwort wieder
+sichtbar" ersetzt. Begriffe bleiben, sofern sie die Antwort nicht verraten (Kennzeichnung pro Frage möglich).
+
+Bewusst **nicht** im Leitfaden: Navigation zu anderen Lektionen, Folienliste, XP, Zeit. Der Leitfaden schließt sich
+beim Weiterblättern von selbst.
+
+### 3.5 Weitere Änderungen in der Lektion
+- **Antwortbereich in Daumenreichweite:** Frage oben, Antworten im unteren Drittel, kein leerer Mittelteil.
+- **Feedback ersetzt den Button-Bereich** als Blatt von unten (eine bis drei Zeilen), statt die Seite zu verlängern.
+- **Folien kürzen:** höchstens 8 pro Lektion, davon mindestens die Hälfte mit Handlung.
+- **Marcus wird zur Randnotiz** (Abschnitt 5, Idee 2).
+
+---
+
+## 4. Aufgaben- und Antwortmechaniken
+
+### 4.1 Regeln für jede Aufgabe
+1. **Fragen, wie im Interview gefragt wird.** Situation statt Definition: „Dein MD fragt: …" statt „Was ist …?".
+2. **Jede falsche Option steht für einen echten Denkfehler.** Multiple Choice trainiert nur, wenn die falschen
+   Antworten plausibel sind (Little et al. 2012).
+3. **Ohne Tastatur lösbar.** Getippt wird nur, wo die Zahl selbst die Antwort ist, mit eigenem Ziffernblock.
+4. **Feedback nennt den Fehler, nicht das Ergebnis.** „Du hast die Steuerersparnis vergessen" statt „Leider falsch".
+
+### 4.2 Fehlerdiagnose pro Antwortoption
+Jede Option bekommt ihre eigene Rückmeldung und optional ein Kennzeichen für den Denkfehler:
+
+| Antwort | Rückmeldung | Denkfehler |
+|---|---|---|
+| −10 | Abschreibung ist kein Geldabfluss. Die Maschine war schon bezahlt. | `da-als-cash` |
+| −6 | Das ist die Änderung beim Gewinn. Beim Cash kommt die Abschreibung wieder dazu. | `ni-gleich-cash` |
+| +4 | Richtig. Der Gewinn sinkt um 6, die 10 Abschreibung werden addiert. | |
+| unverändert | Die Abschreibung senkt die Steuern um 4. Das ist echtes Geld. | `steuer-vergessen` |
+
+Wiederkehrende Denkfehler werden gesammelt und tauchen als eigene Wiederholung auf (Idee 3).
+
+### 4.3 Neue Formate
+| Format | Interaktion | Was es trainiert | Beispiel |
 |---|---|---|---|
-| K1 | Der Laden | Ein Laden, erste GuV, Bilanz, Cash | Accounting |
-| K1 | Was ist er wert? | Die Inhaberin will verkaufen, zwei Preisschilder | Equity Value vs. EV |
-| K2 | Die Kette | 40 Filialen, echte Zahlen, Multiples von Wettbewerbern | Bewertung, DCF |
-| K2 | Der Käufer | Ein Röstkonzern will übernehmen | M&A, Accretion/Dilution |
-| K3 | Der Fonds | Ein PE-Fonds bietet mit Fremdkapital | LBO |
-| K3 | Der Superday | Du verteidigst die Zahlen vor dem MD | gemischte Interviewrunde |
+| **Zahl** | eigener Ziffernblock, Vorzeichen-Taste, Toleranz einstellbar | Rechnen statt Wiedererkennen | „EV bei 120 Equity, 40 Schulden, 10 Cash?" |
+| **Drei Statements** | drei Zeilen (GuV, Cash Flow, Bilanz), je Betrag und Vorzeichen | die Standardfrage im Interview | Abschreibung +10, Steuern 40 % |
+| **Reihenfolge** | Bausteine antippen in richtiger Reihenfolge, kein Ziehen nötig | Abläufe | Schritte vom EV zum Equity Value |
+| **Fehler finden** | Antwort eines Kandidaten, ein Satz ist falsch, antippen | kritisches Lesen wie beim Review | Kandidat erklärt DCF, vertauscht WACC und Cost of Equity |
+| **Schätzen** | Schieberegler mit Bereich, Bewertung nach Nähe | Gefühl für Größenordnungen | „Welches EV/EBITDA ist für einen Softwarekonzern plausibel?" |
+| **Antwort bauen** | aus 6 Sätzen die 3 besten in Reihenfolge wählen | Struktur einer guten Antwort | „Warum Investment Banking?" |
+| **Laut antworten** | Zeit läuft (60 s), Antwort laut sprechen, dann Musterantwort mit 3 Prüfpunkten abhaken | freier Abruf unter Druck | „Führ mich durch einen DCF" |
+| **Warum?** | nach richtiger Antwort eine Nachfrage mit 3 Begründungen | Verständnis statt Raten | „Warum sinkt das Multiple beim Add-on?" |
 
-Vorteile: ein bekanntes Beispiel senkt die Denklast (Zahlen sind vertraut, nur das Konzept ist neu); die Geschichte
-gibt einen Grund weiterzumachen („was passiert mit dem Laden?"); K2- und K3-Einsteiger bekommen eine einseitige
-Fallzusammenfassung und sind sofort drin.
+**Laut antworten** baut auf dem vorhandenen Typ `recall` auf. Neu sind Zeitanzeige, abhakbare Prüfpunkte
+statt nur einer Musterantwort, und optional eine Aufnahme, die nur auf dem Gerät bleibt und abgespielt werden kann.
+Sich selbst zu hören ist unangenehm und genau deshalb lehrreich.
 
-**Marcus neu gedacht:** bleibt als Mentor, aber seltener und menschlicher. Kein Mail-Kopf auf jeder Folie, kein
-„Senior Coach". Er spricht am Anfang und am Ende einer Lektion und bei Fehlern, in kurzen Sätzen, mit Meinung
-(„Diese Frage kam bei mir im Superday. Ich habe sie verhauen."). Die Inhalte kommen ohne Person aus.
+**„Hab ich geraten":** ein kleiner Link nur nach richtigen Antworten. Geratene Treffer werden wie Fehler behandelt
+und kommen früher wieder.
 
----
+### 4.4 Texte und Ton
+Regeln stehen im Stilguide (`docs/style-guide-de.md`). Drei Beispiele aus der App, vorher und nachher:
 
-## 5. Onboarding neu: Können zeigen in 90 Sekunden
-
-Prinzipien: Wert vor Anmeldung (Duolingo verschob die Registrierung hinter die erste Lektion und gewann damit
-täglich aktive Nutzer, laut seinem Growth-Lead), Messung statt Selbsteinschätzung, Startvorsprung statt Nullpunkt
-(Nunes & Drèze 2006), konkretes Ziel mit Datum (Gollwitzer 1999, Wenn-dann-Pläne).
-
-1. **Landing → „Teste dich mit 5 Fragen"** statt „Mit Investment Banking starten". Keine Begrüßung vorab.
-2. **Einstufung mit 5 Fragen, adaptiv.** Erste Frage auf mittlerem Niveau (z. B. Abschreibung +10 auf die drei
-   Statements). Richtig → schwerer, falsch → leichter. Nach jeder Antwort ein Satz Erklärung, keine Floskel.
-3. **Ergebnis-Bildschirm:** „Du kannst: Accounting-Grundlagen. Lücke: Working Capital, Equity Bridge." Dazu der
-   Startpunkt im Kurs und der Gürtel, falls schon verdient. Ehrlich, konkret, und teilbar als Bild.
-4. **Eine Frage:** „Wann ist dein Interview?" (Datum, „noch offen" oder „unter 4 Wochen"). Daraus entsteht ein Plan:
-   „Bei 10 Minuten am Tag bist du am 15. Januar durch Accounting und Bewertung."
-5. **Erste Lektion direkt an der Lücke**, beginnend mit einer Frage.
-6. **Erst nach der ersten Lektion:** „Fortschritt sichern? Code per Mail, kein Passwort." Davor nie.
-
-Die Einstufungsfragen zählen schon in den Lernstand (Startvorsprung statt 0/100).
-
----
-
-## 6. Lektionsaufbau neu (für alle Niveaus)
-
-1. **Einstiegsfrage** (Pretest): die echte Interviewfrage, um die es geht. Falsch ist ausdrücklich in Ordnung.
-2. **Kern in 2 bis 4 Folien**, ein Gedanke pro Folie, am Bohne-&-Co.-Fall. K1 mit vorgerechnetem Beispiel, das
-   schrittweise ausgeblendet wird; K3 ohne.
-3. **2 bis 3 Abruffragen in gemischten Formaten:** Multiple Choice mit plausiblen Distraktoren, Zahl eintippen,
-   Reihenfolge legen. Nach jeder Antwort: „sicher / geraten".
-4. **Interview-Moment:** „Antworte laut oder schreib zwei Sätze." Danach Musterantwort und Selbsteinschätzung
-   („hätte gereicht / knapp / nicht"). Fließt in die Wiederholung ein. Kein KI-Bewerten nötig.
-5. **Abschluss:** ein Satz, was du jetzt kannst, und wann es wiederkommt („Kommt in 3 Tagen zurück").
-
-Ziel: mindestens so viele Fragen wie Erklärfolien. Heute 166 zu 241.
-
----
-
-## 7. Gestaltung neu
-
-### Farbe (Tokens bleiben, nur die Rollen werden strenger)
-| Farbe | Rolle | Nie für |
+| Stelle | Heute | Neu |
 |---|---|---|
-| #0A0A0B | Fläche | |
-| #F5F5F0 | Text, Linien in reduzierter Deckkraft | |
-| #FF6B00 | genau eine Handlung pro Bildschirm + „heute fällig" | Rahmen, Labels, Deko |
-| #D4AF37 | verdiente Meisterschaft (Gürtel, gefestigte Themen) | Navigation, Buttons |
+| Erster Bildschirm | „Die meisten fallen im IB-Interview nicht durch, weil sie dumm sind — sondern weil ihnen niemand gezeigt hat, wie man die Fragen wirklich beantwortet. Genau das machen wir hier." | entfällt; die Startseitenfrage übernimmt |
+| Home | „Fang an. Heute erste Lektion, morgen Streak. Die Frage ist nicht ob du interviewst — sondern wann." | „Heute: 6 Fragen, etwa 8 Minuten." |
+| Lob bei leichter Frage | „Du denkst schon in den richtigen Bahnen. 100 € Umsatz minus 40 € Kosten — 60 € Gewinn." | „60 €. Das ist Gewinn. Ob das Geld schon in der Kasse liegt, ist eine andere Frage, und genau die kommt im Interview." |
 
-Faustregel: Orange auf höchstens 5 % der Fläche. Gold nur, wenn der Nutzer es sich erarbeitet hat; dann bedeutet es etwas.
-
-### Layout
-- **Typografie statt Karten.** Hierarchie über Größe, Abstand und dünne Linien. Rahmen nur, wo etwas anklickbar ist.
-- **Home = eine Aufgabe.** Groß: „Heute: 6 Fragen, 8 Minuten" und ein Button. Darunter klein und ruhig: Gürtel,
-  Serie, Interview-Countdown. Kein Zitat, keine vier Kästen.
-- **Kurs = Karte des Falls.** Kapitel von Bohne & Co. als vertikale Linie mit Stationen; erledigt in Off-White,
-  gefestigt in Gold, heute in Orange, Rest gedimmt. Keine 49 gleichen Zeilen.
-- **Lektion:** Frage oben, Antworten in Daumenreichweite unten, kein leerer Mittelteil.
-- **Ein Mono-Label pro Bildschirm** höchstens. Mono für Zahlen, Tabellen und Rechenwege, wo es Sinn ergibt.
-- **Keine Icons, keine Emoji.** Bottom-Nav als Wörter. Streak als Zahl („12 Tage"), nicht als Flamme.
-
-### Motivation
-- **Ein Hauptmaß: der Gürtel** (gespeist aus Readiness). XP entfallen oder werden unsichtbar.
-- **Serie bleibt zweitrangig**, mit einem freien Tag pro Woche ab Tag 7 (Duolingo führte Streak Freeze ein, weil
-  Serienabbrüche Nutzer kosten). Keine Schuld-Texte.
-- **Kein Nullpunkt:** Einstufung zählt; leere Zustände sagen, was als Nächstes kommt, statt „0/100".
+Leitlinie: Sätze, die ein erfahrener Analyst einem Bewerber beim Kaffee sagen würde. Kurze Sätze neben langen,
+konkrete Zahlen, gelegentlich eine Meinung. Keine Erklärung, warum etwas wichtig ist; ein Beispiel zeigt es.
 
 ---
 
-## 8. Nicht nach KI aussehen
+## 5. Eigene Ideen und Umsetzungsplan
 
-Typische Merkmale generierter Seiten und Texte (Quellen am Ende) und was wir dagegen tun:
+### 5.1 Ideen
 
-| Merkmal | Bei uns heute | Gegenmittel |
-|---|---|---|
-| Lila-Blau-Verläufe, Glas-Effekte | nein | bleibt so |
-| Karten als Standard, „Hero + drei Kästen" | ja (Home, Kurs, Landing-Prinzipien) | Typografie, Linien, eine Hauptsache |
-| Inter überall | ja (Fließtext) | Entscheidung offen, siehe unten |
-| Emoji und Deko-Icons | 🔥, Pfeile, Play-Zeichen | entfernen |
-| Mono-Großbuchstaben-Label über allem | ja | eins pro Bildschirm |
-| Gedankenstriche, „nicht X, sondern Y" | 659 Striche | Stilguide + automatische Prüfung (max. 1 pro Absatz) |
-| Gleich lange Sätze und Absätze | teilweise | bewusst kurze Sätze neben langen, Absätze unterschiedlich |
-| Erklären, warum etwas wichtig ist | häufig („Genau dieser Unterschied ist die Basis von allem") | streichen, Beispiel zeigen |
-| Austauschbare Floskeln | bereits reduziert | weiter nach Stilguide |
-| Nichts Eigenes, nichts Konkretes | Kaffeeladen ist eigen | Bohne & Co., echte Superday-Anekdoten (anonymisiert, ohne Banknamen) |
+**Idee 1: Die erste Folie steht auf der Startseite.** (Abschnitt 2.) Technisch: Die Antwort wird in
+`sessionStorage` übergeben (`career-dojo-handoff`: Lektion, Folie, Antwort), `MicroLesson` liest sie beim Start und
+springt auf Folie 2. Die Startseite bleibt serverseitig gerendert; nur der Frageblock ist eine Client-Komponente.
 
-**Das stärkste Gegenmittel ist Eigenheit:** ein durchgehender Fall, eine Figur mit Meinung, konkrete Zahlen,
-ein Detail, das nur jemand kennt, der das erlebt hat. Dafür brauche ich von dir 3 bis 5 echte Erlebnisse aus
-Bewerbungen (deine oder von Bekannten), anonymisiert.
+**Idee 2: Marcus als VP, der deine Entwürfe kommentiert.** Im Investment Banking bekommt jeder Analyst seine
+Pitchbook-Entwürfe mit Randnotizen vom VP zurück. Diese Situation wird zum Gestaltungsprinzip: Marcus' Sätze
+erscheinen als Randnotiz neben dem Inhalt (Desktop) oder als eingerückte Notiz mit dünner goldener Linie (Handy),
+in Instrument Serif kursiv, ohne Kopfzeile, mit Kürzel „MH". Er schreibt knapp und mit Meinung: „Das fragen sie
+immer. Sag die Zahl zuerst, dann die Begründung." Das ist eigen, passt zur Welt der Zielgruppe und ersetzt den
+Mail-Rahmen. Technisch: `MarcusNote` wird zu `MarginNote`; Inhalte bleiben, Kopfzeilen (`subject`) entfallen.
 
-**Technische Absicherung:** `check:content` bekommt eine Stil-Warnung (Gedankenstriche pro Absatz,
-verbotene Floskeln aus dem Stilguide, Emoji). So bleibt es auch bei künftigen Texten sauber.
+**Idee 3: Deine Denkfehler.** Aus den Kennzeichen pro Antwortoption (4.2) entsteht eine Liste der eigenen
+wiederkehrenden Fehler: „Du behandelst Abschreibung als Geldabfluss (3 ×)". Jeder Denkfehler hat eine kurze
+Gegen-Übung. Erst lokal gespeichert, mit Konto in `quiz_attempts` (Spalte `misconception`, neue Migration mit RLS).
+Kein anderes Lernprodukt in dem Bereich zeigt Fehler als Muster statt als Prozentzahl.
 
----
+**Idee 4: Superday-Simulation.** Für K2/K3: zehn gemischte Fragen aus allen Themen, Zeit pro Frage, Feedback erst am
+Ende, Auswertung als Bewertungsbogen wie nach einem echten Interview (Technik, Struktur, Tempo, je ein Satz).
+Gemischtes Üben unter Zeitdruck ist anstrengender und wirkt deshalb länger (Rohrer & Taylor 2007; Bjork,
+„erwünschte Erschwernisse"). Technisch: nutzt den vorhandenen Fragenpool und die Session-Logik.
 
-## 9. Reihenfolge und Aufwand
+**Idee 5: Ein Satz für morgen.** Am Lektionsende wählt der Nutzer aus drei Kernaussagen die, die er morgen
+zuerst abgefragt bekommen will. Eine eigene Wahl bindet stärker als eine Vorgabe, und der Anlass für morgen steht
+fest. Technisch: setzt das Fälligkeitsdatum des Konzepts auf morgen (`mastery/engine.ts`).
 
-| Etappe | Inhalt | Aufwand | Braucht dich |
+**Idee 6: Freund herausfordern mit einer Frage.** Link auf eine einzelne Frage (`/q/[id]`). Der Freund landet direkt
+in der Frage wie auf der Startseite (Idee 1), sieht nach seiner Antwort, wie der Absender geantwortet hat, und kann
+weiterlernen. Wachstum über den Inhalt selbst. Kein Backend nötig: das Ergebnis des Absenders steht im Link. Später.
+
+### 5.2 Gestaltungskonzept: das Arbeitspapier
+Statt App-Ästhetik mit Kästen, Icons und Verläufen sieht Career Dojo aus wie ein gutes Arbeitspapier aus der Bank:
+- **Die Frage ist der Held:** Instrument Serif in großer Größe, linksbündig, viel Abstand drumherum.
+- **Zahlen wie in einem Modell:** JetBrains Mono mit gleich breiten Ziffern, rechtsbündig in Rechenwegen, Summen mit
+  doppelter Linie darüber wie in einer Bilanz.
+- **Haarlinien statt Kästen:** Gliederung über Abstand und dünne Linien in Off-White mit geringer Deckkraft.
+- **Seitenzahlen wie im Pitchbook:** „3 / 8" klein in Mono, oben rechts.
+- **Farben mit fester Bedeutung:** Orange nur für die eine Handlung, Gold nur für Marcus' Notizen und verdiente
+  Gürtel. Alles andere Schwarz und Off-White.
+- **Bewegung:** kurz und funktional (150 ms), kein Konfetti. Ein abgeschlossenes Thema bekommt einen goldenen
+  Strich am Gürtel, mehr nicht.
+- **Keine Icons, keine Emoji.** Wörter: „Pause", „Weiter", „Schließen".
+
+### 5.3 Umsetzungsplan
+Erst ein vollständiger Durchstich mit einer Lektion, dann ausrollen. Jede Etappe ist ein eigener Branch und wird im
+Browser auf Handy und Desktop geprüft.
+
+| Etappe | Inhalt | Dateien (Schwerpunkt) | Aufwand |
 |---|---|---|---|
-| A | Stil-Prüfung in `check:content`, Icons/Emoji raus, Orange-Regel, Home auf eine Aufgabe | 1 Session | nein |
-| B | Onboarding neu: Einstufung (5 Fragen adaptiv), Ergebnis, Interviewdatum, Anmeldung nach Lektion 1 | 1 bis 2 Sessions | Freigabe Fragen |
-| C | Neue Frageformate (Zahl eintippen, Sicherheit, Interview-Moment) in der Lektions-Engine | 1 bis 2 Sessions | nein |
-| D | Kurs als Fallkarte, Gürtel als Hauptmaß, XP raus | 1 Session | nein |
-| E | Storyline Bohne & Co. in K2/K3 einziehen, Lektionen nach neuem Aufbau, modulweise | 1 Session pro Modul | Freigabe je Modul, Anekdoten |
-| F | 5 Nutzertests, danach nachschärfen | | du lädst ein |
+| **1 Durchstich** | Startseite mit Frageblock und Übergabe; Pilotlektion `k1-acc-5-cash-flow` im neuen Aufbau (Einstiegsfrage, Fehlerdiagnose pro Option, Zahl-Format, Laut antworten); Abschluss mit Interviewdatum und Sichern | `app/page.tsx`, `components/landing/`, `lesson/micro/types.ts`, neue Slides, `MicroLesson.tsx` | 2 Sessions |
+| **2 Lektionsrahmen** | Phasenzeile, Leitfaden mit Sperre während Fragen, Pause statt Menü, Feedback als Blatt, Randnotiz statt Mail | `LessonLayout.tsx`, `LessonSidePanel.tsx` → `LessonGuide.tsx`, `MarcusNote.tsx` | 1 bis 2 Sessions |
+| **3 Aufräumen** | Icons und Emoji raus, Orange-Regel, Home auf eine Aufgabe, XP ausblenden, Stilprüfung in `check:content` | `components/home/`, `BottomNav.tsx`, `lib/content/validate.ts` | 1 Session |
+| **4 Test** | 5 Gespräche mit der Zielgruppe am Durchstich | du lädst ein, ich bereite Leitfaden vor | |
+| **5 Formate** | Drei Statements, Reihenfolge, Fehler finden, Schätzen, Antwort bauen; Validator-Regeln dazu | neue Slides, `validate.ts` | 2 Sessions |
+| **6 Ausrollen** | Lektionen modulweise auf neuen Aufbau, Storyline Bohne & Co. in K2/K3 | `micro/data/*` | 1 Session pro Modul |
+| **7 Ideen 3 bis 6** | Denkfehler, Superday, Satz für morgen, Herausforderung | `lib/mastery/`, Migration | je 1 Session |
 
-Vorschlag: A sofort (klein, sicher, sofort sichtbar), dann B (größter Hebel für neue Nutzer), dann C und D,
-E läuft danach dauerhaft modulweise. F nach B, damit getestet wird, was neue Nutzer zuerst sehen.
+Datenmodell (rückwärtskompatibel, bestehende Lektionen laufen weiter):
+- `MiniCheckSlide`: `optionFeedback?: string[]`, `misconceptions?: (string | null)[]`
+- `ConceptSlide`: `takeaway?: string` (ein Satz für „Bisher" im Leitfaden)
+- `RecallSlide`: `checkpoints?: string[]`, `timeLimitSec?: number`
+- neue Typen: `number`, `statements`, `order`, `spot-error`, `estimate`, `build-answer`
 
-Messgröße für später (braucht Analytics): Anteil der Besucher, die die erste Lektion abschließen, und Anteil,
-der am Tag 2 und Tag 7 wiederkommt.
+Messen (sobald Analytics da ist): Anteil der Besucher mit einer Antwort auf der Startseite, Anteil mit
+abgeschlossener erster Lektion, Wiederkehr an Tag 2 und Tag 7.
 
 ---
 
-## 10. Offene Entscheidungen
+## Offene Entscheidungen
 
-1. **Storyline Bohne & Co. über alle Niveaus?** (Empfehlung: ja)
-2. **Marcus:** seltener und menschlicher wie oben, oder ganz ohne Figur? (Empfehlung: seltener, mit Meinung)
-3. **Schrift Fließtext:** Inter bleibt (Regel in CLAUDE.md) oder Wechsel auf eine weniger verbreitete Schrift?
-   (Empfehlung: Inter vorerst behalten, Wirkung entsteht über Layout, nicht über die Schrift.)
-4. **Einstufung statt Niveauwahl:** Niveauwahl ganz ersetzen oder als „überspringen" behalten?
-   (Empfehlung: Einstufung zuerst, Niveauwahl als kleiner Link „Ich weiß, wo ich stehe")
-5. **XP abschaffen?** (Empfehlung: ja, Gürtel + Serie reichen)
+1. **Wer steckt dahinter:** Absatz mit deinem echten Namen auf der Startseite? (Empfehlung: ja, stärkstes
+   Vertrauenssignal; alternativ nur Vorname und Studienort.)
+2. **Marcus als VP mit Randnotizen** statt Mail-Coach? (Empfehlung: ja)
+3. **Storyline Bohne & Co.** über alle Niveaus? (Empfehlung: ja)
+4. **Onboarding-Bildschirme streichen**, Einstieg direkt über die Startseitenfrage? (Empfehlung: ja)
+5. **XP ausblenden?** (Empfehlung: ja)
+6. **Inter bleibt** als Fließtext-Schrift? (Empfehlung: ja; der Charakter entsteht über Layout und Serif.)
+7. **Anekdoten:** 3 bis 5 echte, anonymisierte Erlebnisse aus Bewerbungen für Marcus' Notizen.
 
 ---
 
 ## Quellen
 
-Lernforschung (Primärliteratur; Dunlosky und Richland in dieser Session gegengeprüft, Rest aus der Fachliteratur):
-- Dunlosky et al. (2013), *Improving Students' Learning With Effective Learning Techniques*, Psychological Science in
-  the Public Interest 14(1). https://www.aft.org/ae/fall2013/dunlosky
-- Richland, Kornell & Kao (2009), *The Pretesting Effect*, JEP: Applied.
-  https://learninglab.uchicago.edu/Pre-Testing_files/RichlandKornellKao.pdf
-- Roediger & Karpicke (2006), Test-enhanced learning, Psychological Science.
-- Butterfield & Metcalfe (2001), Hypercorrection of high-confidence errors, JEP: LMC.
-- Kalyuga et al. (2003), The expertise reversal effect, Educational Psychologist.
-- Renkl & Atkinson (2003), Fading worked-out steps, Educational Psychologist.
-- Fyfe et al. (2014), Concreteness fading, Educational Psychology Review.
-- Rohrer & Taylor (2007), Shuffling of mathematics problems, Instructional Science.
-- Rawson & Dunlosky (2011), Successive relearning, JEP: General.
-- Little, Bjork et al. (2012), Multiple-choice tests exonerated, Psychological Science.
-- Kruger & Dunning (1999); Gollwitzer (1999); Nunes & Drèze (2006); Ryan & Deci (2000).
+Lernforschung (Dunlosky und Richland in dieser Session gegengeprüft, Rest aus der Fachliteratur):
+- Dunlosky et al. (2013), Psychological Science in the Public Interest 14(1). https://www.aft.org/ae/fall2013/dunlosky
+- Richland, Kornell & Kao (2009), The Pretesting Effect. https://learninglab.uchicago.edu/Pre-Testing_files/RichlandKornellKao.pdf
+- Roediger & Karpicke (2006); Butterfield & Metcalfe (2001); Kalyuga et al. (2003); Renkl & Atkinson (2003);
+  Fyfe et al. (2014); Rohrer & Taylor (2007); Rawson & Dunlosky (2011); Little et al. (2012); Cowan (2001);
+  Sweller (Cognitive Load, Split-Attention); Mayer (Kohärenz- und Signalprinzip).
 
-Produkt und Wachstum:
-- First Round Review, Interview mit Duolingos Growth-Lead zu verzögerter Registrierung und Streaks.
+Psychologie Einstieg und Motivation:
+- Loewenstein (1994), Informationslücke und Neugier; Freedman & Fraser (1966), Foot-in-the-door;
+  Nunes & Drèze (2006), Startvorsprung; Kahneman, Peak-End-Regel; Gollwitzer (1999); Kruger & Dunning (1999).
+- First Round Review, Duolingos Growth-Lead zu verzögerter Registrierung und Streaks.
   https://review.firstround.com/the-tenets-of-a-b-testing-from-duolingos-master-growth-hacker
 
-Merkmale generierter Oberflächen und Texte (Praktiker-Quellen, keine Studien; Einzelmerkmale beweisen nichts):
+Merkmale generierter Oberflächen und Texte (Praktiker-Quellen, keine Studien):
 - https://github.com/Laith0003/ux-skill/wiki/How-to-detect-AI-slop-in-your-design
 - https://www.gigazine.net/gsc_news/en/20260423-design-slop
 - https://www.creativebloq.com/ai/everything-looks-the-same-now-what
