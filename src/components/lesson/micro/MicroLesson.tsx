@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useStore } from '@/lib/store';
 import { recordWeakAreaAnswer } from '@/lib/weak-areas';
@@ -13,8 +13,21 @@ import type { SelfRating } from './slides/RecallSlide';
 import LessonSidePanel from '../LessonSidePanel';
 import { LessonSidePanelProvider } from '../LessonSidePanelContext';
 import MicroSlideView from './MicroSlideView';
-import { microTotalXp, microAccuracy } from './xp';
-import type { MicroLessonData, MicroRetentionResults, MicroSlide, QuizResult } from './types';
+import { microTotalXp, microAccuracy, calculateQuizXp } from './xp';
+import { takeHandoff } from '@/lib/lesson/handoff';
+import type {
+  MicroLessonData,
+  MicroRetentionResults,
+  MicroSlide,
+  MiniCheckSlide,
+  NumberSlide,
+  QuizResult,
+} from './types';
+
+/** Slides with a right/wrong answer that count towards the lesson score. */
+function isGraded(slide: MicroSlide): slide is MiniCheckSlide | NumberSlide {
+  return slide.kind === 'minicheck' || slide.kind === 'number';
+}
 
 function slideLabel(slide: MicroSlide, index: number): string {
   const n = String(index + 1).padStart(2, '0');
@@ -22,6 +35,7 @@ function slideLabel(slide: MicroSlide, index: number): string {
     case 'hook':
       return `${n} Briefing`;
     case 'minicheck':
+    case 'number':
       return `${n} Mini-Check`;
     case 'recall':
       return `${n} Wiederholung`;
@@ -45,7 +59,7 @@ export default function MicroLesson({ data }: { data: MicroLessonData }) {
   const [quizResults, setQuizResults] = useState<Record<string, QuizResult | null>>(() => {
     const init: Record<string, QuizResult | null> = {};
     data.slides.forEach((s) => {
-      if (s.kind === 'minicheck') init[s.id] = null;
+      if (isGraded(s)) init[s.id] = null;
     });
     return init;
   });
@@ -54,7 +68,7 @@ export default function MicroLesson({ data }: { data: MicroLessonData }) {
   const [completionFinalized, setCompletionFinalized] = useState(false);
 
   const quizOrder = useMemo(
-    () => data.slides.flatMap((s) => (s.kind === 'minicheck' ? [s.id] : [])),
+    () => data.slides.flatMap((s) => (isGraded(s) ? [s.id] : [])),
     [data],
   );
   const slideLabels = useMemo(() => data.slides.map((s, i) => slideLabel(s, i)), [data]);
@@ -80,7 +94,7 @@ export default function MicroLesson({ data }: { data: MicroLessonData }) {
 
   // Consecutive first-try-correct streak leading into the current mini-check.
   const priorStreak = useMemo(() => {
-    if (slide.kind !== 'minicheck') return 0;
+    if (!isGraded(slide)) return 0;
     const idx = quizOrder.indexOf(slide.id);
     let run = 0;
     for (let i = 0; i < idx; i++) {
@@ -91,13 +105,14 @@ export default function MicroLesson({ data }: { data: MicroLessonData }) {
     return run;
   }, [slide, quizOrder, quizResults]);
 
-  const quizIndex = slide.kind === 'minicheck' ? quizOrder.indexOf(slide.id) + 1 : 0;
+  const quizIndex = isGraded(slide) ? quizOrder.indexOf(slide.id) + 1 : 0;
 
   const handleAnswer = (key: string, result: QuizResult) => {
     if (data.topicTag) recordWeakAreaAnswer(data.topicTag, result.correct);
     if (user) {
-      const answeredSlide = data.slides.find((s) => s.kind === 'minicheck' && s.id === key);
-      const conceptTag = (answeredSlide?.kind === 'minicheck' ? answeredSlide.conceptTag : undefined) ?? data.topicTag;
+      const answeredSlide = data.slides.find((s) => isGraded(s) && s.id === key);
+      const conceptTag =
+        (answeredSlide && isGraded(answeredSlide) ? answeredSlide.conceptTag : undefined) ?? data.topicTag;
       if (conceptTag) {
         void recordConceptAttempt({
           userId: user.id,
@@ -112,7 +127,28 @@ export default function MicroLesson({ data }: { data: MicroLessonData }) {
     setQuizResults((prev) => ({ ...prev, [key]: result }));
   };
 
-  const handleRecall = (slideId: string, conceptTag: string | undefined, rating: SelfRating) => {
+  // Landing-page handoff: the first question was already answered on "/",
+  // so record that answer and continue on slide 2. Rendering waits one
+  // frame for this check to avoid flashing the already-answered question.
+  const [handoffChecked, setHandoffChecked] = useState(false);
+  useEffect(() => {
+    const handoff = takeHandoff(data.id);
+    const first = data.slides[0];
+    if (handoff && isGraded(first) && first.id === handoff.slideId) {
+      const attempts: 1 | 2 = handoff.correct ? 1 : 2;
+      handleAnswer(first.id, {
+        correct: handoff.correct,
+        attempts,
+        ...calculateQuizXp(handoff.correct, attempts, first.baseXp ?? 10),
+      });
+      setCurrentStep(1);
+    }
+    setHandoffChecked(true);
+    // Runs once per lesson; handleAnswer only reads stable lesson data here.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data.id]);
+
+  const handleRecall =(slideId: string, conceptTag: string | undefined, rating: SelfRating) => {
     if (!user) return;
     const resolvedTag = conceptTag ?? data.topicTag;
     if (!resolvedTag) return;
@@ -176,6 +212,8 @@ export default function MicroLesson({ data }: { data: MicroLessonData }) {
       totalSteps={totalSteps}
     />
   );
+
+  if (!handoffChecked) return null;
 
   return (
     <LessonSidePanelProvider value={sidePanel}>

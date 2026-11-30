@@ -3,6 +3,7 @@
 import HookSlide from './slides/HookSlide';
 import ConceptSlide from './slides/ConceptSlide';
 import MiniCheckSlide from './slides/MiniCheckSlide';
+import NumberSlide from './slides/NumberSlide';
 import RecallSlideComponent, { type SelfRating } from './slides/RecallSlide';
 import SummarySlide from './slides/SummarySlide';
 import RetentionSlide from './slides/RetentionSlide';
@@ -55,6 +56,10 @@ export default function MicroSlideView({
           quizIndex={quizIndex}
           quizTotal={quizTotal}
         />
+      );
+    case 'number':
+      return (
+        <NumberSlide slide={slide} {...nav} onAnswer={onAnswer} quizIndex={quizIndex} quizTotal={quizTotal} />
       );
     case 'recall':
       return (

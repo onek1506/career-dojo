@@ -62,6 +62,11 @@ export interface MiniCheckSlide {
   // learner is expected to reason without a hand-hold.
   marcusCorrect?: string;
   marcusWrong?: string;
+  // Diagnostic feedback per option, aligned with `options` (original order).
+  // When set, a wrong first attempt shows only the feedback for the chosen
+  // option (the misconception behind it), not the full solution, so the
+  // second attempt is still a retrieval attempt rather than copying.
+  optionFeedback?: string[];
   baseXp?: number; // default 10
   // Speed-run diagnosis (K3+): if answered correctly on the FIRST attempt,
   // jump straight to this slide index instead of the next slide — skips
@@ -82,6 +87,7 @@ export interface RecallSlide {
   prompt: string;
   modelAnswer: string;
   hint?: string; // only ever rendered for k1 (see mastery/config.ts)
+  eyebrow?: string; // label above the prompt, default "Wiederholung"
 }
 
 export interface SummarySlide {
@@ -100,10 +106,28 @@ export interface RetentionSlide {
   next?: { tag?: string; title: string; meta: string };
 }
 
+// Numeric answer slide: the learner types the number instead of picking it.
+// Two attempts like a mini-check. `hints` map known wrong numbers to the
+// misconception behind them; any other wrong number gets a generic nudge.
+export interface NumberSlide {
+  kind: 'number';
+  id: string; // unique quiz key, doubles as quiz_attempts.question_id
+  conceptTag?: string;
+  prompt: string;
+  answer: number;
+  tolerance?: number; // absolute, default 0
+  unit?: string; // shown next to the input, e.g. '€'
+  solution: string; // the worked path, shown once resolved
+  hints?: { value: number; text: string }[];
+  marcusCorrect?: string;
+  baseXp?: number; // default 10
+}
+
 export type MicroSlide =
   | HookSlide
   | ConceptSlide
   | MiniCheckSlide
+  | NumberSlide
   | RecallSlide
   | SummarySlide
   | RetentionSlide;

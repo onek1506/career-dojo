@@ -2,61 +2,48 @@
 // All copy of the public landing page (/) in one place, so texts
 // can be edited without touching markup. Claims here must stay
 // true: free, no password, start without an account.
+// The entry question itself lives in the lesson data
+// (k1-start-jahreskarte, slide 1), so landing and lesson never drift.
 // ============================================================
 
 export const LANDING = {
   hero: {
-    eyebrow: 'Kostenlose Interview-Vorbereitung',
-    title: 'Finance-Interviews lernt man nicht in der Nacht davor.',
-    body:
-      'Career Dojo bringt dir Accounting, Bewertung und deine eigene Geschichte in kurzen Lektionen bei. Was du gelernt hast, kommt zurück, kurz bevor du es vergessen würdest.',
-    cta: 'Mit Investment Banking starten',
-    ctaNote: 'Ohne Anmeldung starten. Kein Passwort, kein Abo.',
+    title: 'Finance-Interviews, eine Frage nach der anderen.',
+    trust: 'Kostenlos, ohne Anmeldung. Die Lektion dauert 7 Minuten.',
+    continueCta: 'Weiter in der Lektion',
+    continueNote: 'noch 6 Minuten',
+    levelLink: 'Schon weiter? Einstieg selbst wählen',
   },
-  sample: {
-    eyebrow: 'Eine Frage, wie sie im Interview kommt',
-    question:
-      'Die Abschreibung steigt um 10, der Steuersatz liegt bei 40 %. Was passiert mit GuV, Cash Flow und Bilanz?',
-    reveal: 'Antwort zeigen',
-    answer: [
-      { label: 'GuV', text: 'Gewinn vor Steuern −10, Steuern −4, Net Income −6' },
-      { label: 'Cash Flow', text: 'Net Income −6, Abschreibung +10 zurück, Cash +4' },
-      { label: 'Bilanz', text: 'Cash +4, Sachanlagen −10, Eigenkapital −6' },
+  method: {
+    title: 'So lernst du hier',
+    body: 'Jede Lektion beginnt mit einer Frage, wie sie im Interview kommt. Danach kommt sie wieder, kurz bevor du sie vergessen würdest. Mit Konto planen wir das für dich.',
+    timeline: ['heute', 'in 3 Tagen', 'in 1 Woche', 'in 3 Wochen', 'in 6 Wochen'],
+  },
+  contents: {
+    title: 'Was drin ist',
+    levels: [
+      { prefix: 'k1', name: 'Grundlagen', topics: 'Accounting, Bewertung, erste Fit-Fragen. Ohne Vorwissen.' },
+      { prefix: 'k2', name: 'Interview-Logik', topics: 'Accounting-Drills, DCF, M&A, LBO, Fit.' },
+      { prefix: 'k3', name: 'Superday', topics: 'Die Nachfragen, an denen sich Full-Time-Kandidaten unterscheiden.' },
     ],
-    note: 'Genau hier stocken viele Bewerber. Im Kurs rechnest du das Schritt für Schritt selbst durch.',
+    note: 'Investment Banking. Private Equity und Consulting folgen.',
   },
-  principles: {
-    title: 'So funktioniert es',
+  faq: {
+    title: 'Ehrlich gesagt',
     items: [
       {
-        title: 'Kurze Lektionen',
-        body: 'Ein Begriff pro Folie, erklärt an Beispielen wie einem Kaffeeladen. Fünf bis zehn Minuten pro Lektion, mit kleinen Fragen zwischendurch.',
+        q: 'Warum ist das kostenlos?',
+        a: 'Career Dojo ist ein unabhängiges Projekt. Es gibt derzeit keine bezahlte Version und keine Werbung.',
       },
       {
-        title: 'Wiederholung zur richtigen Zeit',
-        body: 'Mit Konto fließt jede Antwort in deinen Lernstand ein. Deine tägliche Session holt genau das zurück, was gerade fällig ist.',
+        q: 'Was passiert mit meinen Daten?',
+        a: 'Ohne Konto bleibt dein Fortschritt nur in diesem Browser. Mit Konto speichern wir deine E-Mail-Adresse und deine Antworten, damit die Wiederholung auf jedem Gerät funktioniert. Export und Löschen gehen jederzeit im Profil.',
       },
       {
-        title: 'Start auf deinem Niveau',
-        body: 'Ganz am Anfang des Studiums, mittendrin oder kurz vor dem Superday: Du beginnst dort, wo du gerade stehst.',
+        q: 'Für wen ist das nichts?',
+        a: 'Wenn dein Interview morgen ist: Wiederholung braucht ein paar Tage. Und wenn du dich auf Private Equity oder Consulting vorbereitest, sind diese Bereiche noch nicht fertig.',
       },
     ],
-  },
-  tracks: {
-    title: 'Wähle deinen Bereich',
-    items: [
-      {
-        id: 'ib',
-        name: 'Investment Banking',
-        body: 'Accounting, Bewertung, M&A, LBO und die Fragen zu deiner Person.',
-        meta: '3 Niveaus · rund 50 Lektionen',
-        href: '/onboarding/start',
-        live: true,
-      },
-      { id: 'pe', name: 'Private Equity', body: 'In Vorbereitung.', meta: '', href: '', live: false },
-      { id: 'consulting', name: 'Consulting', body: 'In Vorbereitung.', meta: '', href: '', live: false },
-    ],
-    start: 'Starten',
   },
   footer: {
     note: 'Career Dojo ist kostenlos und unabhängig. Keine Verbindung zu einer Bank oder Beratung.',

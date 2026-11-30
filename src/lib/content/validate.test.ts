@@ -48,6 +48,22 @@ describe('validateLessons', () => {
     expect(validateLessons({ 'x-1': bad }, ['dcf'])[0].message).toMatch(/correctIndex/);
   });
 
+  it('flags optionFeedback that does not match the options', () => {
+    const bad = lesson({
+      slides: [
+        { kind: 'minicheck', id: 'q1', prompt: '?', options: ['a', 'b'], correctIndex: 0, solution: 's', optionFeedback: ['x'] },
+      ],
+    });
+    expect(validateLessons({ 'x-1': bad }, ['dcf'])[0].message).toMatch(/optionFeedback/);
+  });
+
+  it('flags a number hint that equals the answer', () => {
+    const bad = lesson({
+      slides: [{ kind: 'number', id: 'n1', prompt: '?', answer: 10, solution: 's', hints: [{ value: 10, text: 'h' }] }],
+    });
+    expect(validateLessons({ 'x-1': bad }, ['dcf'])[0].message).toMatch(/Hinweis/);
+  });
+
   it('flags a nextPath to a missing lesson and a key/id mismatch', () => {
     const issues = validateLessons({ 'other-key': lesson({ nextPath: '/lesson/ghost' }) }, ['dcf']);
     expect(issues).toHaveLength(2);

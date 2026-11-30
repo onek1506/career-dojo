@@ -302,7 +302,7 @@ Browser auf Handy und Desktop geprüft.
 | **3 Aufräumen** | Icons und Emoji raus, Orange-Regel, Home auf eine Aufgabe, XP ausblenden, Stilprüfung in `check:content` | `components/home/`, `BottomNav.tsx`, `lib/content/validate.ts` | 1 Session |
 | **4 Test** | 5 Gespräche mit der Zielgruppe am Durchstich | du lädst ein, ich bereite Leitfaden vor | |
 | **5 Formate** | Drei Statements, Reihenfolge, Fehler finden, Schätzen, Antwort bauen; Validator-Regeln dazu | neue Slides, `validate.ts` | 2 Sessions |
-| **6 Ausrollen** | Lektionen modulweise auf neuen Aufbau, Storyline Bohne & Co. in K2/K3 | `micro/data/*` | 1 Session pro Modul |
+| **6 Ausrollen** | Lektionen modulweise auf neuen Aufbau, Storyline Überhang in K2/K3 | `micro/data/*` | 1 Session pro Modul |
 | **7 Ideen 3 bis 6** | Denkfehler, Superday, Satz für morgen, Herausforderung | `lib/mastery/`, Migration | je 1 Session |
 
 Datenmodell (rückwärtskompatibel, bestehende Lektionen laufen weiter):
@@ -316,16 +316,28 @@ abgeschlossener erster Lektion, Wiederkehr an Tag 2 und Tag 7.
 
 ---
 
-## Offene Entscheidungen
+## Entscheidungen (2026-11-30)
 
-1. **Wer steckt dahinter:** Absatz mit deinem echten Namen auf der Startseite? (Empfehlung: ja, stärkstes
-   Vertrauenssignal; alternativ nur Vorname und Studienort.)
-2. **Marcus als VP mit Randnotizen** statt Mail-Coach? (Empfehlung: ja)
-3. **Storyline Bohne & Co.** über alle Niveaus? (Empfehlung: ja)
-4. **Onboarding-Bildschirme streichen**, Einstieg direkt über die Startseitenfrage? (Empfehlung: ja)
-5. **XP ausblenden?** (Empfehlung: ja)
-6. **Inter bleibt** als Fließtext-Schrift? (Empfehlung: ja; der Charakter entsteht über Layout und Serif.)
-7. **Anekdoten:** 3 bis 5 echte, anonymisierte Erlebnisse aus Bewerbungen für Marcus' Notizen.
+1. **Kein Absatz mit echtem Namen** auf der Startseite. Vertrauen über die FAQ „Ehrlich gesagt".
+2. **Marcus wird VP mit Randnotizen** statt Mail-Coach (Etappe 2).
+3. **Storyline: Boulderhalle „Überhang" statt Kaffeeladen.** Passt zur Zielgruppe und trägt die Fachthemen
+   natürlich: Jahreskarten (Deferred Revenue), Firmenkunden (Forderungen), Kletterwände (CapEx, Abschreibung),
+   Shop (Vorräte), Expansion zur Kette (Bewertung), Übernahme durch eine Fitnessgruppe (M&A), Kauf durch einen
+   PE-Fonds mit wiederkehrenden Mitgliedsbeiträgen (LBO).
+4. **Onboarding-Bildschirme gestrichen.** Einstieg über die Startseitenfrage; Niveauwahl nur noch per Link.
+5. **XP werden ausgeblendet** (Etappe 3).
+6. **Inter bleibt.**
+7. **Anekdoten:** Marcus' Notizen stützen sich auf bekannte, typische Interviewsituationen und bleiben als
+   Figur erkennbar. Echte Erlebnisse werden ergänzt, sobald es welche gibt; erfunden wird nichts als echt.
+
+## Umsetzungsstand
+
+- **Etappe 1, Teil 1 erledigt** (Branch `claude/feat-entry-durchstich`): Startseitenfrage mit Übergabe in die
+  Lektion, Einstiegslektion `k1-start-jahreskarte` (Boulderhalle), Fehlerdiagnose pro Antwortoption
+  (`optionFeedback`), Zahlen-Format (`number`), Interview-Folie über `recall`, Onboarding auf Niveauwahl verkürzt.
+- **Offen aus Etappe 1:** Abschluss mit Interviewdatum, Retention-Folie im neuen Ton (heute noch englische
+  Labels und XP), „Zu leicht? Schwierigere Frage".
+- **Übergang:** K1 ab Lektion 1 erzählt noch vom Kaffeeladen, bis Etappe 6 die Module umstellt.
 
 ---
 

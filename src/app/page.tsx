@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { LANDING } from '@/components/landing/content';
+import EntryQuestion from '@/components/landing/EntryQuestion';
 import { SiteFooter, SiteHeader } from '@/components/site/SiteChrome';
+import { MICRO_LESSONS } from '@/components/lesson/micro/registry';
+import { k1StartJahreskarte } from '@/components/lesson/micro/data/k1-start-jahreskarte';
 
 export const metadata: Metadata = {
   title: { absolute: 'Career Dojo · Interview-Vorbereitung für Investment Banking' },
@@ -16,103 +18,86 @@ const mono = 'font-[family-name:var(--font-is-mono)]';
 const serif = 'font-[family-name:var(--font-is-serif)]';
 const sans = 'font-[family-name:var(--font-is-sans)]';
 
+function entryQuestion() {
+  const s = k1StartJahreskarte.slides[0];
+  if (s.kind !== 'minicheck' || !s.prompt || !s.options || !s.optionFeedback || s.correctIndex === undefined) {
+    throw new Error('Entry lesson must start with a static mini-check that has optionFeedback.');
+  }
+  return { id: s.id, prompt: s.prompt, options: s.options, correctIndex: s.correctIndex, optionFeedback: s.optionFeedback };
+}
+const entry = entryQuestion();
+
+function lessonCount(prefix: string): number {
+  return Object.keys(MICRO_LESSONS).filter((id) => id.startsWith(`${prefix}-`)).length;
+}
+
 export default function LandingPage() {
-  const { hero, sample, principles, tracks, footer } = LANDING;
+  const { hero, method, contents, faq, footer } = LANDING;
 
   return (
     <div className="min-h-screen flex flex-col bg-is-bg-primary text-is-text-primary">
-
       <SiteHeader />
 
       <main className="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6">
-        {/* Hero */}
-        <section className="pt-16 sm:pt-24 pb-16 flex flex-col gap-6">
-          <span className={`${mono} text-xs uppercase tracking-wider text-is-gold`}>{hero.eyebrow}</span>
-          <h1 className={`${serif} text-4xl sm:text-6xl leading-[1.05]`}>{hero.title}</h1>
-          <p className={`${sans} text-base sm:text-lg text-is-text-secondary leading-relaxed max-w-xl`}>{hero.body}</p>
-          <div className="flex flex-col gap-3 pt-2">
-            <Link
-              href="/onboarding/start"
-              className={`${sans} self-start rounded-lg px-6 min-h-[52px] flex items-center font-semibold bg-is-text-primary text-is-bg-primary hover:opacity-90 transition-opacity`}
-            >
-              {hero.cta}
-            </Link>
-            <span className={`${mono} text-xs text-is-text-muted`}>{hero.ctaNote}</span>
-          </div>
+        {/* The first slide of the entry lesson: answering it starts the lesson. */}
+        <section className="pt-8 sm:pt-20 pb-16 sm:pb-24 flex flex-col gap-8">
+          <h1 className={`${sans} text-sm sm:text-base text-is-text-secondary`}>{hero.title}</h1>
+          <EntryQuestion
+            lessonId={k1StartJahreskarte.id}
+            slideId={entry.id}
+            prompt={entry.prompt}
+            options={entry.options}
+            correctIndex={entry.correctIndex}
+            optionFeedback={entry.optionFeedback}
+            trust={hero.trust}
+            continueCta={hero.continueCta}
+            continueNote={hero.continueNote}
+            levelLink={hero.levelLink}
+          />
         </section>
 
-        {/* A real interview question instead of promises */}
-        <section className="pb-16">
-          <div className="rounded-xl border border-is-bg-border bg-is-bg-secondary p-6 sm:p-8 flex flex-col gap-4">
-            <span className={`${mono} text-xs uppercase tracking-wider text-is-text-muted`}>{sample.eyebrow}</span>
-            <p className={`${serif} text-2xl sm:text-3xl leading-snug`}>{sample.question}</p>
-            <details className="group">
-              <summary
-                className={`${mono} text-xs uppercase tracking-wider text-is-gold cursor-pointer list-none min-h-[44px] flex items-center`}
-              >
-                <span className="group-open:hidden">{sample.reveal}</span>
-                <span className="hidden group-open:inline">Antwort</span>
-              </summary>
-              <dl
-                className={`${mono} text-xs sm:text-sm bg-is-bg-primary border border-is-bg-border rounded-lg p-4 grid grid-cols-[5.5rem_1fr] gap-x-3 gap-y-2`}
-              >
-                {sample.answer.map((row) => (
-                  <div key={row.label} className="contents">
-                    <dt className="text-is-text-muted">{row.label}</dt>
-                    <dd className="text-is-text-primary">{row.text}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className={`${sans} text-sm text-is-text-secondary mt-4`}>{sample.note}</p>
-            </details>
-          </div>
-        </section>
-
-        {/* Principles */}
-        <section className="pb-16 flex flex-col gap-8">
-          <h2 className={`${serif} text-3xl`}>{principles.title}</h2>
-          <ol className="flex flex-col gap-8">
-            {principles.items.map((item, i) => (
-              <li key={item.title} className="grid grid-cols-[3rem_1fr] gap-2">
-                <span className={`${mono} text-sm text-is-gold pt-1`}>{String(i + 1).padStart(2, '0')}</span>
-                <div className="flex flex-col gap-1">
-                  <h3 className={`${sans} text-base font-semibold`}>{item.title}</h3>
-                  <p className={`${sans} text-sm text-is-text-secondary leading-relaxed`}>{item.body}</p>
-                </div>
+        <section className="py-12 border-t border-is-bg-border flex flex-col gap-6">
+          <h2 className={`${serif} text-3xl`}>{method.title}</h2>
+          <p className={`${sans} text-base text-is-text-secondary leading-relaxed max-w-xl`}>{method.body}</p>
+          <ol className={`${mono} text-xs sm:text-sm flex flex-wrap gap-x-2 gap-y-1 text-is-text-muted`}>
+            {method.timeline.map((step, i) => (
+              <li key={step} className={i === 0 ? 'text-is-text-primary' : undefined}>
+                {step}
+                {i < method.timeline.length - 1 && <span className="pl-2">·</span>}
               </li>
             ))}
           </ol>
         </section>
 
-        {/* Tracks */}
-        <section className="pb-20 flex flex-col gap-6">
-          <h2 className={`${serif} text-3xl`}>{tracks.title}</h2>
-          <div className="grid gap-4 sm:grid-cols-3">
-            {tracks.items.map((track) =>
-              track.live ? (
-                <Link
-                  key={track.id}
-                  href={track.href}
-                  className="sm:col-span-3 rounded-xl border border-is-accent bg-is-bg-secondary p-6 flex flex-col gap-3 hover:shadow-[0_0_18px_rgba(255,107,0,0.18)] transition-shadow"
-                >
-                  <span className={`${mono} text-xs uppercase tracking-wider text-is-accent`}>{track.name}</span>
-                  <p className={`${serif} text-2xl leading-snug`}>{track.body}</p>
-                  <div className="flex items-center justify-between gap-4">
-                    <span className={`${mono} text-xs text-is-text-muted`}>{track.meta}</span>
-                    <span className={`${sans} text-sm font-semibold text-is-accent`}>{tracks.start}</span>
-                  </div>
-                </Link>
-              ) : (
-                <div
-                  key={track.id}
-                  className="sm:col-span-1 rounded-xl border border-is-bg-border p-6 flex flex-col gap-2 opacity-70"
-                >
-                  <span className={`${mono} text-xs uppercase tracking-wider text-is-text-muted`}>{track.name}</span>
-                  <p className={`${sans} text-sm text-is-text-secondary`}>{track.body}</p>
-                </div>
-              ),
-            )}
-          </div>
+        <section className="py-12 border-t border-is-bg-border flex flex-col gap-6">
+          <h2 className={`${serif} text-3xl`}>{contents.title}</h2>
+          <dl className="flex flex-col">
+            {contents.levels.map((level) => (
+              <div
+                key={level.prefix}
+                className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 py-4 border-b border-is-bg-border last:border-b-0"
+              >
+                <dt className={`${sans} text-base font-semibold`}>{level.name}</dt>
+                <dd className={`${mono} text-xs text-is-text-muted tabular-nums text-right row-span-2`}>
+                  {lessonCount(level.prefix)} Lektionen
+                </dd>
+                <dd className={`${sans} text-sm text-is-text-secondary`}>{level.topics}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className={`${sans} text-sm text-is-text-muted`}>{contents.note}</p>
+        </section>
+
+        <section className="py-12 border-t border-is-bg-border flex flex-col gap-6 pb-20">
+          <h2 className={`${serif} text-3xl`}>{faq.title}</h2>
+          <dl className="flex flex-col gap-6">
+            {faq.items.map((item) => (
+              <div key={item.q} className="flex flex-col gap-1">
+                <dt className={`${sans} text-base font-semibold`}>{item.q}</dt>
+                <dd className={`${sans} text-sm text-is-text-secondary leading-relaxed max-w-xl`}>{item.a}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
       </main>
 

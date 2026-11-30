@@ -19,6 +19,16 @@ export interface LessonEntry {
 // into the guided module list, where they broke the story after lesson 2.
 export const LESSON_REGISTRY: LessonEntry[] = [
   {
+    id: 'k1-start-jahreskarte',
+    title: 'Die Jahreskarte',
+    titleDe: 'Die Jahreskarte',
+    route: '/lesson/k1-start-jahreskarte',
+    duration: 7,
+    xp: 30,
+    module: 'MODUL 00 · ORIENTIERUNG',
+    trackAvailability: ['A', 'B', 'C'],
+  },
+  {
     id: 'k1-orient-1-spielfeld',
     title: 'Das Spielfeld',
     titleDe: 'Das Spielfeld',

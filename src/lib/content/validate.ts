@@ -37,7 +37,9 @@ export function validateLessons(
   for (const [key, lesson] of Object.entries(lessons)) {
     if (key !== lesson.id) err(key, `Registry-Schlüssel "${key}" passt nicht zur Lektions-ID "${lesson.id}".`);
 
-    const quizSlides = lesson.slides.filter((s) => s.kind === 'minicheck' || s.kind === 'recall');
+    const quizSlides = lesson.slides.filter(
+      (s) => s.kind === 'minicheck' || s.kind === 'recall' || s.kind === 'number',
+    );
 
     // Tracking: every quiz answer must resolve to a concept tag.
     if (quizSlides.length > 0 && !UNTRACKED_LESSONS.includes(lesson.id)) {
@@ -71,6 +73,21 @@ export function validateLessons(
       if (options.length < 2) err(lesson.id, `Quiz "${s.id}" hat weniger als zwei Antwortoptionen.`);
       if (s.correctIndex === undefined || s.correctIndex < 0 || s.correctIndex >= options.length) {
         err(lesson.id, `Quiz "${s.id}": correctIndex zeigt auf keine vorhandene Option.`);
+      }
+      if (s.optionFeedback && s.optionFeedback.length !== options.length) {
+        err(lesson.id, `Quiz "${s.id}": optionFeedback braucht genau einen Text pro Option.`);
+      }
+    }
+
+    // Numeric questions: a hint must never match the correct answer.
+    for (const s of lesson.slides) {
+      if (s.kind !== 'number') continue;
+      if (!Number.isFinite(s.answer)) err(lesson.id, `Zahlenfrage "${s.id}" hat keine gültige Lösung.`);
+      const tolerance = s.tolerance ?? 0;
+      for (const h of s.hints ?? []) {
+        if (Math.abs(h.value - s.answer) <= tolerance) {
+          err(lesson.id, `Zahlenfrage "${s.id}": Hinweis für ${h.value} liegt innerhalb der Lösung.`);
+        }
       }
     }
 

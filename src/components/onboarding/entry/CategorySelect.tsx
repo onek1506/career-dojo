@@ -66,10 +66,10 @@ export default function CategorySelect({
       <div className="flex flex-col gap-5 sm:gap-6">
         <div className="flex flex-col gap-2">
           <h2 className="font-[family-name:var(--font-is-serif)] text-2xl sm:text-4xl text-is-text-primary leading-tight">
-            Damit ich dich nicht mit dem Falschen langweile oder überfordere — wo stehst du gerade?
+            Wo stehst du gerade?
           </h2>
           <p className="font-[family-name:var(--font-is-sans)] text-is-text-secondary">
-            Wähl, was am besten passt — danach startest du direkt an der richtigen Stelle.
+            Danach startest du direkt mit der ersten passenden Lektion.
           </p>
         </div>
 

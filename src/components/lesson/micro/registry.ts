@@ -3,6 +3,7 @@
 // New micro-lessons only need to be added to this map.
 
 import type { MicroLessonData } from './types';
+import { k1StartJahreskarte } from './data/k1-start-jahreskarte';
 import { k1OrientSpielfeld } from './data/k1-orient-1-spielfeld';
 import { k1IncomeStatementT1 } from './data/k1-income-statement-t1';
 import { k1IncomeStatementT2 } from './data/k1-acc-2-income-statement';
@@ -55,6 +56,7 @@ import { k3MockSuperday } from './data/k3-mock-1-superday';
 
 // Standalone Kategorie-1 tree (k1- prefixed ids) + its closing bridge.
 const k1Lessons: MicroLessonData[] = [
+  k1StartJahreskarte,
   k1OrientSpielfeld,
   k1IncomeStatementT1,
   k1IncomeStatementT2,

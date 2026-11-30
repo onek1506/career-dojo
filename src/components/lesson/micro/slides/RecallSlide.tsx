@@ -89,7 +89,7 @@ export default function RecallSlide({
     <LessonLayout currentStep={currentStep} totalSteps={totalSteps} onBack={onBack} footer={footer}>
       <div className="flex flex-col gap-5">
         <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted tracking-wider uppercase">
-          Wiederholung
+          {slide.eyebrow ?? 'Wiederholung'}
         </span>
 
         <h2 className="font-[family-name:var(--font-is-serif)] text-xl sm:text-3xl font-medium text-is-text-primary leading-tight">
@@ -108,7 +108,7 @@ export default function RecallSlide({
           <textarea
             value={scratch}
             onChange={(e) => setScratch(e.target.value)}
-            placeholder="Deine Antwort — nur für dich, wird nicht bewertet oder gespeichert."
+            placeholder="Laut antworten oder hier notieren. Wird nicht gespeichert."
             rows={4}
             className="w-full p-4 rounded-lg bg-is-bg-secondary border border-is-bg-border font-[family-name:var(--font-is-sans)] text-sm text-is-text-primary placeholder:text-is-text-muted outline-none focus:border-is-accent transition-colors duration-200 resize-none"
           />

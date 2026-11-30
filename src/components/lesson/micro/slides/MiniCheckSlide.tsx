@@ -54,7 +54,6 @@ export default function MiniCheckSlide({
   quizTotal,
 }: Props) {
   const baseXp = slide.baseXp ?? 10;
-  const hasMarcus = Boolean(slide.marcusCorrect || slide.marcusWrong);
 
   // Resolve the question once per mount (randomized generators stay stable
   // for the lifetime of the slide), then shuffle answer positions.
@@ -76,8 +75,17 @@ export default function MiniCheckSlide({
   const isResolved = isCorrect || isWrongFinal;
   const showHint = isResolved || isWrongFirst;
 
+  // Diagnostic mode: per-option feedback instead of revealing the solution
+  // after the first wrong attempt (see MiniCheckSlide.optionFeedback).
+  const diagnostic = Boolean(slide.optionFeedback && !slide.generate);
+  const [submittedOriginal, setSubmittedOriginal] = useState<number | null>(null);
+  const submittedFeedback =
+    diagnostic && submittedOriginal !== null ? slide.optionFeedback?.[submittedOriginal] : undefined;
+  const showSolution = isResolved || (isWrongFirst && !diagnostic);
+
   const handleSubmit = () => {
     if (selected === null) return;
+    setSubmittedOriginal(options[selected].originalIndex);
     const correct = selected === correctPos;
     if (correct) {
       const attempts: 1 | 2 = state === 'wrong-1' ? 2 : 1;
@@ -214,31 +222,35 @@ export default function MiniCheckSlide({
               transition={{ duration: 0.25 }}
               className="flex flex-col gap-3"
             >
-              <div className="bg-is-bg-secondary border border-is-bg-border rounded-md p-3">
-                <p className="font-[family-name:var(--font-is-mono)] text-xs sm:text-sm text-is-text-secondary leading-relaxed">
-                  {content.solution}
+              {submittedFeedback && (
+                <p className="font-[family-name:var(--font-is-sans)] text-sm sm:text-base text-is-text-primary leading-relaxed border-l-2 border-is-text-muted pl-3">
+                  {rich(submittedFeedback)}
                 </p>
-              </div>
+              )}
+
+              {showSolution && (
+                <div className="bg-is-bg-secondary border border-is-bg-border rounded-md p-3">
+                  <p className="font-[family-name:var(--font-is-mono)] text-xs sm:text-sm text-is-text-secondary leading-relaxed">
+                    {content.solution}
+                  </p>
+                </div>
+              )}
 
               {isCorrect && (
                 <>
-                  {slide.marcusCorrect && <MarcusNote tone="gentle" body={rich(slide.marcusCorrect)} />}
-                  {solvedOnAttempt === 1 ? (
-                    <div className="self-start flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-is-bg-secondary border border-is-bg-border">
-                      <span aria-hidden className="text-is-accent">🔥</span>
-                      <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-secondary">
-                        {priorStreak + 1} in Folge richtig
-                      </span>
-                    </div>
-                  ) : (
-                    <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted">
-                      Beim zweiten Versuch geschafft · +{Math.floor(baseXp / 2)} XP
-                    </span>
+                  {!diagnostic && slide.marcusCorrect && (
+                    <MarcusNote tone="gentle" body={rich(slide.marcusCorrect)} />
                   )}
+                  <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted">
+                    {solvedOnAttempt === 1
+                      ? `${priorStreak + 1} in Folge richtig`
+                      : `Beim zweiten Versuch geschafft · +${Math.floor(baseXp / 2)} XP`}
+                  </span>
                 </>
               )}
 
               {isWrongFirst &&
+                !diagnostic &&
                 (slide.marcusWrong ? (
                   <MarcusNote tone="gentle" subject="Re: Beim zweiten Mal" body={rich(slide.marcusWrong)} />
                 ) : (
@@ -246,23 +258,6 @@ export default function MiniCheckSlide({
                     Schau dir den Rechenweg an und probier es nochmal.
                   </span>
                 ))}
-
-              {isWrongFinal && (
-                <>
-                  {hasMarcus && (
-                    <MarcusNote
-                      tone="gentle"
-                      body="Kein Problem, das verstehst du jetzt fürs nächste Mal. Weiter geht's."
-                    />
-                  )}
-                  <div className="self-start flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-is-bg-secondary border border-is-error">
-                    <span aria-hidden className="text-is-error">🔥</span>
-                    <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-error">
-                      0 · Streak unterbrochen
-                    </span>
-                  </div>
-                </>
-              )}
             </motion.div>
           )}
         </AnimatePresence>
