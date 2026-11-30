@@ -53,8 +53,9 @@ Stilguide (gezielte Eingriffe statt Neufassung) + typografische Apostrophe in de
 0. **Überarbeitung** nach `docs/concept-redesign.md` (Entscheidungen dort festgehalten, Storyline Boulderhalle
    „Überhang"). Neues Kettenende: `claude/feat-entry-durchstich` (baut auf `claude/docs-redesign-concept` und
    `claude/chore-remove-legacy` auf): Startseitenfrage → Einstiegslektion `k1-start-jahreskarte`, Onboarding nur
-   noch Niveauwahl. Weiter mit: Abschluss mit Interviewdatum, Retention-Folie neu, dann Etappe 2 (Leitfaden,
-   Pause statt Menü, Marcus als VP-Randnotiz).
+   noch Niveauwahl. Etappe 1 und 2 fertig (Stand siehe „Umsetzungsstand" im Konzept). Weiter mit Etappe 3:
+   Home auf eine Aufgabe, XP und Emoji raus, Orange-Regel, Stilprüfung in `check:content`, Glossar um
+   K1-Grundbegriffe ergänzen.
 1. Nach Freigabe der Muster: Stilguide-Eingriffe modulweise auf alle Lektionen (gezielt, nicht neu schreiben).
 2. Bindung Teil 2: Streak-Freeze, Erinnerungen (braucht SMTP/Domain), Freundes-Challenge.
 3. Analytics (PostHog EU + Einwilligung) und Rechtstexte, sobald Angaben/Keys vorliegen.

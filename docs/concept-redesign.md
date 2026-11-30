@@ -335,8 +335,13 @@ abgeschlossener erster Lektion, Wiederkehr an Tag 2 und Tag 7.
 - **Etappe 1, Teil 1 erledigt** (Branch `claude/feat-entry-durchstich`): Startseitenfrage mit Übergabe in die
   Lektion, Einstiegslektion `k1-start-jahreskarte` (Boulderhalle), Fehlerdiagnose pro Antwortoption
   (`optionFeedback`), Zahlen-Format (`number`), Interview-Folie über `recall`, Onboarding auf Niveauwahl verkürzt.
-- **Offen aus Etappe 1:** Abschluss mit Interviewdatum, Retention-Folie im neuen Ton (heute noch englische
-  Labels und XP), „Zu leicht? Schwierigere Frage".
+- **Etappe 1 abgeschlossen:** Einstiegsfrage je Niveau („Zu leicht?" K1 → K2 → K3), Übergabe auch in spätere
+  Fragen (`entry-step.ts`), Lektionsende neu (Ergebnis, Wiederkehr, Interviewdatum, ein nächster Schritt).
+- **Etappe 2 abgeschlossen:** Kopfzeile mit Pause/Zurück/Seitenzahl/Phasenzeile, Leitfaden (Blatt bzw. Spalte)
+  mit Sperre bei offenen Fragen, Fortsetzen nach Pause (auch auf Home), Marcus als Randnotiz, keine Icons und
+  XP-Labels in Lektionen.
+- **Offen aus Etappe 2:** Antworten in Daumenreichweite (unteres Drittel), Feedback als Blatt. Glossar fehlen
+  K1-Grundbegriffe (Umsatz, Bilanz, GuV, Forderung, Deferred Revenue), deshalb bleibt „Begriffe" in K1 oft leer.
 - **Übergang:** K1 ab Lektion 1 erzählt noch vom Kaffeeladen, bis Etappe 6 die Module umstellt.
 
 ---
