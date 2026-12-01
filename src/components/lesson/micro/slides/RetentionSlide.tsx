@@ -47,6 +47,7 @@ export default function RetentionSlide({ slide, currentStep, totalSteps, onBack,
   const [dateDismissed, setDateDismissed] = useState(false);
 
   const correctCount = results?.correctCount ?? 0;
+  const firstTryCount = results?.firstTryCount ?? correctCount;
   const totalCount = results?.totalCount ?? 0;
   const minutes = Math.round((results?.elapsedSeconds ?? 0) / 60);
   const elapsed = minutes < 1 ? 'unter einer Minute' : minutes === 1 ? '1 Minute' : `${minutes} Minuten`;
@@ -91,7 +92,7 @@ export default function RetentionSlide({ slide, currentStep, totalSteps, onBack,
           <h2 className={`${serif} text-3xl sm:text-4xl text-is-text-primary leading-tight`}>{slide.doneLabel}</h2>
           {totalCount > 0 && (
             <p className={`${mono} text-sm text-is-text-secondary tabular-nums`}>
-              {correctCount} von {totalCount} richtig · {elapsed}
+              {correctCount} von {totalCount} gelöst{firstTryCount < correctCount ? `, ${firstTryCount} davon im ersten Versuch` : ""} · {elapsed}
             </p>
           )}
           <p className={`${sans} text-sm text-is-text-secondary`}>

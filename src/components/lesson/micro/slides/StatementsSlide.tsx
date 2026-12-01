@@ -69,7 +69,7 @@ export default function StatementsSlide({ slide, currentStep, totalSteps, onBack
         <div className="flex flex-col border-t border-is-bg-border">
           {slide.unit && (
             <span className={`${mono} text-xs text-is-text-muted py-2 border-b border-is-bg-border`}>
-              Änderung in {slide.unit}
+              Angaben in {slide.unit}
             </span>
           )}
           {slide.rows.map((row, i) => {
@@ -121,7 +121,8 @@ export default function StatementsSlide({ slide, currentStep, totalSteps, onBack
         <TaskResultLine state={state} firstTry={firstTry} />
         {state === 'wrong-1' && (
           <TaskFeedback>
-            {rowRight.filter(Boolean).length} von {slide.rows.length} Zeilen stimmen. Korrigier die übrigen.
+            {rowRight.filter(Boolean).length} von {slide.rows.length} Zeilen{" "}
+            {rowRight.filter(Boolean).length === 1 ? "stimmt" : "stimmen"}. Korrigier die übrigen.
           </TaskFeedback>
         )}
         {resolved && <TaskSolution text={slide.solution} />}

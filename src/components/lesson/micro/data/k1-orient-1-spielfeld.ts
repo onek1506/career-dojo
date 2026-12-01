@@ -102,7 +102,7 @@ export const k1OrientSpielfeld: MicroLessonData = {
         subject: 'Re: Spielfeld steht',
         body: 'Du kennst jetzt das Spielfeld: was eine Bank tut, wie man reinkommt und warum Technik geprüft wird. Ab der nächsten Lektion fangen wir mit dem ersten Bericht an, ganz langsam, an einem Kaffeeladen. Bis dahin.',
       },
-      next: { title: 'Lektion 02: Income Statement, Teil 1', meta: '9 Min · +35 XP' },
+      next: { title: 'Die GuV, Teil 1', meta: '9 Min' },
     },
   ],
 };

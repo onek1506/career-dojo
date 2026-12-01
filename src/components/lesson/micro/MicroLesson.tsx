@@ -52,6 +52,7 @@ export default function MicroLesson({ data }: { data: MicroLessonData }) {
   const totalXp = useMemo(() => microTotalXp(quizResults), [quizResults]);
   const accuracy = useMemo(() => microAccuracy(quizResults), [quizResults]);
   const correctCount = Object.values(quizResults).filter((r) => r?.correct).length;
+  const firstTryCount = Object.values(quizResults).filter((r) => r?.correct && r.attempts === 1).length;
 
   const results: MicroRetentionResults | undefined =
     isLast && finalElapsed !== null
@@ -60,6 +61,7 @@ export default function MicroLesson({ data }: { data: MicroLessonData }) {
           accuracy,
           elapsedSeconds: finalElapsed,
           correctCount,
+          firstTryCount,
           totalCount: quizOrder.length,
         }
       : undefined;

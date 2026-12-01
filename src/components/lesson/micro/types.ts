@@ -223,5 +223,6 @@ export interface MicroRetentionResults {
   accuracy: number;
   elapsedSeconds: number;
   correctCount: number;
+  firstTryCount?: number; // correct on the first attempt
   totalCount: number;
 }

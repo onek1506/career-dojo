@@ -1,10 +1,12 @@
 // ============================================================
-// Kategorie 1 — Lektion 02: Income Statement, Teil 1
-// Starts the coffee-shop story (the red thread through lessons 2-9).
-// One new term per slide: Income Statement -> Revenue -> COGS ->
-// Gross Profit -> OpEx. Concept -> example -> application per the
-// three-layer pattern. Mini-quizzes are deliberately easy (early win).
-// Number world: Revenue 100, COGS 40, Gross Profit 60, OpEx 25 -> 35.
+// K1 · Modul 01 · Lektion 1: Die GuV, Teil 1 (redesign Etappe 6 sample)
+// Structure: Frage → Kern → Üben → Interview → Abschluss.
+// Case: Boulderhalle „Überhang", one month, all figures in Tsd. €.
+// Number world (module 01 canon):
+//   Umsatz 100 (Eintritte + Mitgliedschaften 80, Shop + Bistro 20)
+//   COGS 15 (Einkauf der verkauften Ware) → Bruttogewinn 85
+//   OpEx 70 (Miete 30, Personal 35, Marketing 5) → operatives Ergebnis 15
+// Teil 2 continues from 15 (EBIT) to Net Income.
 // ============================================================
 
 import type { MicroLessonData } from '../types';
@@ -14,110 +16,120 @@ const MODULE = 'MODUL 01 · ACCOUNTING';
 export const k1IncomeStatementT1: MicroLessonData = {
   id: 'k1-acc-1-income-statement',
   module: MODULE,
-  titleDe: 'Income Statement, Teil 1',
+  titleDe: 'Die GuV, Teil 1',
   topicTag: 'three-statements',
   nextPath: '/lesson/k1-acc-2-income-statement',
   slides: [
     {
-      kind: 'hook',
-      module: MODULE,
-      title: 'Income Statement, Teil 1',
-      subtitle: 'Vom Umsatz zum ersten Gewinn, an einem Kaffeeladen',
-      marcus: {
-        subject: 'Re: Der erste Bericht',
-        body: 'Im Spielfeld hast du gesehen, warum Banken im Interview Technik prüfen. Jetzt fangen wir damit an, ganz ruhig. Stell dir vor, du verkaufst Kaffee. Du nimmst 100 € ein. Heißt das, du hast 100 € verdient? Genau diese Frage führt uns durch die ganze Lektion.',
-      },
-    },
-    {
-      kind: 'concept',
-      eyebrow: 'DER ERSTE BERICHT',
-      heading: 'Das Income Statement erzählt eine Geschichte',
-      paragraphs: [
-        'Der erste der drei großen Finanzberichte heißt **Income Statement**, auf Deutsch die Gewinn- und Verlustrechnung oder kurz GuV.',
-        'Er erzählt eine einzige Geschichte: Ganz oben steht, was reinkommt. Dann wird Schritt für Schritt abgezogen. Ganz unten steht, was übrig bleibt.',
+      kind: 'minicheck',
+      id: 'k1-acc1-pretest-gp',
+      prompt:
+        'Die Boulderhalle nimmt im März 100 Tsd. € ein. 20 davon kommen aus Shop und Bistro, und die verkaufte Ware hat im Einkauf 15 gekostet. Was bleibt nach diesen direkten Kosten?',
+      options: ['85 Tsd. €', '5 Tsd. €', '80 Tsd. €', '115 Tsd. €'],
+      correctIndex: 0,
+      solution: '100 Umsatz − 15 Wareneinsatz = 85 Tsd. €.',
+      optionFeedback: [
+        'Die Ware wird vom gesamten Umsatz abgezogen: 100 − 15 = 85. Genau diese Zahl hat einen eigenen Namen, und um den geht es jetzt.',
+        '5 ist nur das, was Shop und Bistro allein übrig lassen (20 − 15). Gefragt ist die ganze Halle: 100 − 15.',
+        '80 ist der Umsatz ohne Shop und Bistro. Abgezogen wird aber nur die Ware, nicht der ganze Shop-Umsatz: 100 − 15.',
+        'Kosten werden abgezogen, nicht addiert. 100 − 15 = 85.',
       ],
     },
     {
       kind: 'concept',
-      eyebrow: 'BEISPIEL · DEIN KAFFEELADEN',
-      heading: 'Ganz oben steht der Umsatz',
+      eyebrow: 'FALL · BOULDERHALLE ÜBERHANG',
+      heading: 'Die GuV liest man von oben nach unten',
       paragraphs: [
-        'Du verkaufst den ganzen Tag Kaffee und nimmst dabei **100 €** ein.',
-        'Diese 100 € sind dein **Revenue**, auf Deutsch der Umsatz. Das ist die oberste Zeile der GuV, bevor irgendetwas abgezogen wurde.',
+        'Die **GuV** (Gewinn- und Verlustrechnung, englisch **Income Statement**) ist der erste der drei großen Finanzberichte. Oben steht, was reinkommt. Darunter wird Stufe für Stufe abgezogen. Unten steht, was übrig bleibt.',
+        'Alle Zahlen hier sind in Tausend Euro, kurz Tsd. €. So stehen sie in jedem Geschäftsbericht, und so rechnet man auch im Interview.',
       ],
     },
     {
       kind: 'concept',
-      eyebrow: 'BEISPIEL · DEIN KAFFEELADEN',
-      heading: 'Die direkten Kosten des Produkts',
+      eyebrow: 'FALL · BOULDERHALLE ÜBERHANG',
+      heading: 'Umsatz und Bruttogewinn',
       paragraphs: [
-        'Damit du den Kaffee verkaufen konntest, brauchtest du Bohnen, Milch und Becher. Die haben dich zusammen **40 €** gekostet.',
-        'Diese direkten Produktkosten heißen **COGS** (Cost of Goods Sold). Wichtig: Es sind nur die Kosten, die direkt im Becher stecken.',
+        'Ganz oben steht der **Umsatz** (Revenue): 100 Tsd. € im März, 80 aus Eintritten und Mitgliedschaften, 20 aus Shop und Bistro.',
+        'Direkt darunter kommen die Kosten der verkauften Ware, der **Wareneinsatz** oder **COGS** (Cost of Goods Sold): Kletterschuhe, Chalk und Getränke für 15. Was bleibt, heißt **Bruttogewinn** (Gross Profit).',
+        'Auffällig: Eintritte kosten fast nichts zusätzlich. Ob 300 oder 310 Leute klettern, die Wand ist dieselbe. Deshalb ist der Bruttogewinn einer Halle so hoch.',
       ],
+      mono: `Umsatz                 100
+− Wareneinsatz        − 15
+──────────────────────────
+Bruttogewinn            85`,
     },
     {
       kind: 'concept',
-      eyebrow: 'BEISPIEL · DEIN KAFFEELADEN',
-      heading: 'Was nach den Produktkosten bleibt',
+      eyebrow: 'FALL · BOULDERHALLE ÜBERHANG',
+      heading: 'Die Kosten, die immer laufen',
       paragraphs: [
-        '100 € sind reingekommen, 40 € für die Zutaten sind weg. Was bleibt? **60 €**.',
-        'Diese 60 € heißen **Gross Profit**, auf Deutsch Bruttogewinn. Das ist die erste echte Stufe deiner GuV.',
+        'Die Halle hat weitere Kosten, die nicht an einem verkauften Produkt hängen: Miete 30, Personal für Theke, Trainings und Routenbau 35, Marketing 5. Zusammen sind das die **Betriebskosten** (OpEx, Operating Expenses): 70.',
+        'Sie fallen an, egal ob der März voll oder leer war. Zieht man sie ab, bleibt das **operative Ergebnis**: 15. In der nächsten Lektion bekommt es seinen Fachnamen.',
       ],
-      mono: `Revenue (Umsatz)         100
-− COGS (Produktkosten)  −  40
-─────────────────────────────
-Gross Profit (Brutto)     60`,
+      mono: `Bruttogewinn            85
+− Betriebskosten      − 70
+──────────────────────────
+Operatives Ergebnis     15`,
     },
     {
       kind: 'minicheck',
-      id: 'k1-l2-gross-profit',
-      prompt: 'Dein Kaffeeladen: 100 € Umsatz, 40 € COGS. Wie hoch ist der Bruttogewinn?',
-      options: ['60 €', '140 €', '40 €', '100 €'],
+      id: 'k1-acc1-cogs-or-opex',
+      prompt: 'Welche dieser Ausgaben gehört in den Wareneinsatz (COGS)?',
+      options: [
+        'Einkauf der Kletterschuhe, die im Shop verkauft wurden',
+        'Miete für die Halle',
+        'Werbung auf Instagram',
+        'Gehalt der Thekenkraft',
+      ],
       correctIndex: 0,
-      solution: 'Bruttogewinn = Umsatz − COGS = 100 − 40 = 60 €.',
-      marcusCorrect: 'Genau. 100 rein, 40 weg, 60 bleibt. Du hast gerade deinen ersten Bruttogewinn berechnet.',
-      marcusWrong: 'Kein Stress. Bruttogewinn ist Umsatz minus COGS: 100 − 40. Schau nochmal.',
-    },
-    {
-      kind: 'concept',
-      eyebrow: 'BEISPIEL · DEIN KAFFEELADEN',
-      heading: 'Kosten, die nicht im Becher stecken',
-      paragraphs: [
-        'Dein Laden hat noch andere Kosten: die **Miete**, ein bisschen **Marketing**, vielleicht eine Aushilfe. Sagen wir zusammen **25 €**.',
-        'Diese laufenden Betriebskosten heißen **OpEx** (Operating Expenses). Sie halten den Laden am Laufen, stecken aber in keinem einzelnen Kaffee.',
+      solution: 'COGS sind nur die Kosten der Ware, die tatsächlich verkauft wurde. Miete, Werbung und Gehälter laufen unabhängig davon: Betriebskosten.',
+      optionFeedback: [
+        'Die Schuhe wurden verkauft, ihr Einkaufspreis hängt direkt an diesem Verkauf. Das ist Wareneinsatz.',
+        'Die Miete fällt jeden Monat gleich an, egal was verkauft wird. Das sind Betriebskosten.',
+        'Werbung soll Umsatz bringen, hängt aber an keinem einzelnen Verkauf. Betriebskosten.',
+        'Das Gehalt läuft, auch wenn an einem Tag niemand etwas kauft. Betriebskosten.',
       ],
     },
     {
-      kind: 'concept',
-      eyebrow: 'BEISPIEL · DEIN KAFFEELADEN',
-      heading: 'Eine Stufe tiefer',
-      paragraphs: [
-        'Ziehen wir die OpEx vom Bruttogewinn ab: 60 € minus 25 € macht **35 €**.',
-        'Du bist dem echten Gewinn ein gutes Stück näher. Wie es von hier nach ganz unten weitergeht, kommt in der nächsten Lektion.',
+      kind: 'statements',
+      id: 'k1-acc1-april',
+      prompt:
+        'Im April kommen 10 Tsd. € mehr aus Eintritten rein. Ware und Betriebskosten bleiben wie im März. Wie sieht die GuV jetzt aus?',
+      unit: 'Tsd. €',
+      rows: [
+        { label: 'Umsatz', answer: 110 },
+        { label: 'Bruttogewinn', answer: 95 },
+        { label: 'Operatives Ergebnis', answer: 25 },
       ],
-      mono: `Gross Profit (Brutto)     60
-− OpEx (Betriebskosten)  −  25
-─────────────────────────────
-= Zwischenergebnis        35`,
+      solution:
+        'Umsatz 100 + 10 = 110. Wareneinsatz bleibt 15, Bruttogewinn 95. Betriebskosten bleiben 70, operatives Ergebnis 25. Zehn mehr Umsatz, zehn mehr Ergebnis: Eintritte kosten fast nichts zusätzlich.',
     },
     {
-      kind: 'minicheck',
-      id: 'k1-l2-after-opex',
-      prompt: 'Bruttogewinn 60 €, OpEx 25 €. Was bleibt übrig?',
-      options: ['35 €', '85 €', '25 €', '60 €'],
-      correctIndex: 0,
-      solution: 'Bruttogewinn − OpEx = 60 − 25 = 35 €.',
-      marcusCorrect: 'Sauber. 60 minus 25 macht 35. Stufe für Stufe baust du die GuV selbst.',
-      marcusWrong: 'OpEx werden vom Bruttogewinn abgezogen: 60 − 25. Probier es nochmal.',
+      kind: 'order',
+      id: 'k1-acc1-order-guv',
+      prompt: 'Bring die Zeilen der GuV in die richtige Reihenfolge, von oben nach unten. Eine gehört gar nicht hinein.',
+      items: ['Umsatz', 'Wareneinsatz abziehen', 'Bruttogewinn', 'Betriebskosten abziehen', 'Operatives Ergebnis'],
+      distractors: ['Kauf einer neuen Kletterwand'],
+      solution:
+        'Umsatz, Wareneinsatz abziehen, Bruttogewinn, Betriebskosten abziehen, operatives Ergebnis. Die neue Wand steht nicht als Kauf in der GuV, sie wird über Jahre verteilt. Wie, kommt in der nächsten Lektion.',
+    },
+    {
+      kind: 'recall',
+      id: 'k1-acc1-interview',
+      eyebrow: 'Interview',
+      prompt:
+        'Dein Interviewer fragt: „Was ist der Unterschied zwischen Umsatz und Bruttogewinn?“ Antworte laut, in zwei Sätzen, mit der Boulderhalle als Beispiel.',
+      modelAnswer:
+        'Umsatz ist alles, was reinkommt, bevor etwas abgezogen wird. Der Bruttogewinn ist der Umsatz minus die direkten Kosten der verkauften Ware, bei der Halle 100 minus 15 Wareneinsatz, also 85 Tsd. €. Davon müssen dann noch Miete, Personal und alle anderen Betriebskosten bezahlt werden.',
+      hint: 'Erst die Definition, dann die Zahl: 100 minus 15.',
     },
     {
       kind: 'retention',
-      doneLabel: 'Lektion 02 abgeschlossen.',
+      doneLabel: 'Die GuV, Teil 1 abgeschlossen.',
       marcus: {
-        subject: 'Re: Erste Stufen sitzen',
-        body: 'Stark. Du kennst jetzt Revenue, COGS, Bruttogewinn und OpEx, und du hast den Weg von 100 € bis 35 € selbst gerechnet. In der nächsten Lektion gehen wir die letzten Stufen bis zum echten Gewinn ganz unten.',
+        body: 'Umsatz minus Kosten kann jeder. Den Unterschied zwischen Wareneinsatz und Betriebskosten erklären im ersten Call erstaunlich wenige sauber. Du jetzt schon.',
       },
-      next: { title: 'Lektion 03: Income Statement, Teil 2', meta: '9 Min · +40 XP' },
+      next: { title: 'Die GuV, Teil 2', meta: '9 Min' },
     },
   ],
 };
