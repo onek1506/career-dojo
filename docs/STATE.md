@@ -56,10 +56,13 @@ Stilguide (gezielte Eingriffe statt Neufassung) + typografische Apostrophe in de
 
 ## Befunde / Stand der Qualität
 - Lint: 7 Warnungen (0 Fehler). `check:content`: 50 Lektionen, 0 Fehler, 0 Hinweise, Stil-Hinweise in 27 Lektionen. 57 Tests.
-- CSP fehlt bewusst noch (braucht Nonces). RLS aktiv auf allen 4 Tabellen.
+- CSP-Basis aktiv (frame-ancestors, object-src, base-uri, form-action); script-src braucht Nonces. RLS aktiv auf allen 4 Tabellen.
 - Gürtel und Readiness-Höchststand liegen nur lokal (nicht in der Cloud).
 
 ## Nächste Schritte
+**Bei „weiter": Checkliste am Ende von `docs/review-2026-12.md` abarbeiten** (Review Dezember 2026: K3,
+Hauptseite, Lektions-Einstellungen, Aufgabenmechanik, Sicherheit). Branch von master, nach „merge das" mergen.
+
 0. **Überarbeitung** nach `docs/concept-redesign.md` (Entscheidungen dort festgehalten, Storyline Boulderhalle
    „Überhang"). Kette: `claude/chore-remove-legacy` → `claude/docs-redesign-concept` →
    `claude/feat-entry-durchstich` (Etappe 1+2) → `claude/feat-redesign-stage3` (Etappe 3) →

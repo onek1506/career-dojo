@@ -44,6 +44,13 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
           { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
+          // Directives that cannot break the app: no framing, no plugins, no
+          // <base> hijacking, forms only to this origin. A full script-src policy
+          // needs nonces for the inline head scripts (see docs/review-2026-12.md).
+          {
+            key: "Content-Security-Policy",
+            value: "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'",
+          },
         ],
       },
     ];
