@@ -1,40 +1,48 @@
 'use client';
 
 import LessonCard from './LessonCard';
-import ModuleProgressBar from './ModuleProgressBar';
 import { getLessonState, type ModuleGroup } from '@/lib/course/course-utils';
 
 interface ModuleSectionProps {
   module: ModuleGroup;
   completedIds: string[];
+  nextLessonId: string | null;
   onLessonClick: (route: string) => void;
 }
 
-export default function ModuleSection({ module, completedIds, onLessonClick }: ModuleSectionProps) {
+/** "MODUL 01 · ACCOUNTING" → { number: "Modul 01", name: "Accounting" } */
+function splitModuleLabel(label: string): { number: string; name: string } {
+  const [head, ...rest] = label.split(' · ');
+  const name = rest.join(' · ') || head;
+  const pretty = (s: string) => s.charAt(0) + s.slice(1).toLowerCase();
+  return { number: rest.length ? pretty(head) : '', name: pretty(name) };
+}
+
+export default function ModuleSection({ module, completedIds, nextLessonId, onLessonClick }: ModuleSectionProps) {
+  const { number, name } = splitModuleLabel(module.moduleLabel);
   return (
-    <section>
+    <section className="flex flex-col gap-3">
       <div className="flex items-baseline justify-between gap-3">
-        <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted uppercase tracking-wider">
-          {module.moduleLabel}
-        </span>
-        <span className="font-[family-name:var(--font-is-mono)] text-sm text-is-text-secondary tabular-nums">
+        <h2 className="flex items-baseline gap-3">
+          {number && (
+            <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted">{number}</span>
+          )}
+          <span className="font-[family-name:var(--font-is-serif)] text-2xl text-is-text-primary">{name}</span>
+        </h2>
+        <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted tabular-nums">
           {module.completedCount} / {module.totalCount}
         </span>
       </div>
-      <ModuleProgressBar completed={module.completedCount} total={module.totalCount} />
-
-      <div className="flex flex-col gap-3">
-        {module.lessons.map((lesson, i) => {
-          const state = getLessonState(lesson.id, i, module.lessons, completedIds);
-          return (
-            <LessonCard
-              key={lesson.id}
-              lesson={lesson}
-              state={state}
-              onClick={() => onLessonClick(lesson.route)}
-            />
-          );
-        })}
+      <div className="ml-1 border-l border-is-bg-border flex flex-col">
+        {module.lessons.map((lesson, i) => (
+          <LessonCard
+            key={lesson.id}
+            lesson={lesson}
+            state={getLessonState(lesson.id, i, module.lessons, completedIds)}
+            isNext={lesson.id === nextLessonId}
+            onClick={() => onLessonClick(lesson.route)}
+          />
+        ))}
       </div>
     </section>
   );

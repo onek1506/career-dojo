@@ -106,7 +106,7 @@ function GateContent() {
           {status === 'sent' ? (
             <div className="flex flex-col gap-3">
               <p className="font-[family-name:var(--font-is-sans)] text-sm text-is-text-primary">
-                Wir haben dir einen Code an <span className="text-is-accent">{email.trim()}</span> geschickt.
+                Wir haben dir einen Code an <span className="text-is-text-primary font-semibold">{email.trim()}</span> geschickt.
                 Tipp ihn hier ein.
               </p>
               <form onSubmit={handleCodeSubmit} className="flex flex-col gap-3">

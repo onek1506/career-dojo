@@ -73,7 +73,7 @@ export default function SettingsSection() {
 
   const onReset = () => {
     if (typeof window === 'undefined') return;
-    const ok = window.confirm('Wirklich alles zurücksetzen? Alle Lektionen und XP werden gelöscht.');
+    const ok = window.confirm('Wirklich alles zurücksetzen? Alle Lektionen und dein Lernstand auf diesem Gerät werden gelöscht.');
     if (!ok) return;
     [
       'career_dojo_profile',
@@ -134,7 +134,7 @@ export default function SettingsSection() {
           {track}
         </span>
       </Row>
-      <Row label="Fortschritt zurücksetzen" hint="Alle Lektionen und XP löschen" danger>
+      <Row label="Fortschritt zurücksetzen" hint="Lernstand auf diesem Gerät löschen" danger>
         <button
           type="button"
           onClick={onReset}

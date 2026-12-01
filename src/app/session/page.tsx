@@ -86,7 +86,7 @@ export default function TodaySessionPage() {
           <p className="font-[family-name:var(--font-is-sans)] text-sm text-is-text-secondary">
             Sessions gibt es, sobald du dich für eine Kategorie entschieden hast.
           </p>
-          <Link href="/home" className="font-[family-name:var(--font-is-mono)] text-xs text-is-accent">
+          <Link href="/home" className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-secondary underline underline-offset-4">
             Zurück
           </Link>
         </div>
@@ -104,7 +104,7 @@ export default function TodaySessionPage() {
             zu Ende zu bringen.
           </p>
           <div className="flex gap-3 justify-center">
-            <Link href="/home" className="font-[family-name:var(--font-is-mono)] text-xs text-is-accent">
+            <Link href="/home" className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-secondary underline underline-offset-4">
               Zu Home
             </Link>
             <Link href="/course" className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted">

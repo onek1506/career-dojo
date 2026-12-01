@@ -340,8 +340,14 @@ abgeschlossener erster Lektion, Wiederkehr an Tag 2 und Tag 7.
 - **Etappe 2 abgeschlossen:** Kopfzeile mit Pause/Zurück/Seitenzahl/Phasenzeile, Leitfaden (Blatt bzw. Spalte)
   mit Sperre bei offenen Fragen, Fortsetzen nach Pause (auch auf Home), Marcus als Randnotiz, keine Icons und
   XP-Labels in Lektionen.
-- **Offen aus Etappe 2:** Antworten in Daumenreichweite (unteres Drittel), Feedback als Blatt. Glossar fehlen
-  K1-Grundbegriffe (Umsatz, Bilanz, GuV, Forderung, Deferred Revenue), deshalb bleibt „Begriffe" in K1 oft leer.
+- **Offen aus Etappe 2:** Antworten in Daumenreichweite (unteres Drittel), Feedback als Blatt.
+- **Etappe 3 abgeschlossen** (Branch `claude/feat-redesign-stage3`): Home = eine Aufgabe (`TodayTask`) plus
+  ruhige Statuszeilen (`HomeStatus`), Marcus auf Home nur bei konkretem Anlass; Kurs als Linie mit Stationen,
+  nur „Als Nächstes" in Orange; XP, Level und alle Icons aus der App entfernt, Navigation in Wörtern;
+  Orange-Regel in allen Komponenten; Stilprüfung `src/lib/content/style.ts` (Emoji = Fehler, Gedankenstriche,
+  verbotene Floskeln, „nicht … sondern" = Hinweise; Details mit `npm run check:content -- --style`);
+  Glossar um sechs K1-Grundbegriffe ergänzt.
+- **Stand Stil:** 27 von 50 Lektionen mit Stil-Hinweisen. Abbau in Etappe 6 modulweise.
 - **Übergang:** K1 ab Lektion 1 erzählt noch vom Kaffeeladen, bis Etappe 6 die Module umstellt.
 
 ---

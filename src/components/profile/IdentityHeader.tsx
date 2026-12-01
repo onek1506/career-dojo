@@ -1,59 +1,21 @@
 'use client';
 
 interface IdentityHeaderProps {
-  statusTitle: string;
   streakDays: number;
-  totalXp: number;
   completedLessons: number;
 }
 
-export default function IdentityHeader({
-  statusTitle,
-  streakDays,
-  totalXp,
-  completedLessons,
-}: IdentityHeaderProps) {
-  const week = Math.max(1, Math.ceil(completedLessons / 3));
-  const streakColor = streakDays === 0
-    ? 'text-is-error'
-    : streakDays >= 7
-      ? 'text-is-gold'
-      : 'text-is-text-primary';
-
+/** Profile title with two plain facts. No XP levels, no invented week plan. */
+export default function IdentityHeader({ streakDays, completedLessons }: IdentityHeaderProps) {
   return (
-    <header className="flex flex-col gap-1">
-      <p className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted uppercase tracking-wider">
-        {statusTitle.toUpperCase()} · WOCHE {week} VON 12
-      </p>
-      <h1 className="font-[family-name:var(--font-is-serif)] text-4xl sm:text-5xl text-is-text-primary mt-1 leading-tight">
-        {statusTitle}
+    <header className="flex flex-col gap-2 border-b border-is-bg-border pb-6">
+      <h1 className="font-[family-name:var(--font-is-serif)] text-4xl sm:text-5xl text-is-text-primary leading-tight">
+        Profil
       </h1>
-
-      <div className="grid grid-cols-3 gap-4 mt-8">
-        <Stat label="STREAK" value={streakDays} valueColor={streakColor} />
-        <Stat label="GESAMT XP" value={totalXp} />
-        <Stat label="LEKTIONEN" value={completedLessons} />
-      </div>
-
-      <div className="border-t border-is-bg-border mt-6" />
+      <p className="font-[family-name:var(--font-is-mono)] text-sm text-is-text-secondary tabular-nums">
+        {completedLessons} {completedLessons === 1 ? 'Lektion' : 'Lektionen'} · Serie {streakDays}{' '}
+        {streakDays === 1 ? 'Tag' : 'Tage'}
+      </p>
     </header>
-  );
-}
-
-function Stat({ label, value, valueColor }: { label: string; value: number; valueColor?: string }) {
-  return (
-    <div className="flex flex-col gap-1">
-      <span
-        className={[
-          'font-[family-name:var(--font-is-mono)] text-2xl sm:text-3xl tabular-nums',
-          valueColor ?? 'text-is-text-primary',
-        ].join(' ')}
-      >
-        {value}
-      </span>
-      <span className="font-[family-name:var(--font-is-mono)] text-[10px] text-is-text-muted uppercase tracking-widest">
-        {label}
-      </span>
-    </div>
   );
 }

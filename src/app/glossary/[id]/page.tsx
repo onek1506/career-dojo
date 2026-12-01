@@ -76,7 +76,7 @@ export default async function GlossaryTermPage({ params }: Props) {
           )}
         </article>
 
-        <aside className="rounded-xl border border-is-accent bg-is-bg-secondary p-6 flex flex-col gap-3">
+        <aside className="rounded-xl border border-is-bg-border bg-is-bg-secondary p-6 flex flex-col gap-3">
           <p className={`${serif} text-2xl leading-snug`}>Im Interview reicht die Definition selten.</p>
           <p className={`${sans} text-sm text-is-text-secondary leading-relaxed`}>
             Gefragt wird, was der Begriff bewegt und wie er mit dem Rest zusammenhängt. Genau das übst du bei Career

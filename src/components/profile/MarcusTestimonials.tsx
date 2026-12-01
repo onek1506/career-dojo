@@ -34,7 +34,7 @@ export default function MarcusTestimonials({ testimonials }: { testimonials: Mar
           {visible.map((t) => (
             <li
               key={t.date}
-              className="bg-is-bg-secondary border-l-2 border-is-accent rounded-r-xl p-5 flex flex-col gap-2"
+              className="bg-is-bg-secondary border-l border-is-gold rounded-r-xl p-5 flex flex-col gap-2"
             >
               <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted">
                 Nach Lektion {t.milestone} · {formatDate(t.date)}

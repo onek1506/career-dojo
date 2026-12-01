@@ -84,12 +84,12 @@ export default function CategorySelect({
                 className={[
                   'flex flex-col items-start gap-1.5 p-5 min-h-[44px] rounded-lg text-left transition-all duration-200',
                   isSelected
-                    ? 'bg-is-accent-muted border border-is-accent'
+                    ? 'bg-is-bg-tertiary border border-is-text-primary'
                     : 'bg-is-bg-secondary border border-is-bg-border hover:bg-is-bg-tertiary hover:border-is-text-muted',
                 ].join(' ')}
                 aria-pressed={isSelected}
               >
-                <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-accent tracking-wider">
+                <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted tracking-wider">
                   {opt.number}
                 </span>
                 <span className="font-[family-name:var(--font-is-sans)] text-base sm:text-lg font-semibold text-is-text-primary">

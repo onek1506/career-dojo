@@ -41,8 +41,8 @@ export default function SummarySlide({ slide, currentStep, totalSteps, onBack, o
         </h2>
 
         {slide.formula && (
-          <div className="bg-is-accent-muted border border-is-accent rounded-lg p-4 sm:p-5 text-center">
-            <code className="font-[family-name:var(--font-is-mono)] text-base sm:text-xl text-is-accent font-semibold break-words">
+          <div className="bg-is-bg-secondary border border-is-bg-border rounded-lg p-4 sm:p-5 text-center">
+            <code className="font-[family-name:var(--font-is-mono)] text-base sm:text-xl text-is-text-primary font-semibold break-words">
               {slide.formula}
             </code>
           </div>

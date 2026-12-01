@@ -54,14 +54,14 @@ function GoalContent() {
       <main className="flex-1 flex items-center justify-center px-4 sm:px-6 py-10">
         <div className="w-full max-w-md flex flex-col gap-6">
           <div
-            className="bg-is-bg-secondary border-l-2 border-is-accent rounded-r-lg p-4"
+            className="bg-is-bg-secondary border-l border-is-gold rounded-r-lg p-4"
             role="note"
             aria-label="Notiz von Marcus Hart"
           >
             <div className="flex items-center gap-2 mb-2">
               <div
                 aria-hidden
-                className="flex items-center justify-center w-7 h-7 rounded-full border border-is-accent text-is-text-primary text-[10px] font-[family-name:var(--font-is-mono)] tracking-wider"
+                className="flex items-center justify-center w-7 h-7 rounded-full border border-is-gold text-is-text-primary text-[10px] font-[family-name:var(--font-is-mono)] tracking-wider"
                 style={{ background: 'var(--is-bg-tertiary)' }}
               >
                 MH
@@ -89,7 +89,7 @@ function GoalContent() {
                   className={[
                     'px-4 py-2.5 min-h-[44px] rounded-lg text-sm font-[family-name:var(--font-is-sans)] border transition-colors duration-200',
                     goal === opt.id
-                      ? 'bg-is-accent-muted border-is-accent text-is-text-primary'
+                      ? 'bg-is-bg-tertiary border-is-text-primary text-is-text-primary'
                       : 'bg-is-bg-secondary border-is-bg-border text-is-text-secondary hover:border-is-text-muted',
                   ].join(' ')}
                   aria-pressed={goal === opt.id}
@@ -113,7 +113,7 @@ function GoalContent() {
                   className={[
                     'px-4 py-2.5 min-h-[44px] rounded-lg text-sm font-[family-name:var(--font-is-sans)] border transition-colors duration-200',
                     timeframe === opt.id
-                      ? 'bg-is-accent-muted border-is-accent text-is-text-primary'
+                      ? 'bg-is-bg-tertiary border-is-text-primary text-is-text-primary'
                       : 'bg-is-bg-secondary border-is-bg-border text-is-text-secondary hover:border-is-text-muted',
                   ].join(' ')}
                   aria-pressed={timeframe === opt.id}

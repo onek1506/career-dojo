@@ -89,7 +89,7 @@ export default function K4Orientation({ currentStep, totalSteps, onBack, onNext 
             </div>
           </div>
         ) : (
-          <p className="font-[family-name:var(--font-is-sans)] text-sm text-is-accent">
+          <p className="font-[family-name:var(--font-is-sans)] text-sm text-is-text-secondary">
             Gespeichert — wir melden uns, sobald es relevant wird.
           </p>
         )}

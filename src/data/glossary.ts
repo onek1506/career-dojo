@@ -22,6 +22,77 @@ export interface GlossaryTerm {
 
 export const GLOSSARY: GlossaryTerm[] = [
   // ============================================================
+  // ACCOUNTING-GRUNDLAGEN (6): the K1 basics the lesson guide
+  // looks up on slides. Examples use the Überhang bouldering gym.
+  // ============================================================
+  {
+    id: 'umsatz',
+    term: 'Revenue',
+    termDe: 'Umsatz (Revenue)',
+    definition: 'The value of goods or services delivered in a period, recognised when the service is performed, not when cash arrives.',
+    definitionDe:
+      'Wert der Leistungen, die in einem Zeitraum erbracht wurden. Er zählt, wenn die Leistung erbracht ist, nicht wenn das Geld kommt.',
+    example: 'An annual pass of €600 paid in January is €50 of revenue per month.',
+    exampleDe: 'Eine Jahreskarte für 600 €, bezahlt im Januar, bringt 50 € Umsatz pro Monat.',
+    track: ['ib', 'pe', 'consulting', 'vc'],
+  },
+  {
+    id: 'guv',
+    term: 'Income Statement',
+    termDe: 'GuV (Gewinn- und Verlustrechnung)',
+    definition: 'Shows revenue, costs and profit for a period. Profit here is not the same as cash.',
+    definitionDe:
+      'Zeigt Umsatz, Kosten und Gewinn eines Zeitraums. Der Gewinn hier ist nicht dasselbe wie das Geld auf dem Konto.',
+    example: 'Revenue 2,500, costs 1,800, net income 700.',
+    exampleDe: 'Umsatz 2.500 €, Kosten 1.800 €, Gewinn 700 €.',
+    track: ['ib', 'pe', 'consulting', 'vc'],
+    formula: 'Umsatz − Kosten = Gewinn',
+  },
+  {
+    id: 'bilanz',
+    term: 'Balance Sheet',
+    termDe: 'Bilanz',
+    definition: 'A snapshot of what a company owns (assets) and how it is financed (liabilities and equity) on one date.',
+    definitionDe:
+      'Momentaufnahme an einem Stichtag: was das Unternehmen besitzt (Aktiva) und wie es finanziert ist (Schulden und Eigenkapital).',
+    example: 'Climbing walls, cash and receivables on one side; loans and equity on the other.',
+    exampleDe: 'Kletterwände, Kasse und Forderungen auf der einen Seite, Kredite und Eigenkapital auf der anderen.',
+    track: ['ib', 'pe', 'consulting', 'vc'],
+    formula: 'Aktiva = Schulden + Eigenkapital',
+  },
+  {
+    id: 'kapitalflussrechnung',
+    term: 'Cash Flow Statement',
+    termDe: 'Kapitalflussrechnung (Cash Flow Statement)',
+    definition: 'Tracks actual cash in and out, split into operating, investing and financing activities.',
+    definitionDe:
+      'Verfolgt, wie viel Geld tatsächlich rein- und rausgeht, getrennt nach laufendem Geschäft, Investitionen und Finanzierung.',
+    example: 'Buying a €60,000 wall is a €60,000 investing outflow in the year of purchase.',
+    exampleDe: 'Eine neue Wand für 60.000 € ist im Kaufjahr ein Abfluss von 60.000 € bei den Investitionen.',
+    track: ['ib', 'pe', 'consulting', 'vc'],
+  },
+  {
+    id: 'forderungen',
+    term: 'Accounts Receivable',
+    termDe: 'Forderungen (Accounts Receivable)',
+    definition: 'Revenue already earned but not yet paid by the customer.',
+    definitionDe: 'Umsatz, der schon verdient ist, den der Kunde aber noch nicht bezahlt hat.',
+    example: 'A corporate client pays March memberships at the end of April: a receivable in between.',
+    exampleDe: 'Ein Firmenkunde zahlt die März-Mitgliedschaften Ende April. Dazwischen steht eine Forderung in der Bilanz.',
+    track: ['ib', 'pe', 'consulting', 'vc'],
+  },
+  {
+    id: 'deferred-revenue',
+    term: 'Deferred Revenue',
+    termDe: 'Deferred Revenue (erhaltene Anzahlungen)',
+    definition: 'Cash received for a service not yet delivered; a liability until the service is performed.',
+    definitionDe:
+      'Geld, das schon da ist, für eine Leistung, die noch aussteht. Bis dahin eine Verbindlichkeit in der Bilanz.',
+    example: 'After January, €550 of a €600 annual pass is still deferred revenue.',
+    exampleDe: 'Ende Januar sind von einer Jahreskarte über 600 € noch 550 € erhaltene Anzahlung.',
+    track: ['ib', 'pe'],
+  },
+  // ============================================================
   // INVESTMENT BANKING (30)
   // ============================================================
   {

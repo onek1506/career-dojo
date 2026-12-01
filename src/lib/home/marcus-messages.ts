@@ -8,40 +8,29 @@ export interface MessageContext {
   lastLessonTitle?: string;
 }
 
-export function getMarcusDailyMessage(ctx: MessageContext): string {
-  const { streakStatus, streakDays, daysUntilInterview, completedCount, lastLessonTitle } = ctx;
+/**
+ * Marcus speaks on Home only when he has something specific to say: a
+ * comeback after a break or the last two weeks before the interview.
+ * Otherwise null, and Home shows just the task.
+ */
+export function getMarcusDailyMessage(ctx: MessageContext): string | null {
+  const { streakStatus, daysUntilInterview, completedCount } = ctx;
 
-  // No interview date set
-  if (daysUntilInterview === null) {
-    if (streakStatus === 'broken' && completedCount > 0) {
-      return `Du warst ${completedCount > 5 ? 'eine Weile' : 'kurz'} weg. Kein Problem — aber setz ein Interview-Datum. Ohne Deadline trainierst du ohne Ziel.`;
+  if (daysUntilInterview !== null && daysUntilInterview >= 0) {
+    if (daysUntilInterview <= 3) {
+      const unit = daysUntilInterview === 1 ? 'Tag' : 'Tage';
+      return `Noch ${daysUntilInterview} ${unit}. Keine neuen Themen mehr, nur wiederholen, was du schon kannst.`;
     }
-    if (streakDays > 7) {
-      return `${streakDays} Tage Streak ohne Interview-Datum. Gut — aber setz einen Termin, damit das Training Kontext hat.`;
+    if (daysUntilInterview <= 14) {
+      return `Noch ${daysUntilInterview} Tage. Jetzt zählen die Themen, bei denen du noch unsicher bist.`;
     }
-    return 'Fang an. Heute erste Lektion, morgen Streak. Die Frage ist nicht ob du interviewst — sondern wann.';
   }
 
-  // Interview imminent
-  if (daysUntilInterview <= 3) {
-    return `${daysUntilInterview} Tag${daysUntilInterview === 1 ? '' : 'e'} bis zum Interview. Keine neuen Themen mehr. Nur wiederholen, was du kennst.`;
-  }
-  if (daysUntilInterview <= 14) {
-    return `${daysUntilInterview} Tage. Fokus: Schwachstellen schließen. Kein breites Lernen mehr.`;
+  if (streakStatus === 'broken' && completedCount > 0) {
+    return daysUntilInterview !== null && daysUntilInterview > 0
+      ? `Willkommen zurück. Bis zum Interview sind es ${daysUntilInterview} Tage, genug für einen ruhigen Wiedereinstieg.`
+      : 'Willkommen zurück. Eine kurze Session reicht, um wieder reinzukommen.';
   }
 
-  if (streakStatus === 'broken') {
-    return `${daysUntilInterview} Tage bis zum Interview. Streak unterbrochen. Heute Wiedereinstieg — morgen läuft er wieder.`;
-  }
-  if (streakStatus === 'at_risk') {
-    return `Heute noch keine Lektion. ${daysUntilInterview} Tage Zeit. Streak schützen.`;
-  }
-
-  if (lastLessonTitle) {
-    return `Gestern: ${lastLessonTitle}. Heute nächster Schritt. ${daysUntilInterview} Tage bis zum Interview — du bist im Plan.`;
-  }
-  if (streakDays >= 7) {
-    return `${streakDays} Tage Streak. ${daysUntilInterview} Tage bis zum Interview. Weiter.`;
-  }
-  return `${daysUntilInterview} Tage bis zum Interview. Heute eine Lektion. Das ist alles was zählt.`;
+  return null;
 }

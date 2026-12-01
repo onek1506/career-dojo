@@ -1,7 +1,6 @@
 'use client';
 
 import { useRef, type ReactNode } from 'react';
-import { ArrowLeft } from 'lucide-react';
 import { useSwipeNavigation } from '@/lib/hooks/useSwipeNavigation';
 
 export interface OnboardingLayoutProps {
@@ -53,7 +52,7 @@ export default function OnboardingLayout({
               aria-label="Zurück"
               className="p-2 -ml-2 min-h-[44px] min-w-[44px] flex items-center justify-center text-is-text-secondary hover:text-is-text-primary transition-colors duration-200"
             >
-              <ArrowLeft size={18} />
+              <span className="font-[family-name:var(--font-is-sans)] text-sm">Zurück</span>
             </button>
           )}
         </div>

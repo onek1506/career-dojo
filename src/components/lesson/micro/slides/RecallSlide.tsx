@@ -115,8 +115,8 @@ export default function RecallSlide({
         )}
 
         {revealed && (
-          <div className="bg-is-bg-secondary border border-is-accent rounded-md p-4 flex flex-col gap-2">
-            <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-accent tracking-wider uppercase">
+          <div className="bg-is-bg-secondary border border-is-text-muted rounded-md p-4 flex flex-col gap-2">
+            <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted tracking-wider uppercase">
               Musterantwort
             </span>
             <p className="font-[family-name:var(--font-is-sans)] text-base text-is-text-primary leading-relaxed">

@@ -45,7 +45,7 @@ Stilguide (gezielte Eingriffe statt Neufassung) + typografische Apostrophe in de
 - Prüf-Befehle: `npm run typecheck`, `npm run lint`, `npm test`, `npm run check:content`.
 
 ## Befunde / Stand der Qualität
-- Lint: 9 Warnungen (0 Fehler). `check:content`: 49 Lektionen, 0 Fehler, 0 Hinweise. 37 Tests.
+- Lint: 7 Warnungen (0 Fehler). `check:content`: 50 Lektionen, 0 Fehler, 0 Hinweise, Stil-Hinweise in 27 Lektionen. 57 Tests.
 - CSP fehlt bewusst noch (braucht Nonces). RLS aktiv auf allen 4 Tabellen.
 - Gürtel und Readiness-Höchststand liegen nur lokal (nicht in der Cloud).
 
@@ -53,9 +53,9 @@ Stilguide (gezielte Eingriffe statt Neufassung) + typografische Apostrophe in de
 0. **Überarbeitung** nach `docs/concept-redesign.md` (Entscheidungen dort festgehalten, Storyline Boulderhalle
    „Überhang"). Neues Kettenende: `claude/feat-entry-durchstich` (baut auf `claude/docs-redesign-concept` und
    `claude/chore-remove-legacy` auf): Startseitenfrage → Einstiegslektion `k1-start-jahreskarte`, Onboarding nur
-   noch Niveauwahl. Etappe 1 und 2 fertig (Stand siehe „Umsetzungsstand" im Konzept). Weiter mit Etappe 3:
-   Home auf eine Aufgabe, XP und Emoji raus, Orange-Regel, Stilprüfung in `check:content`, Glossar um
-   K1-Grundbegriffe ergänzen.
+   noch Niveauwahl. Etappen 1 bis 3 fertig, neues Kettenende `claude/feat-redesign-stage3` (Stand siehe
+   „Umsetzungsstand" im Konzept). Weiter mit: Nutzertest-Leitfaden (Etappe 4), neue Aufgabenformate
+   (Etappe 5), dann Lektionen modulweise auf Boulderhalle und Stilguide (Etappe 6).
 1. Nach Freigabe der Muster: Stilguide-Eingriffe modulweise auf alle Lektionen (gezielt, nicht neu schreiben).
 2. Bindung Teil 2: Streak-Freeze, Erinnerungen (braucht SMTP/Domain), Freundes-Challenge.
 3. Analytics (PostHog EU + Einwilligung) und Rechtstexte, sobald Angaben/Keys vorliegen.

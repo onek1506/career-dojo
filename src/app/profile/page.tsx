@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react';
 import { getUserState, type UserState } from '@/lib/home/user-state';
 import { getStoredTestimonials, type MarcusTestimonial } from '@/lib/profile/testimonials';
 import { saveProfile } from '@/lib/onboarding/profile';
-import { LEVEL_LABELS } from '@/lib/stats/stats-utils';
 import BottomNav from '@/components/home/BottomNav';
 import IdentityHeader from '@/components/profile/IdentityHeader';
 import MarcusTestimonials from '@/components/profile/MarcusTestimonials';
@@ -33,7 +32,6 @@ export default function ProfilePage() {
     );
   }
 
-  const levelInfo = LEVEL_LABELS[state.currentLevel] ?? LEVEL_LABELS[1];
 
   const handleInterviewDate = (date: string | null) => {
     saveProfile({ interviewDate: date });
@@ -48,9 +46,7 @@ export default function ProfilePage() {
       <main className="flex-1 overflow-y-auto pb-24">
         <div className="max-w-2xl mx-auto px-6 pt-[max(2.5rem,env(safe-area-inset-top))] flex flex-col gap-8">
           <IdentityHeader
-            statusTitle={levelInfo.title}
             streakDays={state.streakDays}
-            totalXp={state.totalXp}
             completedLessons={(state.completedLessons ?? []).length}
           />
           <MarcusTestimonials testimonials={testimonials} />
