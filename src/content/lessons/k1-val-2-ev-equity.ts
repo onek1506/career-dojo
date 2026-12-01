@@ -1,13 +1,10 @@
 // ============================================================
-// Kategorie 1 — Lektion 10: Ein Laden, zwei Preisschilder
-// (Enterprise vs. Equity Value, Teil 1)
-// PORTED VERBATIM from docs/k1-lesson-content.md (Lektion 10, 9 slides).
-// Marcus teaching text, quiz questions/options, and "Feedback richtig"
-// (marcusCorrect) are verbatim. Headings, eyebrows, `solution`, retention
-// marcus body, and next.meta are format scaffolding to match L1/L2.
-// marcusWrong (wrong-answer feedback) is added in the encouraging K1 Marcus
-// tone per the ratified convention (every quiz gets right AND wrong feedback).
-// House analogy: Preisschild 500.000 + Hypothek 200.000 = 700.000.
+// K1 · Modul 02 · Lektion 2: Zwei Preisschilder (redesign Etappe 6)
+// Structure: Frage → Kern → Üben → Interview → Abschluss.
+// Case: Boulderhalle „Überhang", alle Zahlen in Tsd. €.
+// Canon: see k1-val-1-was-ist-wert.ts
+//   Equity Value 1.060 + Kredit 260 − Bank 60 = Enterprise Value 1.260
+// Drill: Ausschüttung 50 aus der Bank → Nettoschulden +50, EV 0, Equity −50
 // ============================================================
 
 import type { MicroLessonData } from '@/features/lesson/micro/types';
@@ -17,90 +14,111 @@ const MODULE = 'MODUL 02 · BEWERTUNG';
 export const k1EvEquityT1: MicroLessonData = {
   id: 'k1-val-2-ev-equity',
   module: MODULE,
-  titleDe: 'Ein Laden, zwei Preisschilder',
+  titleDe: 'Zwei Preisschilder',
   topicTag: 'ev-equity',
   nextPath: '/lesson/k1-val-3-ev-equity',
   slides: [
     {
-      kind: 'hook',
-      module: MODULE,
-      title: 'Ein Laden, zwei Preisschilder',
-      subtitle: 'Enterprise vs. Equity Value, Teil 1',
-      marcus: {
-        subject: 'Re: Was kostet ein Haus wirklich?',
-        body: 'Vergiss kurz den Kaffee, ich hab ein klareres Bild. Du kaufst ein Haus. Preisschild: 500.000 €. Aber auf dem Haus liegt noch eine Hypothek von 200.000 €, die du übernimmst. Frage: Was hat dich das Haus *wirklich* gekostet? Genau diese Frage steckt hinter zwei Begriffen, die ständig verwechselt werden.',
-      },
+      kind: 'minicheck',
+      id: 'k1-val2-pretest-real-cost',
+      prompt:
+        'Die Fitnesskette zahlt den Eigentümern 1.060 Tsd. € und übernimmt den Kredit der Halle über 260. Die 60 auf dem Konto der Halle gehören danach ihr. Was hat sie das Geschäft wirklich gekostet?',
+      options: ['1.260', '1.060', '1.320', '800'],
+      correctIndex: 0,
+      solution: '1.060 an die Eigentümer + 260 Kredit, den sie jetzt zurückzahlen muss − 60, die schon auf dem Konto liegen = 1.260.',
+      optionFeedback: [
+        'Kaufpreis plus übernommene Schulden, minus das Geld, das mitkommt. Genau diese Zahl hat einen eigenen Namen.',
+        '1.060 gehen an die Eigentümer. Den Kredit muss die Kette aber auch bezahlen, und das Konto bekommt sie dazu.',
+        '1.060 + 260 stimmt bis hierher. Die 60 auf dem Konto bekommt die Kette aber mit, die senken den echten Preis.',
+        'Schulden machen den Kauf teurer, nicht billiger: Die Kette muss sie zurückzahlen.',
+      ],
     },
     {
       kind: 'concept',
-      eyebrow: 'DER BEGRIFF',
-      heading: 'Das erste Preisschild: Equity Value',
+      eyebrow: 'FALL · BOULDERHALLE ÜBERHANG',
+      heading: 'Preisschild eins: Equity Value',
       paragraphs: [
-        'Das Preisschild — die 500.000 €, die der Verkäufer einsteckt — nennt man **Equity Value**. Der Wert, der den *Eigentümern* gehört. Bei einer Firma: der Wert der Aktien.',
+        'Der **Equity Value** ist, was den Eigentümern gehört und was sie für ihre Anteile bekommen: hier 1.060 Tsd. €. Bei börsennotierten Unternehmen ist das der Börsenwert, also Aktienkurs mal Anzahl der Aktien.',
       ],
+    },
+    {
+      kind: 'concept',
+      eyebrow: 'FALL · BOULDERHALLE ÜBERHANG',
+      heading: 'Preisschild zwei: Enterprise Value',
+      paragraphs: [
+        'Der **Enterprise Value** ist der Wert des Geschäfts selbst, unabhängig davon, wie es finanziert ist. Man bekommt ihn, indem man zum Equity Value die Schulden addiert und das Bargeld abzieht.',
+        'Wie beim Hauskauf: Der Preis des Hauses ist derselbe, egal wie viel davon die Bank finanziert hat. Der Eigenanteil des Verkäufers ist nur ein Teil davon.',
+      ],
+      mono: `Equity Value         1.060
++ Schulden (Kredit)  + 260
+− Bargeld (Bank)      − 60
+──────────────────────────
+Enterprise Value     1.260`,
     },
     {
       kind: 'minicheck',
-      id: 'k1-l10-equity-value',
-      prompt: 'Was ist der Equity Value beim Hauskauf?',
-      options: ['Die 500.000 €, die der Verkäufer bekommt', 'Die Hypothek', 'Das Bargeld im Haus'],
+      id: 'k1-val2-which-includes-debt',
+      prompt: 'Welches Preisschild rechnet die Schulden mit ein?',
+      options: ['Enterprise Value', 'Equity Value', 'Beide gleich', 'Keines von beiden'],
       correctIndex: 0,
-      solution: 'Equity Value ist der Wert, der den Eigentümern zufließt: die 500.000 € für den Verkäufer.',
-      marcusCorrect: 'Genau. Equity Value ist das, was den Eigentümern zufließt.',
-      marcusWrong: 'Equity Value ist das, was der Eigentümer bekommt: das Preisschild von 500.000 €.',
-    },
-    {
-      kind: 'concept',
-      eyebrow: 'DER BEGRIFF',
-      heading: 'Das zweite Preisschild: Enterprise Value',
-      paragraphs: [
-        'Aber du übernimmst ja auch die Hypothek von 200.000 €. Wirtschaftlich kostet dich das Haus also 500.000 plus 200.000 = 700.000 €.',
-        'Dieser volle Wert des Objekts — egal wer ihn finanziert hat, du oder die Bank — heißt **Enterprise Value**.',
+      solution: 'Enterprise Value = Equity Value + Schulden − Bargeld. Er misst das Geschäft für alle Geldgeber.',
+      optionFeedback: [
+        'Der Enterprise Value gehört allen Geldgebern: Eigentümern und Bank. Deshalb stecken die Schulden drin.',
+        'Der Equity Value ist nur der Anteil der Eigentümer, nach Abzug der Schulden.',
+        'Genau darin unterscheiden sie sich: der eine mit, der andere ohne Schulden.',
+        'Der Enterprise Value enthält sie, er ist der Wert für alle Geldgeber.',
       ],
     },
     {
-      kind: 'concept',
-      eyebrow: 'DER KONTRAST',
-      heading: 'Die zwei nebeneinander',
-      paragraphs: [
-        'Zwei Preisschilder für dasselbe Haus. **Equity Value**: was der Eigentümer bekommt. **Enterprise Value**: was das ganze Objekt wert ist, Schulden eingerechnet.',
-        'Bei einer Firma ist es exakt dasselbe Prinzip.',
+      kind: 'statements',
+      id: 'k1-val2-dividend',
+      prompt:
+        'Vor dem Verkauf schüttet die Halle 50 vom Konto an die Eigentümer aus. Das Geschäft selbst ändert sich nicht. Was ändert sich an den Preisschildern?',
+      unit: 'Tsd. €',
+      rows: [
+        { label: 'Nettoschulden', answer: 50 },
+        { label: 'Enterprise Value', answer: 0 },
+        { label: 'Equity Value', answer: -50 },
       ],
+      solution:
+        'Bank −50, also Nettoschulden +50. Das Geschäft ist gleich viel wert: Enterprise Value unverändert. Den Eigentümern bleibt 50 weniger in der Firma: Equity Value −50. Das Geld haben sie ja schon bekommen.',
     },
     {
-      kind: 'minicheck',
-      id: 'k1-l10-ev-schulden',
-      prompt: 'Welcher Wert rechnet die Schulden mit ein?',
-      options: ['Enterprise Value', 'Equity Value'],
-      correctIndex: 0,
-      solution: 'Enterprise Value ist der volle Wert des Objekts, Schulden eingerechnet.',
-      marcusCorrect: 'Richtig. Enterprise Value ist der ganze Betrieb inklusive Schulden.',
-      marcusWrong: 'Equity Value ist nur der Teil, der den Eigentümern gehört. Die Schulden stecken im Enterprise Value.',
+      kind: 'spot-error',
+      id: 'k1-val2-spot',
+      prompt: 'Ein Kandidat erklärt die beiden Werte. Ein Satz ist falsch. Welcher?',
+      sentences: [
+        'Der Equity Value ist der Wert, der den Eigentümern zusteht.',
+        'Der Enterprise Value steht nur den Aktionären zu.',
+        'Zum Enterprise Value kommt man, wenn man Schulden addiert und Bargeld abzieht.',
+        'Wie viel Kredit ein Unternehmen hat, ändert den Enterprise Value nicht direkt.',
+      ],
+      errorIndex: 1,
+      feedback: [
+        'Dieser Satz stimmt.',
+        'Der Enterprise Value gehört allen Geldgebern: Eigentümern und Kreditgebern. Den Aktionären allein steht der Equity Value zu.',
+        'Dieser Satz stimmt.',
+        'Dieser Satz stimmt. Mehr Kredit verschiebt nur die Aufteilung zwischen Bank und Eigentümern.',
+      ],
+      solution: 'Richtig wäre: „Der Enterprise Value ist der Wert des Geschäfts für alle Geldgeber, Eigentümer und Kreditgeber zusammen.“',
     },
     {
-      kind: 'concept',
-      eyebrow: 'DER KERN',
-      heading: 'Zwei Preisschilder, ein Objekt',
-      paragraphs: [
-        'Der Kern: **Equity Value ist, was den Eigentümern gehört. Enterprise Value ist der ganze Betrieb, Schulden eingerechnet.** Zwei Preisschilder, ein Objekt.',
-      ],
-    },
-    {
-      kind: 'concept',
-      eyebrow: 'AUSBLICK',
-      heading: 'Das Bargeld im Briefkasten',
-      paragraphs: [
-        'Beim Haus hab ich das Bargeld im Briefkasten unterschlagen. Das spielt nämlich auch eine Rolle — und daraus wird beim nächsten Mal eine saubere kleine Formel, die du sofort verstehst.',
-      ],
+      kind: 'recall',
+      id: 'k1-val2-interview',
+      eyebrow: 'Interview',
+      prompt:
+        'Dein Interviewer fragt: „What is the difference between enterprise value and equity value?“ Antworte laut, in zwei Sätzen.',
+      modelAnswer:
+        'Der Equity Value ist der Wert, der den Eigentümern gehört, bei börsennotierten Firmen der Börsenwert. Der Enterprise Value ist der Wert des gesamten Geschäfts für alle Geldgeber: Equity Value plus Schulden minus Bargeld. Bei der Boulderhalle sind das 1.060 und 1.260 Tsd. €.',
+      hint: 'Wem gehört welcher Wert, dann die Rechnung dazwischen.',
     },
     {
       kind: 'retention',
-      doneLabel: 'Lektion 10 abgeschlossen.',
+      doneLabel: 'Zwei Preisschilder abgeschlossen.',
       marcus: {
-        subject: 'Re: Zwei Preisschilder',
-        body: 'Jetzt kennst du beide Preisschilder: Equity Value ist, was den Eigentümern gehört, Enterprise Value der ganze Betrieb inklusive Schulden. Nächstes Mal bauen wir daraus die Formel, die beide verbindet.',
+        body: 'Enterprise Value und Equity Value verwechseln viele unter Druck. Merk dir die Halle: 1.260 für das Geschäft, 1.060 für die Eigentümer, dazwischen Kredit und Konto.',
       },
-      next: { title: 'Die Brücke zwischen beiden Preisschildern', meta: '8 Min · +35 XP' },
+      next: { title: 'Die Brücke', meta: '8 Min' },
     },
   ],
 };

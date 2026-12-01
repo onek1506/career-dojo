@@ -125,7 +125,7 @@ Working Capital  − 40`,
       marcus: {
         body: 'GuV, Bilanz, Kapitalflussrechnung, Verknüpfung, Working Capital: Das ist das Fundament, auf dem jede Bewertungsfrage steht. Als Nächstes geht es darum, was die Halle eigentlich wert ist.',
       },
-      next: { title: 'Was ist ein Unternehmen wert?', meta: '8 Min' },
+      next: { title: 'Was ist die Halle wert?', meta: '8 Min' },
     },
   ],
 };

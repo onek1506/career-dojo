@@ -1,11 +1,12 @@
 // ============================================================
-// Kategorie 1 — Lektion 11: Die Brücke (Enterprise vs. Equity Value, Teil 2)
-// PORTED VERBATIM from docs/k1-lesson-content.md (Lektion 11, 10 slides).
-// Marcus teaching text, quiz questions/options, and "Feedback richtig"
-// (marcusCorrect) are verbatim. Headings, eyebrows, `solution`, retention
-// marcus body, and next.meta are format scaffolding to match L1/L2.
-// marcusWrong (wrong-answer feedback) is added in the encouraging K1 Marcus
-// tone per the ratified convention (every quiz gets right AND wrong feedback).
+// K1 · Modul 02 · Lektion 3: Die Brücke (redesign Etappe 6)
+// Structure: Frage → Kern → Üben → Interview → Abschluss.
+// Case: Boulderhalle „Überhang", alle Zahlen in Tsd. €.
+// Canon: see k1-val-1-was-ist-wert.ts
+//   Brücke: Enterprise Value 1.260 − Nettoschulden 200 = Equity Value 1.060
+//   Multiples: EV / EBITDA = 1.260 / 180 = 7,0x
+//              Equity Value / Net Income = 1.060 / 72 ≈ 14,7x (KGV)
+// Drill: 8x statt 7x → EV 1.440, Equity 1.240
 // ============================================================
 
 import type { MicroLessonData } from '@/features/lesson/micro/types';
@@ -20,95 +21,94 @@ export const k1EvEquityT2: MicroLessonData = {
   nextPath: '/lesson/k1-val-4-methoden',
   slides: [
     {
-      kind: 'hook',
-      module: MODULE,
-      title: 'Die Brücke',
-      subtitle: 'Enterprise vs. Equity Value, Teil 2',
-      marcus: {
-        subject: 'Re: Das Detail von letztem Mal',
-        body: 'Zurück zum Haus. 500.000 € Preisschild, 200.000 € Hypothek übernommen. Jetzt das Detail von letztem Mal: Im Haus liegen 20.000 € Bargeld, die dir nach dem Kauf gehören. Ändert das, was dich das Haus *wirklich* kostet?',
-      },
-    },
-    {
-      kind: 'concept',
-      eyebrow: 'BEISPIEL · DAS HAUS',
-      heading: 'Der echte Preis',
-      paragraphs: [
-        'Ja. Wenn du nach dem Kauf 20.000 € in bar vorfindest, ist der echte Preis effektiv niedriger — du kriegst das Geld ja mit. Also ziehst du es ab. 500.000 + 200.000 − 20.000 = 680.000 €.',
+      kind: 'number',
+      id: 'k1-val3-pretest-ev',
+      prompt: 'Eine andere Firma: Equity Value 500, Schulden 200, Bargeld 20. Wie hoch ist der Enterprise Value?',
+      answer: 680,
+      unit: 'Tsd. €',
+      solution: '500 + 200 Schulden − 20 Bargeld = 680.',
+      hints: [
+        { value: 720, text: 'Bargeld wird abgezogen, nicht addiert: Es kommt beim Kauf mit und senkt den echten Preis.' },
+        { value: 300, text: 'Schulden werden addiert: Wer kauft, muss sie übernehmen.' },
+        { value: 700, text: 'Fast. Das Bargeld von 20 fehlt noch, es wird abgezogen.' },
+        { value: 280, text: 'Andersherum: Schulden addieren, Bargeld abziehen.' },
       ],
     },
     {
       kind: 'concept',
-      eyebrow: 'DIE FORMEL',
-      heading: 'Die ganze Brücke, in einer Zeile',
+      eyebrow: 'FALL · BOULDERHALLE ÜBERHANG',
+      heading: 'Die Brücke in einer Zeile',
       paragraphs: [
-        'Das ist die ganze Brücke, in einer Zeile: **Enterprise Value = Equity Value + Schulden − Cash.** Schulden *dazu*, weil du sie übernimmst. Cash *weg*, weil du es mitbekommst. Mehr ist es nicht.',
+        'Schulden minus Bargeld heißen zusammen **Nettoschulden** (Net Debt). Bei der Halle: Kredit 260 minus Bank 60 = 200.',
+        'Damit ist die Brücke eine einzige Rechnung: **Enterprise Value − Nettoschulden = Equity Value.** Im Interview gehst du sie in beide Richtungen.',
+      ],
+      mono: `Enterprise Value  1.260
+− Nettoschulden   − 200
+───────────────────────
+Equity Value      1.060`,
+    },
+    {
+      kind: 'concept',
+      eyebrow: 'FALL · BOULDERHALLE ÜBERHANG',
+      heading: 'Kennzahlen passend kombinieren',
+      paragraphs: [
+        'Ein **Multiple** setzt einen Wert ins Verhältnis zu einer Ertragsgröße. Die Regel: Der Enterprise Value gehört allen Geldgebern, also passt er zu Größen **vor Zinsen**: EBITDA, EBIT, Umsatz. Der Equity Value gehört den Eigentümern, also passt er zu Größen **nach Zinsen**: Net Income.',
+        'Bei der Halle: EV / EBITDA = 1.260 / 180 = **7,0x**. Equity Value / Net Income = 1.060 / 72 = rund **14,7x**. Das zweite heißt **KGV** (Kurs-Gewinn-Verhältnis, englisch P/E).',
       ],
     },
     {
       kind: 'minicheck',
-      id: 'k1-l11-ev-calc',
-      prompt: 'Equity 500, Schulden 200, Cash 20. Enterprise Value?',
-      options: ['680', '720', '300'],
+      id: 'k1-val3-mismatch',
+      prompt: 'Welche Kennzahl passt NICHT zusammen?',
+      options: ['Equity Value / EBITDA', 'Enterprise Value / EBITDA', 'Enterprise Value / Umsatz', 'Aktienkurs / Gewinn je Aktie'],
       correctIndex: 0,
-      solution: 'Enterprise Value = Equity + Schulden − Cash = 500 + 200 − 20 = 680.',
-      marcusCorrect: 'Genau — plus Schulden, minus Cash. Die Brücke sitzt.',
-      marcusWrong: 'Schulden kommen dazu, Cash geht weg: 500 + 200 − 20.',
-    },
-    {
-      kind: 'concept',
-      eyebrow: 'BEISPIEL · DEIN KAFFEELADEN',
-      heading: 'Die Brücke an deinem Laden',
-      paragraphs: [
-        'Zurück zu deinem Laden: Sagen wir, der Equity Value ist 40 — dein Anteil. Dazu der Kredit von 30, minus die 20 in der Kasse. Enterprise Value = 40 + 30 − 20 = 50. Der ganze Laden als Maschine ist 50 wert.',
+      solution: 'EBITDA steht vor den Zinsen und gehört allen Geldgebern. Dazu passt nur der Enterprise Value.',
+      optionFeedback: [
+        'EBITDA ist eine Größe vor Zinsen, sie gehört allen Geldgebern. Der Equity Value gehört nur den Eigentümern. Das passt nicht zusammen.',
+        'Diese passt: beides vor Zinsen, beides für alle Geldgeber.',
+        'Diese passt: Umsatz steht ganz oben, vor allen Zinsen.',
+        'Diese passt: Kurs und Gewinn je Aktie sind beide Größen für Eigentümer, nach Zinsen. Das ist das KGV.',
       ],
     },
     {
-      kind: 'concept',
-      eyebrow: 'DIE FALLE',
-      heading: 'Kennzahlen nicht mischen',
-      paragraphs: [
-        'Ein Punkt, der im Interview oft zur Falle wird — ich zeig ihn dir früh. Manche Kennzahlen gehören zum ganzen Betrieb, andere nur zum Eigentümer-Anteil. Man darf sie nicht mischen. Die Faustregel dahinter ist simpel.',
-      ],
+      kind: 'order',
+      id: 'k1-val3-order-bridge',
+      prompt: 'Bring die Schritte vom Enterprise Value zum Wert je Anteil in die richtige Reihenfolge. Einer gehört nicht hinein.',
+      items: ['Enterprise Value', 'Nettoschulden abziehen', 'Equity Value', 'Durch Anzahl der Anteile teilen', 'Wert je Anteil'],
+      distractors: ['Abschreibung addieren'],
+      solution:
+        'Enterprise Value, Nettoschulden abziehen, Equity Value, durch die Anzahl der Anteile teilen, Wert je Anteil. Die Abschreibung gehört in die Kapitalflussrechnung, nicht in die Brücke.',
     },
     {
-      kind: 'concept',
-      eyebrow: 'DIE FAUSTREGEL',
-      heading: 'Vor Zinsen, nach Zinsen',
-      paragraphs: [
-        'Alles *vor* Zinsen — wie EBIT — gehört zum Enterprise Value, weil es allen Geldgebern zusteht. Alles *nach* Zinsen — wie Net Income — gehört zum Equity Value, weil die Bank da schon bezahlt ist. Deshalb passt EV mit EBIT zusammen, aber EV mit Net Income wäre ein Fehler.',
+      kind: 'statements',
+      id: 'k1-val3-eight-x',
+      prompt:
+        'Die Fitnesskette bietet am Ende das 8-Fache des EBITDA statt des 7-Fachen. EBITDA 180, Nettoschulden 200. Wie sehen die Preisschilder aus?',
+      unit: 'Tsd. €',
+      rows: [
+        { label: 'Enterprise Value', answer: 1440 },
+        { label: 'Equity Value', answer: 1240 },
       ],
+      solution:
+        'Enterprise Value: 8 × 180 = 1.440. Equity Value: 1.440 − 200 = 1.240. Ein Multiple-Punkt mehr bringt den Eigentümern 180 mehr, die Schulden bleiben gleich.',
     },
     {
-      kind: 'minicheck',
-      id: 'k1-l11-mismatch',
-      prompt: 'Was passt NICHT zusammen?',
-      options: [
-        'Enterprise Value mit Net Income',
-        'Enterprise Value mit EBIT',
-        'Equity Value mit Net Income',
-      ],
-      correctIndex: 0,
-      solution: 'Vor Zinsen (EBIT) gehört zum Enterprise Value, nach Zinsen (Net Income) zum Equity Value — EV mit Net Income mischt beide Welten.',
-      marcusCorrect: 'Stark. Enterprise Value oben, Net Income unten — das mischt zwei Welten. Genau die Falle.',
-      marcusWrong: 'Vor Zinsen gehört zum Enterprise Value, nach Zinsen zum Equity Value. Gesucht ist das Paar, das diese Regel bricht.',
-    },
-    {
-      kind: 'concept',
-      eyebrow: 'DER KERN',
-      heading: 'Brücke und Faustregel',
-      paragraphs: [
-        'Der Kern: **Enterprise Value = Equity + Schulden − Cash. Und: Kennzahlen vor Zinsen gehören zum Enterprise Value, Kennzahlen nach Zinsen zum Equity Value.**',
-      ],
+      kind: 'recall',
+      id: 'k1-val3-interview',
+      eyebrow: 'Interview',
+      prompt:
+        'Dein Interviewer sagt: „Walk me through the bridge from enterprise value to equity value.“ Antworte laut, in zwei Sätzen.',
+      modelAnswer:
+        'Vom Enterprise Value ziehe ich die Nettoschulden ab, also die Schulden minus das Bargeld, und komme zum Equity Value. Bei der Boulderhalle: 1.260 minus 260 Kredit plus 60 Bargeld ergibt 1.060; geteilt durch die Anzahl der Anteile ergibt das den Wert je Anteil.',
+      hint: 'Ein Schritt (Nettoschulden), dann die Zahlen 1.260 und 1.060.',
     },
     {
       kind: 'retention',
-      doneLabel: 'Lektion 11 abgeschlossen.',
+      doneLabel: 'Die Brücke abgeschlossen.',
       marcus: {
-        subject: 'Re: Die Brücke steht',
-        body: 'Jetzt kennst du die Brücke: Enterprise Value = Equity Value + Schulden − Cash. Und du weißt, welche Kennzahlen zu welchem Wert gehören — vor Zinsen zum Enterprise Value, nach Zinsen zum Equity Value. Als Nächstes schauen wir uns die drei Wege an, einen konkreten Wert zu berechnen.',
+        body: 'Brücke und Kennzahl-Regel zusammen: vor Zinsen zum Enterprise Value, nach Zinsen zum Equity Value. Wer das auseinanderhält, besteht die Comps-Fragen der zweiten Runde.',
       },
-      next: { title: 'Die drei Wege, einen Wert zu berechnen', meta: '7 Min · +30 XP' },
+      next: { title: 'Drei Wege zum Wert', meta: '8 Min' },
     },
   ],
 };

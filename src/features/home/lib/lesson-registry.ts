@@ -120,8 +120,8 @@ export const LESSON_REGISTRY: LessonEntry[] = [
   },
   {
     id: 'k1-val-1-was-ist-wert',
-    title: 'Was ist ein Unternehmen wert?',
-    titleDe: 'Was ist ein Unternehmen wert?',
+    title: 'Was ist die Halle wert?',
+    titleDe: 'Was ist die Halle wert?',
     route: '/lesson/k1-val-1-was-ist-wert',
     duration: 6,
     xp: 25,
@@ -130,8 +130,8 @@ export const LESSON_REGISTRY: LessonEntry[] = [
   },
   {
     id: 'k1-val-2-ev-equity',
-    title: 'Ein Laden, zwei Preisschilder',
-    titleDe: 'Ein Laden, zwei Preisschilder',
+    title: 'Zwei Preisschilder',
+    titleDe: 'Zwei Preisschilder',
     route: '/lesson/k1-val-2-ev-equity',
     duration: 7,
     xp: 30,
