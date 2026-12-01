@@ -50,8 +50,8 @@ export const LESSON_REGISTRY: LessonEntry[] = [
   },
   {
     id: 'k1-acc-2-income-statement',
-    title: 'Income Statement, Teil 2',
-    titleDe: 'Income Statement, Teil 2',
+    title: 'Die GuV, Teil 2',
+    titleDe: 'Die GuV, Teil 2',
     route: '/lesson/k1-acc-2-income-statement',
     duration: 9,
     xp: 40,

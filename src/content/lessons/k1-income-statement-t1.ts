@@ -5,8 +5,8 @@
 // Number world (module 01 canon):
 //   Umsatz 100 (Eintritte + Mitgliedschaften 80, Shop + Bistro 20)
 //   COGS 15 (Einkauf der verkauften Ware) → Bruttogewinn 85
-//   OpEx 70 (Miete 30, Personal 35, Marketing 5) → operatives Ergebnis 15
-// Teil 2 continues from 15 (EBIT) to Net Income.
+//   OpEx 70 (Miete 30, Personal 35, Marketing 5) → operatives Ergebnis 15 (= EBITDA)
+// Teil 2 names the 15 (EBITDA) and continues to Net Income.
 // ============================================================
 
 import type { MicroLessonData } from '@/features/lesson/micro/types';
