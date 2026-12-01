@@ -8,9 +8,9 @@ import {
   isOnboardingComplete,
   type UserProfile,
   type EntryCategory,
-} from '@/lib/onboarding/profile';
-import CategorySelect from '@/components/onboarding/entry/CategorySelect';
-import K4Orientation from '@/components/onboarding/entry/K4Orientation';
+} from '@/features/onboarding/lib/profile';
+import CategorySelect from '@/features/onboarding/entry/CategorySelect';
+import K4Orientation from '@/features/onboarding/entry/K4Orientation';
 
 const CATEGORY_FIRST_LESSON: Record<Exclude<EntryCategory, 'k4'>, string> = {
   k1: '/lesson/k1-start-jahreskarte',

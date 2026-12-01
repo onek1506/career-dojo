@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import { LANDING } from '@/components/landing/content';
-import EntryQuestion, { type EntryQuestionData } from '@/components/landing/EntryQuestion';
+import { LANDING } from '@/features/landing/content';
+import EntryQuestion, { type EntryQuestionData } from '@/features/landing/EntryQuestion';
 import { SiteFooter, SiteHeader } from '@/components/site/SiteChrome';
-import { MICRO_LESSONS } from '@/components/lesson/micro/registry';
+import { MICRO_LESSONS } from '@/features/lesson/micro/registry';
 
 export const metadata: Metadata = {
   title: { absolute: 'Career Dojo · Interview-Vorbereitung für Investment Banking' },

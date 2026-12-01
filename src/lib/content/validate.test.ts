@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { MICRO_LESSONS } from '@/components/lesson/micro/registry';
-import { RECALL_BANK } from '@/lib/mastery/recall-bank';
-import type { MicroLessonData } from '@/components/lesson/micro/types';
+import { MICRO_LESSONS } from '@/features/lesson/micro/registry';
+import { RECALL_BANK } from '@/content/recall-bank';
+import type { MicroLessonData } from '@/features/lesson/micro/types';
 import { validateLessons } from './validate';
 import { readStaticLessonIds } from './static-lessons';
 

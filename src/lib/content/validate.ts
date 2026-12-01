@@ -4,7 +4,7 @@
 // `npm run check:content` (human-readable report incl. warnings).
 // ============================================================
 
-import { isGradedSlide, type MicroLessonData } from '@/components/lesson/micro/types';
+import { isGradedSlide, type MicroLessonData } from '@/features/lesson/micro/types';
 
 /** Topic tags that aggregate several topics and intentionally have no single recall question. */
 export const META_TAGS = ['mixed', 'brainteasers', 'market-pitch'];

@@ -2,9 +2,9 @@
 // Errors fail the run (exit 1); warnings are shown for cleanup.
 // Structure (validate.ts) first, then style (style.ts) as a compact summary.
 
-import { MICRO_LESSONS } from '@/components/lesson/micro/registry';
-import { RECALL_BANK } from '@/lib/mastery/recall-bank';
-import { LESSON_REGISTRY } from '@/lib/home/lesson-registry';
+import { MICRO_LESSONS } from '@/features/lesson/micro/registry';
+import { RECALL_BANK } from '@/content/recall-bank';
+import { LESSON_REGISTRY } from '@/features/home/lib/lesson-registry';
 import { validateLessons } from '@/lib/content/validate';
 import { checkStyle } from '@/lib/content/style';
 import { readStaticLessonIds } from '@/lib/content/static-lessons';

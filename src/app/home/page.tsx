@@ -1,16 +1,16 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { getUserState, getDaysUntilInterview, getStreakStatus, type UserState } from '@/lib/home/user-state';
-import { getNextLesson, getLessonById } from '@/lib/home/lesson-registry';
-import { getMarcusDailyMessage } from '@/lib/home/marcus-messages';
-import { getProfile } from '@/lib/onboarding/profile';
-import { readResume, type LessonResume } from '@/lib/lesson/resume';
+import { getUserState, getDaysUntilInterview, getStreakStatus, type UserState } from '@/features/home/lib/user-state';
+import { getNextLesson, getLessonById } from '@/features/home/lib/lesson-registry';
+import { getMarcusDailyMessage } from '@/features/home/lib/marcus-messages';
+import { getProfile } from '@/features/onboarding/lib/profile';
+import { readResume, type LessonResume } from '@/features/lesson/lib/resume';
 import { useAuth } from '@/lib/supabase/AuthProvider';
-import BottomNav from '@/components/home/BottomNav';
-import TodayTask from '@/components/home/TodayTask';
-import HomeStatus from '@/components/home/HomeStatus';
-import MarcusNote from '@/components/lesson/MarcusNote';
+import BottomNav from '@/features/home/BottomNav';
+import TodayTask from '@/features/home/TodayTask';
+import HomeStatus from '@/features/home/HomeStatus';
+import MarcusNote from '@/features/lesson/MarcusNote';
 
 /**
  * Home = one task. Big: today's task and its button. Below, quiet: belt,

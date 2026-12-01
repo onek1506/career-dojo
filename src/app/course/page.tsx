@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { getUserState } from '@/lib/home/user-state';
-import { getNextLesson } from '@/lib/home/lesson-registry';
-import { groupLessonsByModule, type ModuleGroup } from '@/lib/course/course-utils';
-import BottomNav from '@/components/home/BottomNav';
-import ModuleSection from '@/components/course/ModuleSection';
+import { getUserState } from '@/features/home/lib/user-state';
+import { getNextLesson } from '@/features/home/lib/lesson-registry';
+import { groupLessonsByModule, type ModuleGroup } from '@/features/course/lib/course-utils';
+import BottomNav from '@/features/home/BottomNav';
+import ModuleSection from '@/features/course/ModuleSection';
 
 /** The course as one line of stations; only the next lesson is highlighted. */
 export default function CoursePage() {

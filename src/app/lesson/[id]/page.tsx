@@ -1,8 +1,8 @@
 'use client';
 
 import { notFound, useParams } from 'next/navigation';
-import MicroLesson from '@/components/lesson/micro/MicroLesson';
-import { getMicroLesson } from '@/components/lesson/micro/registry';
+import MicroLesson from '@/features/lesson/micro/MicroLesson';
+import { getMicroLesson } from '@/features/lesson/micro/registry';
 
 // Every lesson is a data-driven micro-lesson (see components/lesson/micro/registry.ts).
 // Unknown ids are a real 404.

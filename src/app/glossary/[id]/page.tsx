@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SiteFooter, SiteHeader } from '@/components/site/SiteChrome';
-import { GLOSSARY_ENTRIES, getGlossaryEntry, getNeighbours } from '@/lib/glossary/entries';
+import { GLOSSARY_ENTRIES, getGlossaryEntry, getNeighbours } from '@/features/glossary/lib/entries';
 
 // Every term is pre-rendered at build time; unknown ids are a real 404.
 export const dynamicParams = false;

@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useAuth } from '@/lib/supabase/AuthProvider';
-import { getProfile } from '@/lib/onboarding/profile';
+import { getProfile } from '@/features/onboarding/lib/profile';
 import { safeNext } from '@/lib/auth/safe-next';
 
 function CallbackContent() {

@@ -11,7 +11,7 @@
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/lib/supabase/AuthProvider';
 import { useStore } from '@/lib/store';
-import { getProfile } from '@/lib/onboarding/profile';
+import { getProfile } from '@/features/onboarding/lib/profile';
 import { toMasteryCategory } from './config';
 import { buildTodaySession, getNextLessonId, type TodaySession } from './session';
 

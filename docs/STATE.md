@@ -39,6 +39,7 @@ Stilguide (gezielte Eingriffe statt Neufassung) + typografische Apostrophe in de
 - Alter Ordner `C:\Users\kenow\.claude\Interview vorbereitung\career-dojo` bleibt als Backup bis Löschfreigabe.
 
 ## Hinweise für Sessions
+- **Neuer Ordneraufbau (Phase 1, Branch `claude/chore-phase1-foundation`):** `src/features/<feature>/` (Komponenten, Logik in `lib/`), `src/content/` (Lektionen, Glossar, Recall-Bank), `src/lib/` nur Querschnitt. Die Karte in `CLAUDE.md` nennt noch die alten Pfade; Aktualisierung wartet auf Freigabe (Datei wird nicht mitten in einer Session geändert). Maßgeblich bis dahin: `docs/EDITING.md`.
 - Sessions in `C:\dev\career-dojo` starten; dann läuft die Vorschau (`career-dojo`, Port 3000) aus dem richtigen Ordner.
 - `next dev` schreibt `AGENTS.md` selbst um — mitcommitten. Nach gelöschten Routen erst `next dev` starten, sonst
   meldet der Typecheck veraltete Typen in `.next/dev/types`.

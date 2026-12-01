@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/site-url';
-import { GLOSSARY_ENTRIES } from '@/lib/glossary/entries';
+import { GLOSSARY_ENTRIES } from '@/features/glossary/lib/entries';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

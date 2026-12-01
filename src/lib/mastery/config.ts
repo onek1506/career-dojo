@@ -4,7 +4,7 @@
 // touching engine code. See docs/langzeit-layer-etappe1.md.
 // ============================================================
 
-import type { EntryCategory } from '../onboarding/profile';
+import type { EntryCategory } from '@/features/onboarding/lib/profile';
 
 export type MasteryCategory = 'k1' | 'k2' | 'k3';
 

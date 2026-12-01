@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { getUserState, type UserState } from '@/lib/home/user-state';
-import BottomNav from '@/components/home/BottomNav';
-import ReadinessMirror from '@/components/stats/ReadinessMirror';
+import { getUserState, type UserState } from '@/features/home/lib/user-state';
+import BottomNav from '@/features/home/BottomNav';
+import ReadinessMirror from '@/features/progress/ReadinessMirror';
 
 /**
  * Progress: the readiness mirror (belt, topics, next focus) is the one measure.

@@ -5,7 +5,7 @@
 // aggregated per lesson so the report stays readable.
 // ============================================================
 
-import type { MicroLessonData, MicroSlide } from '@/components/lesson/micro/types';
+import type { MicroLessonData, MicroSlide } from '@/features/lesson/micro/types';
 import type { ContentIssue } from './validate';
 
 /** Phrases the style guide bans outright (rule 9) plus template openers. */

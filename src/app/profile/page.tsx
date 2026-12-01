@@ -1,16 +1,16 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { getUserState, type UserState } from '@/lib/home/user-state';
-import { getStoredTestimonials, type MarcusTestimonial } from '@/lib/profile/testimonials';
-import { saveProfile } from '@/lib/onboarding/profile';
-import BottomNav from '@/components/home/BottomNav';
-import IdentityHeader from '@/components/profile/IdentityHeader';
-import MarcusTestimonials from '@/components/profile/MarcusTestimonials';
-import InterviewDateEditor from '@/components/profile/InterviewDateEditor';
-import SettingsSection from '@/components/profile/SettingsSection';
-import AccountSection from '@/components/profile/AccountSection';
-import DataSection from '@/components/profile/DataSection';
+import { getUserState, type UserState } from '@/features/home/lib/user-state';
+import { getStoredTestimonials, type MarcusTestimonial } from '@/features/profile/lib/testimonials';
+import { saveProfile } from '@/features/onboarding/lib/profile';
+import BottomNav from '@/features/home/BottomNav';
+import IdentityHeader from '@/features/profile/IdentityHeader';
+import MarcusTestimonials from '@/features/profile/MarcusTestimonials';
+import InterviewDateEditor from '@/features/profile/InterviewDateEditor';
+import SettingsSection from '@/features/profile/SettingsSection';
+import AccountSection from '@/features/profile/AccountSection';
+import DataSection from '@/features/profile/DataSection';
 
 export default function ProfilePage() {
   const [state, setState] = useState<UserState | null>(null);

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import GlossaryList from '@/components/glossary/GlossaryList';
+import GlossaryList from '@/features/glossary/GlossaryList';
 import { SiteFooter, SiteHeader } from '@/components/site/SiteChrome';
-import { GLOSSARY_ENTRIES } from '@/lib/glossary/entries';
+import { GLOSSARY_ENTRIES } from '@/features/glossary/lib/entries';
 
 export const metadata: Metadata = {
   title: 'Finance-Glossar für Interviews',

@@ -14,13 +14,13 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth } from '@/lib/supabase/AuthProvider';
 import { useStore } from '@/lib/store';
-import { getProfile } from '@/lib/onboarding/profile';
+import { getProfile } from '@/features/onboarding/lib/profile';
 import { toMasteryCategory, RECALL_HARDNESS } from '@/lib/mastery/config';
 import { recordConceptAttempt } from '@/lib/mastery/engine';
-import { getRecallContent } from '@/lib/mastery/recall-bank';
+import { getRecallContent } from '@/content/recall-bank';
 import { useTodaySession } from '@/lib/mastery/today-session';
 import { describeTodaySession } from '@/lib/mastery/session-copy';
-import RecallSlideComponent, { type SelfRating } from '@/components/lesson/micro/slides/RecallSlide';
+import RecallSlideComponent, { type SelfRating } from '@/features/lesson/micro/slides/RecallSlide';
 
 const XP_PER_RECALL = 8;
 

@@ -4,7 +4,7 @@ import { Suspense, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useAuth } from '@/lib/supabase/AuthProvider';
 import { useStore } from '@/lib/store';
-import { saveProfile, type Goal, type GoalTimeframe } from '@/lib/onboarding/profile';
+import { saveProfile, type Goal, type GoalTimeframe } from '@/features/onboarding/lib/profile';
 import { pushProfile } from '@/lib/supabase/sync';
 import { safeNext } from '@/lib/auth/safe-next';
 
