@@ -180,8 +180,8 @@ export const LESSON_REGISTRY: LessonEntry[] = [
   },
   {
     id: 'k1-soft-3-spring-week',
-    title: 'Wie eine Spring Week wirklich abläuft',
-    titleDe: 'Wie eine Spring Week wirklich abläuft',
+    title: 'Wie eine Spring Week abläuft',
+    titleDe: 'Wie eine Spring Week abläuft',
     route: '/lesson/k1-soft-3-spring-week',
     duration: 5,
     xp: 20,

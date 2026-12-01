@@ -59,7 +59,8 @@ Stilguide (gezielte Eingriffe statt Neufassung) + typografische Apostrophe in de
    Etappe 6 (auf `claude/chore-phase1-foundation`): **K1 Modul 01 Accounting komplett auf Boulderhalle** (8 Lektionen)
    **und Modul 02 Bewertung** (4 Lektionen: Wert = Zukunft, Enterprise/Equity Value, Brücke und Multiples,
    drei Methoden). Zahlenwelt in den Kopfkommentaren. Rechenblöcke mit `npm run format:blocks` ausrichten.
-   Kein K1-Inhalt nennt mehr den Kaffeeladen. Nächstes Modul: K1 Fit (`k1-soft-*`).
+   Kein K1-Inhalt nennt mehr den Kaffeeladen. **Modul 03 Fit/Interview** (3 Lektionen) ebenfalls neu. Damit ist
+   **K1 komplett** im neuen Aufbau. Nächster Schritt: K2 als Deal-Story (die Halle als Kette wird verkauft).
 1. Nach Freigabe der Muster: Stilguide-Eingriffe modulweise auf alle Lektionen (gezielt, nicht neu schreiben).
 2. Bindung Teil 2: Streak-Freeze, Erinnerungen (braucht SMTP/Domain), Freundes-Challenge.
 3. Analytics (PostHog EU + Einwilligung) und Rechtstexte, sobald Angaben/Keys vorliegen.
