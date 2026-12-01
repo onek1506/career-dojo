@@ -1,12 +1,10 @@
 // ============================================================
-// Kategorie 1 — Lektion 04: Woher das Geld kam (Balance Sheet Teil 2)
-// PORTED VERBATIM from docs/k1-lesson-content.md (Lektion 4, 12 slides).
-// Marcus teaching text, quiz questions/options, and "Feedback richtig"
-// (marcusCorrect) are verbatim. Headings, eyebrows, `solution`, retention
-// marcus body, and next.meta are format scaffolding to match L1/L2.
-// marcusWrong (wrong-answer feedback) is added in the encouraging K1 Marcus
-// tone per the ratified convention (every quiz gets right AND wrong feedback).
-// Coffee canon: Maschine 50 + Kasse 20 = Assets 70; Liabilities 30; Equity 40.
+// K1 · Modul 01 · Lektion 4: Die Bilanz, Teil 2 (redesign Etappe 6)
+// Structure: Frage → Kern → Üben → Interview → Abschluss.
+// Case: Boulderhalle „Überhang", Stichtag 31. März, alle Zahlen in Tsd. €.
+// Balance sheet canon: see k1-acc-3-balance-sheet.ts
+//   Passiva: Kredit 260, Lieferanten 15, Jahreskarten 50 → Fremdkapital 325;
+//            Eigenkapital 300 → 625 = Aktiva 625
 // ============================================================
 
 import type { MicroLessonData } from '@/features/lesson/micro/types';
@@ -16,116 +14,131 @@ const MODULE = 'MODUL 01 · ACCOUNTING';
 export const k1BalanceSheetT2: MicroLessonData = {
   id: 'k1-acc-4-balance-sheet',
   module: MODULE,
-  titleDe: 'Woher das Geld kam',
+  titleDe: 'Die Bilanz, Teil 2',
   topicTag: 'three-statements',
   nextPath: '/lesson/k1-acc-5-cash-flow',
   slides: [
     {
-      kind: 'hook',
-      module: MODULE,
-      title: 'Woher das Geld kam',
-      subtitle: 'Balance Sheet, Teil 2',
-      marcus: {
-        subject: 'Re: Woher kam das Geld?',
-        body: 'Letztes Mal die offene Frage: Deine Espressomaschine kostet 50 €. Woher kam das Geld? Es gibt nur zwei Möglichkeiten. Die schauen wir uns jetzt an.',
-      },
-    },
-    {
-      kind: 'concept',
-      eyebrow: 'BEISPIEL · DEIN KAFFEELADEN',
-      heading: 'Möglichkeit eins: geliehen',
-      paragraphs: [
-        'Möglichkeit eins: Du hast dir Geld geliehen. Dein Bankkredit über 30 € zum Beispiel. Das ist Geld, das nicht wirklich dir gehört — du musst es zurückzahlen.',
+      kind: 'number',
+      id: 'k1-acc4-pretest-equity',
+      prompt:
+        'Die Halle besitzt Werte von 625 Tsd. €. 325 davon wurden geliehen oder sind noch nicht verdient. Wie viel gehört den Eigentümern selbst?',
+      answer: 300,
+      unit: 'Tsd. €',
+      solution: '625 − 325 = 300 Tsd. € gehören den Eigentümern.',
+      hints: [
+        { value: 950, text: 'Was geliehen ist, gehört den Eigentümern nicht. Es wird abgezogen, nicht addiert.' },
+        { value: 325, text: '325 gehört anderen: der Bank, Lieferanten, Kundinnen. Gefragt ist der Rest.' },
+        { value: 625, text: '625 ist alles, was die Halle besitzt. Ein Teil davon gehört aber anderen.' },
       ],
     },
     {
       kind: 'concept',
-      eyebrow: 'DER BEGRIFF',
-      heading: 'Geliehenes Geld: Liabilities',
+      eyebrow: 'FALL · BOULDERHALLE ÜBERHANG',
+      heading: 'Die rechte Seite: woher das Geld kam',
       paragraphs: [
-        'Geliehenes Geld, das du zurückzahlen musst, heißt **Liabilities** — Verbindlichkeiten. Dein Bankkredit ist eine Liability. Einfach: eine Schuld.',
+        'Jeder Euro auf der linken Seite musste irgendwoher kommen. Die rechte Seite der Bilanz, die **Passiva**, zeigt genau das. Es gibt nur zwei Quellen: Geld von anderen (**Fremdkapital**, Liabilities) und Geld der Eigentümer (**Eigenkapital**, Equity).',
       ],
+    },
+    {
+      kind: 'concept',
+      eyebrow: 'FALL · BOULDERHALLE ÜBERHANG',
+      heading: 'Was die Halle anderen schuldet',
+      paragraphs: [
+        'Die Bank hat für die Wände einen **Kredit** gegeben: 260. Lieferanten von Chalk und Schuhen warten noch auf ihr Geld: 15.',
+        'Und dann die Jahreskarten: 50 sind bezahlt, aber noch nicht abgeklettert. Die Halle schuldet diese Leistung, deshalb stehen sie als **Deferred Revenue** auf der Schuldenseite. Das kennst du aus der Einstiegslektion.',
+      ],
+      mono: `Kredit                 260
+Lieferanten             15
+Jahreskarten (Deferred) 50
+──────────────────────────
+Fremdkapital           325`,
+    },
+    {
+      kind: 'concept',
+      eyebrow: 'FALL · BOULDERHALLE ÜBERHANG',
+      heading: 'Warum die Bilanz immer aufgeht',
+      paragraphs: [
+        'Was nicht anderen gehört, gehört den Eigentümern: **Eigenkapital**, 300. Darin steckt das Geld, das sie bei der Gründung eingezahlt haben, plus die Gewinne, die in der Halle geblieben sind.',
+        'Beide Seiten beschreiben dasselbe Geld, einmal wofür es steht, einmal woher es kam. Deshalb gilt immer: **Aktiva = Fremdkapital + Eigenkapital.**',
+      ],
+      mono: `Aktiva            Passiva
+Wände       540   Kredit         260
+Vorräte      15   Lieferanten     15
+Forderung    10   Jahreskarten    50
+Bank         60   Eigenkapital   300
+────────────────────────────────────
+Summe       625   Summe          625`,
     },
     {
       kind: 'minicheck',
-      id: 'k1-l4-liability',
-      prompt: 'Was ist eine Liability?',
-      options: ['Der Bankkredit über 30 €', 'Die Espressomaschine', 'Das Bargeld'],
+      id: 'k1-acc4-deferred',
+      prompt: 'Warum steht eine bezahlte Jahreskarte auf der Schuldenseite der Halle?',
+      options: [
+        'Weil die Halle das Klettern noch schuldet',
+        'Weil die Kundin das Geld zurückfordern kann',
+        'Weil Jahreskarten Verlust bringen',
+        'Weil das Geld noch nicht auf dem Konto ist',
+      ],
       correctIndex: 0,
-      solution: 'Eine Liability ist geliehenes Geld, das du zurückzahlen musst. Der Bankkredit gehört dazu.',
-      marcusCorrect: 'Genau. Ein Kredit muss zurück — das macht ihn zur Schuld.',
-      marcusWrong: 'Eine Liability ist geliehenes Geld, das zurück muss. Maschine und Bargeld gehören dir, der Kredit nicht.',
-    },
-    {
-      kind: 'concept',
-      eyebrow: 'BEISPIEL · DEIN KAFFEELADEN',
-      heading: 'Möglichkeit zwei: eigenes Geld',
-      paragraphs: [
-        'Möglichkeit zwei: Du hast eigenes Geld reingesteckt. Erspartes, das du selbst investiert hast. Das musst du niemandem zurückzahlen — es ist deins.',
+      solution: 'Bezahlt, aber noch nicht geleistet: Die Halle schuldet ein Jahr Klettern. Das ist eine Verbindlichkeit, keine Bankschuld.',
+      optionFeedback: [
+        'Geld ist da, Leistung steht aus. Jeden Monat wird ein Zwölftel davon zu Umsatz, und die Schuld wird kleiner.',
+        'Zurückfordern kann sie es normalerweise nicht. Geschuldet ist die Leistung, nicht das Geld.',
+        'Jahreskarten bringen Umsatz, nur eben verteilt über das Jahr.',
+        'Das Geld ist längst auf dem Konto, die Karte wurde im Voraus bezahlt. Genau deshalb entsteht die Schuld.',
       ],
     },
     {
-      kind: 'concept',
-      eyebrow: 'DER BEGRIFF',
-      heading: 'Dein eigenes Geld: Equity',
-      paragraphs: [
-        'Dein eigenes Geld im Laden heißt **Equity** — Eigenkapital. Der Teil, der wirklich dir gehört, nachdem alle Schulden bezahlt sind.',
+      kind: 'statements',
+      id: 'k1-acc4-new-loan',
+      prompt: 'Die Halle nimmt einen weiteren Kredit über 40 auf, das Geld landet auf dem Konto. Was ändert sich?',
+      unit: 'Tsd. €',
+      rows: [
+        { label: 'Bank', answer: 40 },
+        { label: 'Kredit', answer: 40 },
+        { label: 'Eigenkapital', answer: 0 },
+        { label: 'Bilanzsumme', answer: 40 },
       ],
+      solution:
+        'Links kommt Geld dazu (Bank +40), rechts eine Schuld (Kredit +40). Den Eigentümern gehört dadurch nicht mehr: Eigenkapital 0. Beide Seiten wachsen um 40, die Bilanz geht weiter auf.',
     },
     {
-      kind: 'minicheck',
-      id: 'k1-l4-equity',
-      prompt: 'Was musst du NICHT zurückzahlen?',
-      options: ['Equity', 'Liabilities'],
-      correctIndex: 0,
-      solution: 'Equity ist dein eigenes Geld und bleibt deins. Liabilities sind Schulden und gehen zurück.',
-      marcusCorrect: 'Richtig. Equity ist dein eigenes Geld. Schulden gehen zurück, dein Anteil bleibt.',
-      marcusWrong: 'Schulden (Liabilities) gehen zurück, dein eigenes Geld (Equity) bleibt deins.',
-    },
-    {
-      kind: 'concept',
-      eyebrow: 'DIE GLEICHUNG',
-      heading: 'Warum es immer aufgeht',
-      paragraphs: [
-        'Und jetzt kommt etwas Schönes. Jeder Euro deiner Assets kam aus einer dieser zwei Quellen — geliehen oder eigenes Geld. Es gibt keine dritte. Also gilt immer: **Was du besitzt = was du schuldest + was dir gehört.**',
-        'Assets = Liabilities + Equity. Deshalb heißt es Bilanz — es ist immer im Gleichgewicht.',
+      kind: 'spot-error',
+      id: 'k1-acc4-spot-equity',
+      prompt: 'Ein Kandidat erklärt Eigenkapital. Ein Satz ist falsch. Welcher?',
+      sentences: [
+        'Eigenkapital ist der Teil der Finanzierung, der den Eigentümern gehört.',
+        'Es ist gleich Aktiva minus Fremdkapital.',
+        'Eigenkapital ist das Geld, das die Firma auf dem Bankkonto hat.',
+        'Bleiben Gewinne im Unternehmen, wächst das Eigenkapital.',
       ],
-    },
-    {
-      kind: 'concept',
-      eyebrow: 'BEISPIEL · DEIN KAFFEELADEN',
-      heading: 'Rechne kurz mit',
-      paragraphs: [
-        'Rechne kurz mit: Deine Assets sind Maschine 50 plus Kasse 20, macht 70. Davon sind 30 geliehen (Liabilities). Bleiben 40, die dir gehören (Equity). 30 + 40 = 70.',
-        'Es geht auf. Es geht *immer* auf.',
+      errorIndex: 2,
+      feedback: [
+        'Dieser Satz stimmt.',
+        'Dieser Satz stimmt, das ist die Bilanzgleichung umgestellt.',
+        'Das Bankkonto steht links bei den Aktiva. Eigenkapital ist eine Finanzierungsquelle auf der rechten Seite. Bei der Halle: 300 Eigenkapital, aber nur 60 auf der Bank.',
+        'Dieser Satz stimmt. Einbehaltene Gewinne erhöhen das Eigenkapital.',
       ],
+      solution:
+        'Richtig wäre: „Eigenkapital zeigt, wie viel der Finanzierung den Eigentümern gehört, nicht wie viel Geld auf dem Konto liegt.“',
     },
     {
-      kind: 'minicheck',
-      id: 'k1-l4-equity-calc',
-      prompt: 'Assets 70, Liabilities 30. Wie viel Equity?',
-      options: ['40', '100', '30'],
-      correctIndex: 0,
-      solution: 'Equity = Assets − Liabilities = 70 − 30 = 40.',
-      marcusCorrect: 'Sauber. Was übrig bleibt nach den Schulden, gehört dir.',
-      marcusWrong: 'Was dir gehört, ist Assets minus Schulden: 70 − 30.',
-    },
-    {
-      kind: 'concept',
-      eyebrow: 'DER KERN',
-      heading: 'Immer ausgeglichen',
-      paragraphs: [
-        'Der ganze Kern: **Alles was du besitzt, ist entweder geliehen oder deins. Genau deshalb ist eine Bilanz immer ausgeglichen.**',
-      ],
+      kind: 'recall',
+      id: 'k1-acc4-interview',
+      eyebrow: 'Interview',
+      prompt: 'Dein Interviewer fragt: „Warum ist die Bilanz immer ausgeglichen?“ Antworte laut, in zwei Sätzen.',
+      modelAnswer:
+        'Weil beide Seiten dasselbe Geld beschreiben: links, wofür es eingesetzt ist, rechts, woher es kommt. Jede Buchung verändert deshalb beide Seiten gleich, zum Beispiel ein neuer Kredit über 40: Bank plus 40, Kredit plus 40.',
+      hint: 'Zwei Blickwinkel auf dasselbe Geld, dann ein Beispiel.',
     },
     {
       kind: 'retention',
-      doneLabel: 'Lektion 04 abgeschlossen.',
+      doneLabel: 'Die Bilanz, Teil 2 abgeschlossen.',
       marcus: {
-        subject: 'Re: Bilanz komplett',
-        body: 'Jetzt kennst du beide Seiten der Bilanz: was der Laden besitzt (Assets) und woher das Geld kam (Liabilities und Equity). Und du weißt, warum sie immer aufgeht. Als Nächstes: warum Gewinn nicht dasselbe ist wie Geld.',
+        body: 'Eigenkapital mit dem Kontostand verwechseln: Das passiert im Interview öfter, als man denkt. Du hast jetzt die Zahl, die das widerlegt: 300 gegen 60.',
       },
-      next: { title: 'Warum Gewinn nicht gleich Geld ist', meta: '7 Min · +25 XP' },
+      next: { title: 'Gewinn ist nicht Geld', meta: '7 Min' },
     },
   ],
 };

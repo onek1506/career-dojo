@@ -132,7 +132,7 @@ Net Income               6`,
       marcus: {
         body: 'Von 100 Umsatz bis 6 Net Income, Zeile für Zeile. Wer EBITDA mit Geld auf dem Konto verwechselt, fällt in jedem zweiten Interview auf. Du nicht mehr.',
       },
-      next: { title: 'Was der Laden besitzt', meta: '8 Min' },
+      next: { title: 'Die Bilanz, Teil 1', meta: '8 Min' },
     },
   ],
 };

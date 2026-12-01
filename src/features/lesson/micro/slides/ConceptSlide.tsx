@@ -51,8 +51,18 @@ export default function ConceptSlide({ slide, currentStep, totalSteps, onBack, o
         </div>
 
         {slide.mono && (
-          <pre className="bg-is-bg-secondary border border-is-bg-border rounded-lg p-4 overflow-x-auto font-[family-name:var(--font-is-mono)] text-xs sm:text-sm text-is-text-primary leading-relaxed whitespace-pre">
-            {slide.mono}
+          <pre className="bg-is-bg-secondary border border-is-bg-border rounded-lg p-4 overflow-x-auto font-[family-name:var(--font-is-mono)] text-xs sm:text-sm text-is-text-primary leading-relaxed whitespace-pre w-fit max-w-full">
+            {/* Rule lines (─) render as a real border: the glyph is not in the
+                loaded font subset and the fallback font draws it too wide. */}
+            {slide.mono.split('\n').map((line, i) =>
+              /^─+$/.test(line.trim()) ? (
+                <span key={i} aria-hidden className="block border-t border-is-text-muted my-1" />
+              ) : (
+                <span key={i} className="block">
+                  {line || ' '}
+                </span>
+              ),
+            )}
           </pre>
         )}
 

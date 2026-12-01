@@ -60,8 +60,8 @@ export const LESSON_REGISTRY: LessonEntry[] = [
   },
   {
     id: 'k1-acc-3-balance-sheet',
-    title: 'Was der Laden besitzt',
-    titleDe: 'Was der Laden besitzt',
+    title: 'Die Bilanz, Teil 1',
+    titleDe: 'Die Bilanz, Teil 1',
     route: '/lesson/k1-acc-3-balance-sheet',
     duration: 8,
     xp: 30,
@@ -70,8 +70,8 @@ export const LESSON_REGISTRY: LessonEntry[] = [
   },
   {
     id: 'k1-acc-4-balance-sheet',
-    title: 'Woher das Geld kam',
-    titleDe: 'Woher das Geld kam',
+    title: 'Die Bilanz, Teil 2',
+    titleDe: 'Die Bilanz, Teil 2',
     route: '/lesson/k1-acc-4-balance-sheet',
     duration: 8,
     xp: 35,
