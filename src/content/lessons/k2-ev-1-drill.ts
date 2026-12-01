@@ -17,8 +17,7 @@ export const k2EvDrill: MicroLessonData = {
       title: 'EV und Equity im Drill',
       subtitle: 'Block B · EV & Multiples',
       marcus: {
-        subject: 'Re: Neuer Block, neues Tempo',
-        body: 'Neuer Block, neues Tempo. Nach den drei Statements dreht der Interviewer fast immer auf Bewertung — und Bewertung beginnt fast immer mit derselben Brücke: Enterprise Value gegen Equity Value. Das ist keine Verständnisfrage mehr, das ist Kopfrechnen auf Zeit. Der Interviewer stellt drei, vier Varianten hintereinander und hört, ob du zögerst. Heute läuft genau das: die Brücke hin, die Brücke zurück, bis sie automatisch geht.',
+        body: 'Ein Bieter nennt einen Unternehmenswert, der andere einen Preis für die Anteile. Die Eigentümer fragen dich, welches Angebot besser ist. Ohne die Brücke zwischen Enterprise und Equity Value kannst du das nicht beantworten.',
       },
     },
     {
@@ -35,7 +34,7 @@ export const k2EvDrill: MicroLessonData = {
       eyebrow: 'DIE TIEFE',
       heading: 'Warum plus Debt, warum minus Cash',
       paragraphs: [
-        'Denk es als Übernahme. Equity Value — bei einer börsennotierten Firma die Market Cap — ist der Preis für alle Aktien: das, was den Aktionären gehört. Wer die ganze Firma kauft, übernimmt aber auch ihre Schulden — die muss er bedienen oder ablösen, sie erhöhen den wahren Kaufpreis. Das Cash dagegen bekommt er mit und kann es direkt gegenrechnen — es senkt den wahren Kaufpreis.',
+        'Denk es als Übernahme. Equity Value (bei einer börsennotierten Firma die Market Cap) ist der Preis für alle Aktien: das, was den Aktionären gehört. Wer die ganze Firma kauft, übernimmt aber auch ihre Schulden. Die muss er bedienen oder ablösen, sie erhöhen den wahren Kaufpreis. Das Cash dagegen bekommt er mit und kann es direkt gegenrechnen, es senkt den wahren Kaufpreis.',
         'Also: **EV = Equity Value + Debt − Cash.** Deshalb der Name: Enterprise Value ist der Wert des Betriebs für alle Kapitalgeber zusammen, Eigen- und Fremdkapital. Equity Value ist derselbe Betrieb, aber nur aus Sicht der Aktionäre.',
       ],
     },
@@ -99,6 +98,27 @@ export const k2EvDrill: MicroLessonData = {
       solution: 'Debt +100 und Cash +100 heben sich in der Brücke auf: EV unverändert.',
       marcusCorrect: 'Korrekt. Debt +100, Cash +100 — in der Brücke hebt sich beides auf. Der Betrieb ist keinen Euro mehr wert.',
       marcusWrong: 'Rechne die Brücke: Debt +100 und Cash +100. In EV = Equity + Debt − Cash heben sich die beiden auf. Finanzierung ändert den Betriebswert nicht.',
+    },
+    {
+      kind: 'minicheck',
+      id: 'k2-ev1-case-offers',
+      conceptTag: 'ev-equity',
+      prompt:
+        'Projekt Überhang: Der Fonds bietet 24 Mio. € Enterprise Value. Der Fitnesskonzern bietet 21 Mio. € für die Anteile. Die Kette hat 4 Mio. € Nettoschulden. Welches Angebot ist für die Eigentümer besser?',
+      options: [
+        'Das des Konzerns: 21 gegen 20 Mio. € für die Anteile',
+        'Das des Fonds: 24 ist mehr als 21',
+        'Beide gleich, der Unterschied sind nur die Schulden',
+        'Das lässt sich ohne EBITDA nicht vergleichen',
+      ],
+      correctIndex: 0,
+      solution: 'Fonds: 24 − 4 Nettoschulden = 20 für die Anteile. Konzern: 21 für die Anteile. Der Konzern bietet den Eigentümern 1 Mio. € mehr.',
+      optionFeedback: [
+        'Erst beide Angebote auf dieselbe Ebene bringen: 24 Enterprise Value minus 4 Nettoschulden sind 20 für die Anteile. 21 schlägt 20.',
+        'Äpfel und Birnen: 24 ist ein Enterprise Value, 21 ein Preis für die Anteile. Zieh beim Fonds die Nettoschulden ab: 20.',
+        'Die Schulden sind genau der Unterschied, der zählt: Nach Abzug bleiben beim Fonds 20, beim Konzern sind es 21.',
+        'Für diesen Vergleich reicht die Brücke: Enterprise Value minus Nettoschulden. EBITDA brauchst du dafür nicht.',
+      ],
     },
     {
       kind: 'retention',

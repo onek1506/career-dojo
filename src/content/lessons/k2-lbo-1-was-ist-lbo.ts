@@ -17,8 +17,7 @@ export const k2LboWasIst: MicroLessonData = {
       title: 'Was ein LBO ist',
       subtitle: 'Block E · LBO',
       marcus: {
-        subject: 'Re: Neues Terrain',
-        body: 'Neues Terrain: Private Equity. Die LBO-Frage kommt nicht nur im PE-Interview — sobald M&A oder Leveraged Finance im Gespräch fällt, taucht sie auch im Banking-Call auf. Sie ist die Eintrittskarte: Wer sie sauber beantwortet, klingt, als hätte er verstanden, wovon die Branche lebt. Heute zerlegen wir sie — Struktur, Hebel, und die drei Quellen, aus denen der Return tatsächlich kommt.',
+        body: 'Zweiter Bieter: ein Private-Equity-Fonds. Er will die Kette großteils mit Krediten kaufen und in fünf Jahren weiterverkaufen. Hallen mit vorausbezahlten Mitgliedschaften und stabilem Cash Flow passen dazu fast ideal. Warum, klären wir heute.',
       },
     },
     {
@@ -45,7 +44,7 @@ export const k2LboWasIst: MicroLessonData = {
       eyebrow: 'DIE TIEFE',
       heading: 'Die drei Return-Treiber',
       paragraphs: [
-        'Woher kommt der Return beim Exit? Aus genau drei Quellen — und der Interviewer erwartet alle drei. **Eins, Debt Paydown:** Jeder getilgte Euro Schulden gehört rechnerisch den Eigentümern; bei unverändertem Firmenwert wächst das Eigenkapital still mit. **Zwei, EBITDA-Wachstum:** Das Unternehmen verdient mehr, also ist es beim Verkauf mehr wert. **Drei, Multiple Expansion:** Der nächste Käufer zahlt einen höheren Multiple — der unzuverlässigste der drei, weil er am Markt hängt und nicht an der eigenen Arbeit.',
+        'Woher kommt der Return beim Exit? Aus genau drei Quellen, und der Interviewer erwartet alle drei. **Eins, Debt Paydown:** Jeder getilgte Euro Schulden gehört rechnerisch den Eigentümern; bei unverändertem Firmenwert wächst das Eigenkapital still mit. **Zwei, EBITDA-Wachstum:** Das Unternehmen verdient mehr, also ist es beim Verkauf mehr wert. **Drei, Multiple Expansion:** Der nächste Käufer zahlt einen höheren Multiple — der unzuverlässigste der drei, weil er am Markt hängt und nicht an der eigenen Arbeit.',
         'Dazu zwei Faustwerte, die jeder am Tisch im Kopf hat: **2,0x** auf das Eigenkapital über fünf Jahre entspricht rund **15 % IRR**, **3,0x** rund **25 %**.',
       ],
     },
@@ -55,9 +54,9 @@ export const k2LboWasIst: MicroLessonData = {
       heading: 'Der LBO in drei Sätzen',
       paragraphs: [
         'So sagst du es in rund 30 Sekunden auf — drei Sätze, keine Lehrbuchdefinition:',
-        "**1. Die Struktur:** 'A PE firm buys a company using mostly debt — typically 50 to 70 percent of the purchase price — so the equity check stays small.'",
+        "**1. Die Struktur:** 'A PE firm buys a company using mostly debt, typically 50 to 70 percent of the purchase price, so the equity check stays small.'",
         "**2. Der Motor:** 'The company itself services and repays that debt out of its own cash flows over a holding period of around five years.'",
-        "**3. Der Return:** 'At exit, returns come from three drivers — debt paydown, EBITDA growth and multiple expansion — and they all land on that small equity base, which is why leverage boosts returns.'",
+        "**3. Der Return:** 'At exit, returns come from three drivers (debt paydown, EBITDA growth and multiple expansion), and they all land on that small equity base, which is why leverage boosts returns.'",
         "Struktur, Motor, Treiber. Der dritte Satz beantwortet das 'why' gleich mit — genau die Hälfte, an der die meisten vorbeireden.",
       ],
     },
@@ -112,7 +111,7 @@ export const k2LboWasIst: MicroLessonData = {
       heading: 'Nicht jedes Unternehmen ist ein gutes Target',
       paragraphs: [
         "Die Falle ist der Umkehrschluss: 'Wenn Leverage Returns hebelt, macht Leverage jedes Unternehmen zum guten LBO-Target.' Nein. Der Hebel wirkt in beide Richtungen, und er muss jedes Quartal bedient werden.",
-        'Ein gutes Target braucht deshalb drei Eigenschaften: **stabile, planbare Cashflows** — die Bank will ihre Zinsen auch im schwachen Jahr sehen. **Wenig CapEx-Bedarf** — jeder Euro, der zwingend in Maschinen fließt, fehlt bei der Tilgung. Und daraus folgend: **die Fähigkeit, die Schulden tatsächlich abzutragen.**',
+        'Ein gutes Target braucht deshalb drei Eigenschaften: **stabile, planbare Cashflows**: Die Bank will ihre Zinsen auch im schwachen Jahr sehen. **Wenig CapEx-Bedarf**: Jeder Euro, der zwingend in Maschinen fließt, fehlt bei der Tilgung. Und daraus folgend: **die Fähigkeit, die Schulden tatsächlich abzutragen.**',
         "Ein zyklisches Unternehmen mit Investitionsstau und 70 % Fremdkapital ist kein LBO — das ist eine Insolvenz mit Anlauf. Wer im Interview 'leverage boosts returns' sagt, ohne diese Bedingungen zu nennen, hat die halbe Antwort. Der Interviewer merkt es.",
       ],
     },
@@ -121,7 +120,7 @@ export const k2LboWasIst: MicroLessonData = {
       doneLabel: 'Lektion 12 abgeschlossen.',
       marcus: {
         subject: 'Re: Die Eintrittsfrage sitzt',
-        body: 'Struktur, Motor, drei Treiber, zwei Faustwerte — die LBO-Eintrittsfrage sitzt. In der nächsten Lektion wird gerechnet: Sources & Uses, Tilgung, Exit — die Mechanik hinter den drei Sätzen.',
+        body: 'Struktur, Motor, drei Treiber, zwei Faustwerte: Die LBO-Eintrittsfrage sitzt. In der nächsten Lektion wird gerechnet: Sources & Uses, Tilgung, Exit, also die Mechanik hinter den drei Sätzen.',
       },
       next: { title: 'LBO-Mechanik', meta: '8 Min · +50 XP' },
     },

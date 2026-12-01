@@ -60,7 +60,9 @@ Stilguide (gezielte Eingriffe statt Neufassung) + typografische Apostrophe in de
    **und Modul 02 Bewertung** (4 Lektionen: Wert = Zukunft, Enterprise/Equity Value, Brücke und Multiples,
    drei Methoden). Zahlenwelt in den Kopfkommentaren. Rechenblöcke mit `npm run format:blocks` ausrichten.
    Kein K1-Inhalt nennt mehr den Kaffeeladen. **Modul 03 Fit/Interview** (3 Lektionen) ebenfalls neu. Damit ist
-   **K1 komplett** im neuen Aufbau. Nächster Schritt: K2 als Deal-Story (die Halle als Kette wird verkauft).
+   **K1 komplett** im neuen Aufbau. **K2 als Deal-Story „Projekt Überhang“** (Branch `claude/content-k2-deal-story`):
+   neue Einstiege aller 16 Lektionen (`scripts/k2-deal-hooks.mjs`), fünf Fallaufgaben mit festen Zahlen, K2 frei von
+   Stil-Hinweisen. Offen: K3 (Superday zum selben Deal), restliche K2-Multiple-Choice ohne Fehlerdiagnose.
 1. Nach Freigabe der Muster: Stilguide-Eingriffe modulweise auf alle Lektionen (gezielt, nicht neu schreiben).
 2. Bindung Teil 2: Streak-Freeze, Erinnerungen (braucht SMTP/Domain), Freundes-Challenge.
 3. Analytics (PostHog EU + Einwilligung) und Rechtstexte, sobald Angaben/Keys vorliegen.

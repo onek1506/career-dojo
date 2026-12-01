@@ -18,8 +18,7 @@ export const k2AccBridge: MicroLessonData = {
       title: 'Die erste echte Frage',
       subtitle: 'Block A · Accounting',
       marcus: {
-        subject: 'Re: Quick one',
-        body: "Stell dir den Moment vor: erster Call, zweite Minute, der Analyst schaut kurz von deinem CV hoch und sagt: 'Quick one.' Was dann kommt, ist die meistgestellte Technikfrage überhaupt. Heute nehmen wir sie auseinander — an einem bewusst simplen Beispiel: einem Kaffeeladen mit 100 € Umsatz und einer Espressomaschine für 50 €. Falls du unseren Grundlagen-Pfad kennst: ja, genau der Laden. Falls nicht: mehr musst du über ihn nicht wissen.",
+        body: 'Neues Mandat: Die Überhang-Kette, inzwischen zwölf Hallen, wird verkauft, und du bist als Analyst im Deal-Team. Bevor du Käufern Zahlen erklärst, musst du die Frage beherrschen, mit der fast jeder erste Call beginnt. Genau dort fangen wir an.',
       },
     },
     {

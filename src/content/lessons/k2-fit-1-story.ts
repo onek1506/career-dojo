@@ -18,8 +18,7 @@ export const k2FitStory: MicroLessonData = {
       title: 'Walk me through your CV',
       subtitle: 'Block F · Fit & Mock',
       marcus: {
-        subject: 'Re: Andere Art von Vorbereitung',
-        body: 'Ab jetzt geht es nicht mehr um Zahlen, sondern um dich. Deine Bewerbungen laufen — Zeit für die andere Hälfte des Interviews. Die Eröffnungsfrage in fast jedem Gespräch: dein eigener Lebenslauf, in 90 Sekunden erzählt.',
+        body: 'Das Projekt läuft, aber dein eigenes Interview steht auch noch an. Der erste Satz dort ist fast immer: „Walk me through your CV.“ Heute baust du die 90-Sekunden-Version, die zu dir passt.',
       },
     },
     {
@@ -35,7 +34,7 @@ export const k2FitStory: MicroLessonData = {
       eyebrow: 'DIE TIEFE',
       heading: 'Die 90-Sekunden-Struktur',
       paragraphs: [
-        'Drei Teile: **Erstens, ein Anker-Satz** — wer du bist, in einem Satz, ohne Floskeln. **Zweitens, zwei bis drei Stationen**, chronologisch, jede mit einem konkreten Beleg und einem roten Faden Richtung IB — nicht der komplette CV, sondern eine Auswahl.',
+        'Drei Teile: **Erstens, ein Anker-Satz**: wer du bist, in einem Satz, ohne Floskeln. **Zweitens, zwei bis drei Stationen**, chronologisch, jede mit einem konkreten Beleg und einem roten Faden Richtung IB. Nicht der komplette CV, sondern eine Auswahl.',
         '**Drittens ein Schluss:** warum jetzt, warum dieser Schritt. Regel für alle drei Teile: **jede Behauptung bekommt einen Ein-Satz-Beleg.** "Ich bin analytisch" ohne Beispiel ist eine leere Zeile.',
       ],
     },

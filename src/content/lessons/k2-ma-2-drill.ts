@@ -17,8 +17,7 @@ export const k2MaDrill: MicroLessonData = {
       title: 'Cash, Stock, Debt im Drill',
       subtitle: 'Block D · M&A',
       marcus: {
-        subject: 'Re: Und wie finanzierst du das?',
-        body: "In der letzten Lektion stand am Ende ein Pro-forma-EPS. Im echten Call ist das der Moment, in dem der Interviewer nachlegt: **'And how would you finance it?'** Gleicher Deal, gleiche Zahlen — aber ob die 300 Mio. € aus der Kasse kommen, von der Bank oder aus neuen Aktien, entscheidet darüber, ob dein EPS steigt oder fällt. Heute rechnen wir denselben Deal dreimal durch.",
+        body: 'Der Fitnesskonzern spielt drei Finanzierungen durch: vorhandenes Geld, neue Aktien, neuer Kredit. Für jede will er wissen, was mit seinem Gewinn je Aktie passiert. Heute rechnest du alle drei schnell und sicher.',
       },
     },
     {
@@ -27,7 +26,7 @@ export const k2MaDrill: MicroLessonData = {
       heading: 'Zwei Standard-Formulierungen',
       paragraphs: [
         "Zwei Standard-Formulierungen, gleiche Prüfung: **'Why would a company pay in stock vs. cash?'** und **'Rank the financing options by cost.'** Beides fragt dasselbe ab: ob du die drei Finanzierungswege nicht nur nennen, sondern durchrechnen und ordnen kannst.",
-        'Das Setup kennst du: Acquirer mit 100 Mio. € Net Income und 50 Mio. Aktien — EPS 2,00 €. Das Target bringt 30 Mio. € Net Income, der Kaufpreis liegt bei 300 Mio. €, Steuersatz 30 %. Drei Wege, diese 300 zu bezahlen — und am Ende stehen drei verschiedene EPS.',
+        'Das Setup kennst du: Acquirer mit 100 Mio. € Net Income und 50 Mio. Aktien, also EPS 2,00 €. Das Target bringt 30 Mio. € Net Income, der Kaufpreis liegt bei 300 Mio. €, Steuersatz 30 %. Drei Wege, diese 300 zu bezahlen, und am Ende stehen drei verschiedene EPS.',
       ],
     },
     {
@@ -35,8 +34,8 @@ export const k2MaDrill: MicroLessonData = {
       eyebrow: 'DIE TIEFE',
       heading: 'Debt und eigenes Cash — zwei Wege, gleicher Nenner',
       paragraphs: [
-        'Variante eins, Debt: 300 Mio. € Kredit zu 6 % — 18 Mio. € Zinsen im Jahr, nach Steuern 12,6: 18 × (1 − 0,3). Pro-forma-Net-Income: 100 + 30 − 12,6 = 117,4. Die Aktienzahl bleibt bei 50 Mio. EPS: 117,4 / 50 = **2,35 €** — accretive.',
-        'Variante zwei, eigenes Cash: kein Kredit, aber die 300 verlassen das Konto und verzinsen sich nicht mehr. Bei 2 % Anlagezins entgehen der Firma 6 Mio. € Zinsertrag, nach Steuern 4,2 — im Call heißt das foregone interest. Pro-forma: 100 + 30 − 4,2 = 125,8. EPS: 125,8 / 50 = **2,52 €** — accretive, und stärker als die Debt-Variante: 2 % entgangener Zins sind billiger als 6 % gezahlter.',
+        'Variante eins, Debt: 300 Mio. € Kredit zu 6 %: 18 Mio. € Zinsen im Jahr, nach Steuern 12,6: 18 × (1 − 0,3). Pro-forma-Net-Income: 100 + 30 − 12,6 = 117,4. Die Aktienzahl bleibt bei 50 Mio. EPS: 117,4 / 50 = **2,35 €**, accretive.',
+        'Variante zwei, eigenes Cash: kein Kredit, aber die 300 verlassen das Konto und verzinsen sich nicht mehr. Bei 2 % Anlagezins entgehen der Firma 6 Mio. € Zinsertrag, nach Steuern 4,2. Im Call heißt das foregone interest. Pro-forma: 100 + 30 − 4,2 = 125,8. EPS: 125,8 / 50 = **2,52 €**, accretive und stärker als die Debt-Variante: 2 % entgangener Zins sind billiger als 6 % gezahlter.',
       ],
     },
     {
@@ -44,7 +43,7 @@ export const k2MaDrill: MicroLessonData = {
       eyebrow: 'DIE TIEFE',
       heading: 'All-Stock: der dritte Weg ändert den Nenner',
       paragraphs: [
-        'Variante drei, Aktien: Der Acquirer bezahlt den Kaufpreis mit 20 Mio. neuen Aktien. Keine Zinsen, kein Cash-Abfluss — das kombinierte Net Income bleibt bei vollen 130. Aber jetzt teilen es 70 Mio. Aktien statt 50: 130 / 70 = **1,86 €**. Aus 2,00 € werden 1,86 € — dilutive.',
+        'Variante drei, Aktien: Der Acquirer bezahlt den Kaufpreis mit 20 Mio. neuen Aktien. Keine Zinsen, kein Cash-Abfluss: Das kombinierte Net Income bleibt bei vollen 130. Aber jetzt teilen es 70 Mio. Aktien statt 50: 130 / 70 = **1,86 €**. Aus 2,00 € werden 1,86 €, also dilutive.',
         'Gleiches Target, gleicher Preis, und der Deal kippt trotzdem. Der Preis der Aktienfinanzierung taucht in keiner GuV-Zeile auf: Er steckt im Nenner.',
       ],
     },
@@ -53,7 +52,7 @@ export const k2MaDrill: MicroLessonData = {
       eyebrow: 'DIE TIEFE',
       heading: 'Die Kostenreihenfolge',
       paragraphs: [
-        'Damit steht die Rangfolge, die der Interviewer hören will — im normalen Zinsumfeld: **eigenes Cash < Debt < Stock.** Entgangener Anlagezins ist meist der billigste Posten, Kreditzins liegt darüber, und Aktien sind die teuerste Option — eine "teure Währung", weil jede neue Aktie ein dauerhafter Anteil an allen künftigen Gewinnen ist.',
+        'Damit steht die Rangfolge, die der Interviewer hören will, im normalen Zinsumfeld: **eigenes Cash < Debt < Stock.** Entgangener Anlagezins ist meist der billigste Posten, Kreditzins liegt darüber, und Aktien sind die teuerste Option, eine "teure Währung", weil jede neue Aktie ein dauerhafter Anteil an allen künftigen Gewinnen ist.',
         'Aber die Rangfolge ist nur die halbe Antwort: Cash und Debt erhöhen den Leverage, die billigen Optionen machen die Bilanz also riskanter. Genau deshalb zahlen Firmen trotzdem in Aktien — kein Cash-Abfluss, keine neue Verschuldung, und der Verkäufer trägt das Risiko des Deals mit. Wer beides nennen kann, Kosten und Risiko, beantwortet auch die Warum-Frage.',
       ],
     },
@@ -93,7 +92,7 @@ export const k2MaDrill: MicroLessonData = {
       kind: 'minicheck',
       id: 'k2-l11-stock',
       prompt: 'Gleicher Deal, all-stock mit 20 Mio. neuen Aktien. Pro-forma-EPS — und ist der Deal accretive oder dilutive?',
-      options: ['1,86 € — dilutive', '2,60 € — accretive', '1,86 € — accretive', '2,00 € — neutral'],
+      options: ['1,86 €, dilutive', '2,60 €, accretive', '1,86 €, accretive', '2,00 €, neutral'],
       correctIndex: 0,
       solution: 'NI 130 / 70 Mio. Aktien = 1,86 € < 2,00 € Standalone-EPS → dilutive.',
       marcusCorrect: 'Korrekt. 130 / 70 = 1,86 €, unter den 2,00 € vor dem Deal. Damit sitzen alle drei Rechnungen.',

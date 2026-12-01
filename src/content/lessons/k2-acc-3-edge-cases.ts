@@ -18,8 +18,7 @@ export const k2AccEdgeCases: MicroLessonData = {
       title: 'Die fiesen Varianten',
       subtitle: 'Block A · Accounting',
       marcus: {
-        subject: 'Re: Zweite Runde',
-        body: 'Die Standardfrage kannst du. Interviewer wissen das — deshalb kommt in der zweiten Runde die Variante mit Haken: ein Abschreiber, ein Verkauf mit Gewinn, eine Firma ohne Steuerlast. Gleiche Mechanik, aber an genau drei Stellen anders, und an diesen drei Stellen wird aussortiert.',
+        body: 'In der Due Diligence kommen die ungewöhnlichen Fälle: Wertberichtigungen, verkaufte Anlagen, Sondereffekte. Die Käufer fragen nach, weil sie Gründe suchen, den Preis zu drücken. Du solltest jede dieser Varianten durch alle drei Berichte führen können.',
       },
     },
     {

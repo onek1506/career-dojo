@@ -17,8 +17,7 @@ export const k2ValDcfInterview: MicroLessonData = {
       title: 'Walk me through a DCF',
       subtitle: 'Block C · Valuation',
       marcus: {
-        subject: 'Re: Die Prüfungsfrage des Blocks',
-        body: 'Drei Lektionen lang hast du Bausteine gefertigt: Free Cash Flow, WACC, Terminal Value. Heute fügt eine einzige Frage sie zusammen — die Prüfungsfrage des gesamten Valuation-Blocks. Sie fällt in praktisch jedem Gespräch, und sie ist die eine Frage, von der du heute schon weißt, dass sie kommt. Entsprechend wenig Nachsicht gibt es für eine wacklige Antwort. Die gute Nachricht: Du besitzt bereits jedes Teil. Heute wird nur noch montiert.',
+        body: 'Morgen präsentierst du dem MD die Bewertung der Kette. Er unterbricht nach dem ersten Satz: „Walk me through it.“ Heute übst du die 60-Sekunden-Version, die sitzen muss.',
       },
     },
     {
@@ -36,7 +35,7 @@ export const k2ValDcfInterview: MicroLessonData = {
       heading: 'Schritt 1 und 2: Projektion und Terminal Value',
       paragraphs: [
         'Schritt eins: **Unlevered Free Cash Flows für rund fünf Jahre projizieren.** Unlevered, damit der Cashflow allen Kapitalgebern gehört und zum WACC passt — die Herleitung hast du hinter dir, unser Wert: 50 Mio. €. Fünf Jahre, weil sich weiter kaum seriös planen lässt.',
-        'Schritt zwei: für alles danach ein **Terminal Value** — entweder Gordon Growth mit einer ewigen Wachstumsrate oder ein Exit Multiple. Auch der steht schon: 1.020 Mio. €. Damit ist die gesamte Zukunft der Firma erfasst — fünf explizite Jahre plus der Rest in einer einzigen Zahl.',
+        'Schritt zwei: für alles danach ein **Terminal Value**, entweder Gordon Growth mit einer ewigen Wachstumsrate oder ein Exit Multiple. Auch der steht schon: 1.020 Mio. €. Damit ist die gesamte Zukunft der Firma erfasst: fünf explizite Jahre plus der Rest in einer einzigen Zahl.',
       ],
     },
     {
@@ -128,7 +127,7 @@ export const k2ValDcfInterview: MicroLessonData = {
       paragraphs: [
         "Drei Fallen, alle vermeidbar. **Erstens: beim Enterprise Value stehen bleiben.** Der häufigste Fehler überhaupt — das Gerüst läuft sauber bis Schritt drei, dann Stille, und der Interviewer fragt trocken: **'So what's it worth per share?'** Die Equity-Brücke gehört unaufgefordert in die Antwort.",
         "**Zweitens: Sensitivitäten nicht parat haben.** Wer bei 'WACC goes down?' erst überlegen muss, entwertet das ganze Gerüst davor. WACC runter, Wert rauf; g rauf, TV rauf — beides muss kommen wie ein Reflex.",
-        "**Drittens die Nachfrage, die fast sicher kommt: 'What are the weaknesses of a DCF?'** Kein Vortrag nötig, ein Satz reicht: **'It's very sensitive to its assumptions — growth rate, WACC, the projections themselves — and the terminal value usually drives most of the result.'** Wer die Schwächen der eigenen Methode benennen kann, klingt, als hätte er sie schon benutzt. Genau diesen Eindruck willst du hinterlassen.",
+        "**Drittens die Nachfrage, die fast sicher kommt: 'What are the weaknesses of a DCF?'** Kein Vortrag nötig, ein Satz reicht: **'It's very sensitive to its assumptions (growth rate, WACC, the projections themselves), and the terminal value usually drives most of the result.'** Wer die Schwächen der eigenen Methode benennen kann, klingt, als hätte er sie schon benutzt. Genau diesen Eindruck willst du hinterlassen.",
       ],
     },
     {

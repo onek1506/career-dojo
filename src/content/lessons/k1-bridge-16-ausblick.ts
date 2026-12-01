@@ -35,7 +35,7 @@ export const k1Bridge16: MicroLessonData = {
       eyebrow: 'DER ZWEITE PFAD',
       heading: 'Wann das Interview-Training dran ist',
       paragraphs: [
-        'Deshalb gibt es hier einen zweiten Pfad: das Interview-Training. Dort wird nicht mehr erklärt, sondern gefragt — so wie ein Analyst im Call fragt.',
+        'Deshalb gibt es einen zweiten Pfad: das Interview-Training. Dort wird nicht mehr erklärt, sondern gefragt, so wie ein Analyst im Call fragt. Der Rahmen: Die Boulderhalle ist inzwischen eine Kette mit zwölf Hallen und wird verkauft, und du arbeitest im Deal-Team.',
         'Der richtige Zeitpunkt dafür ist nicht heute, nur weil du hier fertig bist. Der richtige Zeitpunkt ist, wenn du anfängst, dich zu bewerben. Wenn ein Call näher rückt. Dann komm zurück und starte dort.',
       ],
     },

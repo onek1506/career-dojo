@@ -18,8 +18,7 @@ export const k2ValDcfMechanik: MicroLessonData = {
       title: 'DCF: der Maschinenraum',
       subtitle: 'Block C · Valuation',
       marcus: {
-        subject: 'Re: Respekt vor dem DCF',
-        body: 'Vor dem DCF haben die meisten mehr Respekt als nötig. Bevor wir WACC und Terminal Value anfassen, klären wir erstmal, was überhaupt reindiskontiert wird: der Free Cash Flow. Ohne den ist jede Formel Deko.',
+        body: 'Die Eigentümer wollen wissen, was die Kette aus eigener Kraft wert ist, unabhängig von der Laune des Marktes. Dafür baust du einen DCF. Heute geht es um sein Herzstück: den Free Cash Flow.',
       },
     },
     {
@@ -84,7 +83,7 @@ export const k2ValDcfMechanik: MicroLessonData = {
       eyebrow: 'DIE FALLE',
       heading: 'Zinsen abziehen oder D&A vergessen',
       paragraphs: [
-        'Zwei Fehler disqualifizieren hier sofort: Zinsen mit reinrechnen — das ist levered FCF, passt nicht zum WACC, verzerrt den ganzen DCF. Oder D&A vergessen zurückzuaddieren — dann wird ein Buchhaltungseffekt fälschlich wie ein echter Geldabfluss behandelt.',
+        'Zwei Fehler disqualifizieren hier sofort: Zinsen mit reinrechnen: Das ist levered FCF, passt nicht zum WACC, verzerrt den ganzen DCF. Oder D&A vergessen zurückzuaddieren: Dann wird ein Buchhaltungseffekt fälschlich wie ein echter Geldabfluss behandelt.',
         'Merk dir die Grenze: Alles, was mit der Finanzierung zu tun hat, bleibt draußen. Der unlevered FCF gehört dem Geschäft, nicht dem, wer es bezahlt hat.',
       ],
     },

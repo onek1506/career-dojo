@@ -347,14 +347,18 @@ abgeschlossener erster Lektion, Wiederkehr an Tag 2 und Tag 7.
   Orange-Regel in allen Komponenten; Stilprüfung `src/lib/content/style.ts` (Emoji = Fehler, Gedankenstriche,
   verbotene Floskeln, „nicht … sondern" = Hinweise; Details mit `npm run check:content -- --style`);
   Glossar um sechs K1-Grundbegriffe ergänzt.
-- **Stand Stil:** 18 von 50 Lektionen mit Stil-Hinweisen (vorher 27), keine mehr in K1. Abbau in Etappe 6 modulweise.
+- **Stand Stil:** 6 von 50 Lektionen mit Stil-Hinweisen (vorher 27), alle in K3. Abbau in Etappe 6 modulweise.
 - **Etappe 6, Modul 01 erledigt:** alle acht Accounting-Lektionen auf Boulderhalle, neuer Aufbau, neue Formate.
   Zahlenwelt: GuV März (Umsatz 100, EBITDA 15, EBIT 10, Net Income 6), Bilanz 31. März (625), Kapitalflussrechnung
   (11 / −8 / −2), Working Capital −40.
 - **Etappe 6, Modul 02 erledigt:** Bewertung auf Boulderhalle. EBITDA 180 im Jahr, 7x → Enterprise Value 1.260,
   Nettoschulden 200, Equity Value 1.060, KGV rund 14,7x; Comps 6,5x → 1.170.
 - **Etappe 6, Modul 03 Fit erledigt:** Warum IB, Warum diese Bank/warum du, Spring Week. Formate: Antwort bauen,
-  schwachen Satz finden, laut antworten. **K1 ist damit komplett umgestellt.** Offen: K2/K3 als Deal-Story.
+  schwachen Satz finden, laut antworten. **K1 ist damit komplett umgestellt.**
+- **Etappe 6, K2 Deal-Story:** „Projekt Überhang“: Die Kette (12 Hallen) wird verkauft, der Lernende ist Analyst im
+  Deal-Team. Zahlen (Mio. €): Umsatz 15, EBITDA 3, Nettoschulden 4; Comps 8x → EV 24, Equity 20. Bieter: Fitnesskonzern
+  (21 für die Anteile, zahlt in Aktien, eigenes KGV 25x vs. 17,5x) und PE-Fonds (24 EV, 60 % Kredite, Ausstieg 8x auf
+  4 EBITDA → 2,5-fach). Fallaufgaben in ev-1, ev-2, val-3, ma-1, lbo-2. Offen: K3 als Superday zum selben Deal.
 - **Etappe 4 erledigt:** `docs/user-test-guide.md` (Durchführung durch den Nutzer).
 - **Etappe 5 erledigt** (Branch `claude/feat-task-formats`): neue Formate `order` (auch „Antwort bauen" über
   `distractors`), `spot-error`, `estimate`, `statements` mit gemeinsamer Bedienung (`slides/task-ui.tsx`),

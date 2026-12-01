@@ -18,8 +18,7 @@ export const k2MaAccretionDilution: MicroLessonData = {
       title: 'Accretion / Dilution',
       subtitle: 'Block D · M&A',
       marcus: {
-        subject: 'Re: Neues Terrain: M&A',
-        body: 'Valuation kannst du. Neues Terrain: M&A. Die erste Frage, die dort fast immer kommt, dreht sich um eine einzige Kennzahl — EPS, Gewinn je Aktie — und ob ein Zukauf sie hebt oder senkt. Heute baust du dir die Logik dahinter selbst auf.',
+        body: 'Ein großer Fitnesskonzern bietet für die Kette, teils in bar, teils in eigenen Aktien. Sein Vorstand fragt: Steigt durch den Kauf unser Gewinn je Aktie, oder sinkt er? Das ist die Frage nach Accretion und Dilution.',
       },
     },
     {
@@ -87,8 +86,28 @@ export const k2MaAccretionDilution: MicroLessonData = {
       eyebrow: 'DIE FALLE',
       heading: 'Die P/E-Faustregel gilt nicht immer',
       paragraphs: [
-        "Verbreitete Faustregel: 'Acquirer mit höherem P/E kauft Target mit niedrigerem P/E — automatisch accretive.' Das stimmt, **aber nur bei All-Stock-Deals.** Sobald Cash oder Debt im Spiel sind, zählt die Faustregel nicht mehr — dann entscheiden die Finanzierungskosten, nicht die P/E-Differenz.",
+        "Verbreitete Faustregel: 'Acquirer mit höherem P/E kauft Target mit niedrigerem P/E: automatisch accretive.' Das stimmt, **aber nur bei All-Stock-Deals.** Sobald Cash oder Debt im Spiel sind, zählt die Faustregel nicht mehr. Dann entscheiden die Finanzierungskosten, nicht die P/E-Differenz.",
         'Wer die Regel unabhängig vom Finanzierungsweg anwendet, hat den eigentlichen Mechanismus nicht verstanden. Der Interviewer merkt genau das.',
+      ],
+    },
+    {
+      kind: 'minicheck',
+      id: 'k2-ma1-case-stock',
+      prompt:
+        'Projekt Überhang: Der Fitnesskonzern zahlt 21 Mio. € in eigenen Aktien. Die Kette verdient 1,2 Mio. € Net Income, der Kaufpreis entspricht also einem KGV von 17,5x. Der Konzern selbst hat ein KGV von 25x. Steigt sein Gewinn je Aktie?',
+      options: [
+        'Ja, der Deal ist accretive',
+        'Nein, der Deal ist dilutive',
+        'Unverändert, weil in Aktien bezahlt wird',
+        'Das hängt nur vom Umsatz der Kette ab',
+      ],
+      correctIndex: 0,
+      solution: 'Bei einem Aktiendeal gilt: Ist das eigene KGV höher als das KGV, zu dem man kauft, steigt der Gewinn je Aktie. 25x gegen 17,5x: accretive.',
+      optionFeedback: [
+        'Der Konzern bezahlt mit teuren eigenen Aktien (25x) für günstigeren Gewinn (17,5x). Pro neuer Aktie kommt mehr Gewinn dazu, als sie im Konzern verdient.',
+        'Dilutive wäre es, wenn der Konzern teurer kauft, als seine eigenen Aktien bewertet sind. Hier ist es umgekehrt.',
+        'Neue Aktien verändern die Rechnung: mehr Aktien, aber auch mehr Gewinn. Entscheidend ist, welches stärker wächst.',
+        'Für den Gewinn je Aktie zählt der Gewinn der Kette und der Preis, nicht der Umsatz.',
       ],
     },
     {
@@ -96,7 +115,7 @@ export const k2MaAccretionDilution: MicroLessonData = {
       doneLabel: 'Lektion 10 abgeschlossen.',
       marcus: {
         subject: 'Re: Zwei Szenarien, eine Logik',
-        body: 'Zwei Finanzierungswege, zwei EPS, eine Logik dahinter. Als Nächstes drillen wir alle drei Wege — Cash, Stock, Debt — gegeneinander, so wie es im Call als Nachfrage kommt.',
+        body: 'Zwei Finanzierungswege, zwei EPS, eine Logik dahinter. Als Nächstes drillen wir alle drei Wege (Cash, Stock, Debt) gegeneinander, so wie es im Call als Nachfrage kommt.',
       },
       next: { title: 'Cash, Stock, Debt im Drill', meta: '7 Min · +40 XP' },
     },

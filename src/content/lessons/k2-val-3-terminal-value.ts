@@ -18,8 +18,7 @@ export const k2ValTerminalValue: MicroLessonData = {
       title: 'Terminal Value',
       subtitle: 'Block C · Valuation',
       marcus: {
-        subject: 'Re: Der größte Wertblock',
-        body: 'FCF 50, WACC 7,4 % — beide Bausteine stehen. Aber ein DCF projiziert nur fünf Jahre, und ein Unternehmen lebt länger. Was danach kommt, steckt in einer einzigen Zahl: dem Terminal Value. Meistens ist er der größte Teil des gesamten Werts.',
+        body: 'Der größte Teil des DCF-Werts steckt in den Jahren nach deiner Prognose, bei der Kette deutlich mehr als die Hälfte. Wer den Terminal Value nicht sicher erklären kann, kann den DCF nicht verteidigen.',
       },
     },
     {
@@ -46,7 +45,7 @@ export const k2ValTerminalValue: MicroLessonData = {
       heading: 'Beide Methoden in zwei Sätzen',
       paragraphs: [
         "**'With Gordon growth, I take the final year's free cash flow, grow it one more year, and divide by WACC minus the growth rate.'**",
-        "**'With an exit multiple, I apply a market multiple — like EV/EBITDA — to the final year's metric, based on what similar companies trade at.'**",
+        "**'With an exit multiple, I apply a market multiple, like EV/EBITDA, to the final year's metric, based on what similar companies trade at.'**",
         'Zwei Sätze, zwei Methoden — genau das erwartet die Frage.',
       ],
     },
@@ -92,6 +91,21 @@ export const k2ValTerminalValue: MicroLessonData = {
       paragraphs: [
         'Die häufigste Katastrophe: g wird gleich oder größer als der WACC gesetzt — die Formel explodiert oder liefert eine negative Zahl. Sofortiger Fail, weil es zeigt, dass die Formel nur auswendig gelernt, nicht verstanden ist.',
         'Der zweite Fehler: den Terminal Value am Ende vergessen zu diskontieren. Er steht in Jahr fünf, nicht heute — wer ihn ungebremst zum Barwert der ersten fünf Jahre addiert, überschätzt den Firmenwert massiv.',
+      ],
+    },
+    {
+      kind: 'number',
+      id: 'k2-val3-case-tv-share',
+      prompt:
+        'Projekt Überhang: Die Barwerte der fünf Prognosejahre ergeben zusammen 9 Mio. €, der Barwert des Terminal Value 16 Mio. €. Wie viel Prozent des Enterprise Value stecken im Terminal Value?',
+      answer: 64,
+      tolerance: 0.5,
+      unit: '%',
+      solution: 'Enterprise Value: 9 + 16 = 25. Anteil des Terminal Value: 16 ÷ 25 = 64 %. Deshalb wird er im Interview so oft hinterfragt.',
+      hints: [
+        { value: 16, text: '16 ist der Betrag in Mio. €. Gefragt ist der Anteil am Gesamtwert: 16 ÷ (9 + 16).' },
+        { value: 36, text: '36 % ist der Anteil der Prognosejahre. Gefragt ist der Terminal Value.' },
+        { value: 177.8, text: '16 ÷ 9 vergleicht die beiden Teile miteinander. Gefragt ist der Anteil am Ganzen: 16 ÷ 25.' },
       ],
     },
     {

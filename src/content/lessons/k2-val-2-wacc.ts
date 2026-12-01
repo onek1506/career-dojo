@@ -18,8 +18,7 @@ export const k2ValWacc: MicroLessonData = {
       title: 'WACC',
       subtitle: 'Block C · Valuation',
       marcus: {
-        subject: 'Re: Die Zahl, die K1 offenließ',
-        body: 'Der Free Cash Flow steht bei 50. Jetzt der Diskontsatz dafür — die Zahl, die im Grundlagen-Pfad bewusst offenblieb, weil sie ohne Kapitalstruktur nicht funktioniert: der WACC. Heute bauen wir ihn aus zwei Teilen zusammen.',
+        body: 'Der DCF braucht einen Zinssatz zum Abzinsen. Die Kette ist teils mit Krediten, teils mit Eigenkapital finanziert, also brauchst du einen Mischsatz. Und jeder Bieter wird deinen WACC hinterfragen.',
       },
     },
     {

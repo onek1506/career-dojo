@@ -18,8 +18,7 @@ export const k2AccDrill: MicroLessonData = {
       title: 'Verknüpfungsfragen im Drill',
       subtitle: 'Block A · Accounting',
       marcus: {
-        subject: 'Re: Neue Kulisse',
-        body: 'Neue Kulisse: ein Softwareanbieter, rund 200 Mio. € Umsatz. Die Depreciation-Frage aus Lektion 1 ist das Aufwärmen — danach kommen die Verknüpfungsfragen: Lagerbestand, Vorauszahlungen, offene Rechnungen. Alles dieselbe Disziplin: drei Berichte, eine Bewegung, saubere Vorzeichen.',
+        body: 'Erster Call mit einem Bieter. Er will wissen, wie Jahreskarten, offene Rechnungen und Lagerbestände der Kette auf Gewinn und Cash wirken. Wer bei Working Capital über Vorzeichen stolpert, verliert im Call sofort Glaubwürdigkeit. Heute drillen wir genau das.',
       },
     },
     {
@@ -36,7 +35,7 @@ export const k2AccDrill: MicroLessonData = {
       heading: 'Die Working-Capital-Regel',
       paragraphs: [
         'Die Regel: **Steigt ein operatives Asset, fließt Cash ab. Steigt eine operative Verbindlichkeit, fließt Cash zu.** Warum: Ein wachsendes Lager bindet Geld, eine Vorauszahlung deines Kunden bringt Geld, bevor du lieferst.',
-        "Für Inventory +10 in bar heißt das: GuV — nichts, verkauft ist noch nichts. Cash Flow — operativ minus 10. Bilanz — Inventory +10, Cash −10, Aktivseite netto null, nichts weiter passiert. Unspektakulär, und genau deshalb ein beliebter Einstieg: Wer hier 'Revenue' erwähnt, ist raus.",
+        "Für Inventory +10 in bar heißt das: GuV: nichts, verkauft ist noch nichts. Cash Flow: operativ minus 10. Bilanz: Inventory +10, Cash −10, Aktivseite netto null, nichts weiter passiert. Unspektakulär, und genau deshalb ein beliebter Einstieg: Wer hier 'Revenue' erwähnt, ist raus.",
       ],
     },
     {

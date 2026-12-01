@@ -19,8 +19,7 @@ export const k2MockMixed: MicroLessonData = {
       title: 'Der Mixed Mock',
       subtitle: 'Block F · Fit & Mock',
       marcus: {
-        subject: 'Re: Keine Vorwarnung',
-        body: '30 Minuten, ein Analyst, keine Vorwarnung, in welcher Reihenfolge die Themen kommen — genau das simulieren wir. Sechs Fragen, quer durch alles, was du in diesem Pfad gebaut hast. Kein neuer Stoff, nur Tempo.',
+        body: 'Generalprobe: Der MD ruft an, zehn Minuten, gemischte Fragen quer durch alles, was du im Projekt Überhang gebraucht hast. Kein Hinweis, welches Thema als Nächstes kommt. Genau so fühlt sich ein echtes Interview an.',
       },
     },
     {
@@ -51,7 +50,7 @@ export const k2MockMixed: MicroLessonData = {
       correctIndex: 0,
       solution: 'EBITDA steht vor Zinsen, gehört allen Kapitalgebern — EV-Ebene.',
       marcusCorrect: 'Korrekt. Vor Zinsen, allen Kapitalgebern zugehörig — EBITDA passt zu EV.',
-      marcusWrong: 'Alles vor Zinsen — Revenue, EBITDA, EBIT — gehört zur EV-Ebene. Net Income, EPS und Dividenden stehen nach Zinsen und gehören zur Equity-Ebene.',
+      marcusWrong: 'Alles vor Zinsen (Revenue, EBITDA, EBIT) gehört zur EV-Ebene. Net Income, EPS und Dividenden stehen nach Zinsen und gehören zur Equity-Ebene.',
     },
     {
       kind: 'minicheck',

@@ -18,8 +18,7 @@ export const k2FitWhyTough: MicroLessonData = {
       title: 'Why IB und die unangenehmen Fragen',
       subtitle: 'Block F · Fit & Mock',
       marcus: {
-        subject: 'Re: Die Struktur nutzt sich ab',
-        body: 'Deine CV-Antwort steht. Jetzt drei enge Verwandte: Why IB, Why diese Bank, und die Nachfragen, die niemand mag. Alle drei folgen demselben Prinzip — nur die Übung fehlt.',
+        body: 'Im Superday kommen nach der Technik die unangenehmen Fragen: Schwächen, Fehler, warum nicht Consulting. Hier entscheidet sich oft, wer weiterkommt. Heute bereitest du Antworten vor, die ehrlich sind und trotzdem überzeugen.',
       },
     },
     {
@@ -104,7 +103,7 @@ export const k2FitWhyTough: MicroLessonData = {
       eyebrow: 'DIE FALLE',
       heading: 'Defensiv werden oder lügen',
       paragraphs: [
-        'Beide Fehler sind sofort erkennbar: **Defensiv werden** — lange rechtfertigen, ausweichen, das Thema wechseln. Und **lügen** — behaupten, es gäbe keine anderen Prozesse, oder eine Note schönreden.',
+        'Beide Fehler sind sofort erkennbar: **Defensiv werden**: lange rechtfertigen, ausweichen, das Thema wechseln. Und **lügen**: behaupten, es gäbe keine anderen Prozesse, oder eine Note schönreden.',
         "Wer bei der Notenfrage 60 Sekunden lang Gründe aufzählt, hat schon verloren — nicht wegen der Note, sondern wegen der Reaktion. Die Regel bleibt für alle vier Fragen dieselbe: kurz, ehrlich, zurück zur eigenen Substanz.",
       ],
     },

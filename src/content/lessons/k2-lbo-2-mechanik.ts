@@ -18,8 +18,7 @@ export const k2LboMechanik: MicroLessonData = {
       title: 'LBO-Mechanik',
       subtitle: 'Block E · LBO',
       marcus: {
-        subject: 'Re: Von den drei Sätzen zur Rechnung',
-        body: 'Struktur, Motor, drei Treiber — die Eintrittsfrage sitzt. Jetzt die Rechnung dahinter: ein kompletter Paper-LBO auf Papier, wie er in fast jedem PE- oder Leveraged-Finance-Interview verlangt wird.',
+        body: 'Der Fonds schickt sein Modell, und du sollst prüfen, ob die Rendite plausibel ist: Einstieg, Schuldenabbau, Ausstieg. Heute geht es um die Mechanik dahinter und um Zahlen, die du im Kopf überschlagen kannst.',
       },
     },
     {
@@ -100,6 +99,21 @@ export const k2LboMechanik: MicroLessonData = {
         'Der häufigste Paper-LBO-Fehler: beim Exit die **Restschuld vergessen abzuziehen** und den vollen Exit-EV von 700 als Equity-Return ausgeben. Das wäre ein 3,5x statt 3,0x — falsch, weil die Bank ihre 100 zuerst zurückbekommt, nicht die Eigenkapitalgeber.',
         'Merk dir die Reihenfolge: Exit-EV gehört allen Kapitalgebern. Erst die Restschuld abziehen, dann bleibt das, was den Eigentümern gehört.',
       ],
+    },
+    {
+      kind: 'statements',
+      id: 'k2-lbo2-case-returns',
+      prompt:
+        'Projekt Überhang, Fonds-Modell: Kauf für 24 Mio. €, davon 60 % mit Krediten. Nach fünf Jahren macht die Kette 4 Mio. € EBITDA und wird zum 8-Fachen verkauft. Die Schulden sind bis dahin auf 8 Mio. € gesunken.',
+      unit: 'Mio. €',
+      rows: [
+        { label: 'Eigenkapital beim Einstieg', answer: 9.6 },
+        { label: 'Enterprise Value beim Ausstieg', answer: 32 },
+        { label: 'Eigenkapital beim Ausstieg', answer: 24 },
+      ],
+      tolerance: 0.05,
+      solution:
+        'Einstieg: 40 % von 24 = 9,6 Eigenkapital. Ausstieg: 8 × 4 = 32, minus 8 Schulden = 24. Aus 9,6 werden 24, das 2,5-Fache in fünf Jahren.',
     },
     {
       kind: 'retention',
