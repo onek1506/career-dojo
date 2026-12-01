@@ -16,8 +16,6 @@ export interface UserState {
   lastActiveDate: string | null;
   interviewDate: string | null;
   completedLessons: string[];
-  totalXp: number;
-  currentLevel: number;
 }
 
 interface RawProgress {
@@ -41,29 +39,13 @@ function readProgress(): RawProgress {
 export function getUserState(): UserState {
   const profile = getProfile();
   const progress = readProgress();
-  const totalXp = progress.xp ?? 0;
   return {
     skillProfile: profile.skillProfile,
     streakDays: progress.streak ?? 0,
     lastActiveDate: progress.lastActiveDate ?? null,
     interviewDate: profile.interviewDate ?? null,
     completedLessons: progress.completedLessons ?? [],
-    totalXp,
-    currentLevel: calculateLevel(totalXp),
   };
-}
-
-export function calculateLevel(xp: number): number {
-  if (xp < 200) return 1;
-  if (xp < 500) return 2;
-  if (xp < 1000) return 3;
-  if (xp < 2000) return 4;
-  return 5;
-}
-
-export function getNextLevelXp(currentLevel: number): number {
-  const thresholds = [200, 500, 1000, 2000, Infinity];
-  return thresholds[currentLevel - 1] ?? Infinity;
 }
 
 export function getDaysUntilInterview(interviewDate: string | null): number | null {

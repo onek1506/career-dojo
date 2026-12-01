@@ -11,6 +11,7 @@ import {
   TaskPrompt,
   TaskResultLine,
   TaskSolution,
+  ScrollAnchor,
   mono,
   sans,
   useTaskAttempts,
@@ -126,6 +127,7 @@ export default function StatementsSlide({ slide, currentStep, totalSteps, onBack
           </TaskFeedback>
         )}
         {resolved && <TaskSolution text={slide.solution} />}
+        <ScrollAnchor trigger={state} />
       </div>
     </LessonLayout>
   );

@@ -13,6 +13,7 @@ import {
 import { shuffle } from '@/lib/utils/shuffle';
 import { calculateQuizXp } from '../xp';
 import { rich } from '../rich';
+import { ScrollAnchor } from './task-ui';
 import type { MiniCheckContent, MiniCheckSlide as MiniCheckSlideData, QuizResult } from '../types';
 
 interface Props {
@@ -161,7 +162,7 @@ export default function MiniCheckSlide({
           {content.prompt}
         </h2>
 
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2 max-sm:mt-auto">
           {options.map((opt, pos) => {
             const letter = LETTERS[pos];
             const isSelected = selected === pos;
@@ -255,6 +256,7 @@ export default function MiniCheckSlide({
             </motion.div>
           )}
         </AnimatePresence>
+        <ScrollAnchor trigger={state} />
       </div>
     </LessonLayout>
   );

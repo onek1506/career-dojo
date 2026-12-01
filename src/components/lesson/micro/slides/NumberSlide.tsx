@@ -6,6 +6,7 @@ import MarcusNote from '../../MarcusNote';
 import { playClickSound, playCorrectSound, playWrongSound } from '@/lib/sounds';
 import { calculateQuizXp } from '../xp';
 import { rich } from '../rich';
+import { ScrollAnchor } from './task-ui';
 import { parseGermanNumber } from '@/lib/lesson/parse-number';
 import type { NumberSlide as NumberSlideData, QuizResult } from '../types';
 
@@ -148,6 +149,7 @@ export default function NumberSlide({
         )}
 
         {state === 'correct' && slide.marcusCorrect && <MarcusNote tone="gentle" body={rich(slide.marcusCorrect)} />}
+        <ScrollAnchor trigger={state} />
       </div>
     </LessonLayout>
   );

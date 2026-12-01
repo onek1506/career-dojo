@@ -10,6 +10,7 @@ import {
   TaskPrompt,
   TaskResultLine,
   TaskSolution,
+  ScrollAnchor,
   mono,
   useTaskAttempts,
 } from './task-ui';
@@ -97,6 +98,7 @@ export default function EstimateSlide({ slide, currentStep, totalSteps, onBack, 
           </TaskFeedback>
         )}
         {resolved && <TaskSolution text={slide.solution} />}
+        <ScrollAnchor trigger={state} />
       </div>
     </LessonLayout>
   );

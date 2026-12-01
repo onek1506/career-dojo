@@ -12,6 +12,7 @@ import {
   TaskPrompt,
   TaskResultLine,
   TaskSolution,
+  ScrollAnchor,
   mono,
   sans,
   useTaskAttempts,
@@ -90,6 +91,7 @@ export default function SpotErrorSlide({ slide, currentStep, totalSteps, onBack,
           <TaskFeedback>{rich(slide.feedback[slide.errorIndex])}</TaskFeedback>
         )}
         {resolved && <TaskSolution text={slide.solution} />}
+        <ScrollAnchor trigger={state} />
       </div>
     </LessonLayout>
   );

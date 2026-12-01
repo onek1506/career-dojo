@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { playCorrectSound, playWrongSound } from '@/lib/sounds';
 import { calculateQuizXp } from '../xp';
 import { rich } from '../rich';
@@ -95,6 +95,23 @@ export function TaskSolution({ text }: { text: string }) {
       <p className={`${mono} text-xs sm:text-sm text-is-text-secondary leading-relaxed`}>{rich(text)}</p>
     </div>
   );
+}
+
+/**
+ * Placed after the feedback: when `trigger` changes (an answer was checked),
+ * scrolls so the feedback is visible instead of hiding below the fold.
+ */
+export function ScrollAnchor({ trigger }: { trigger: string | boolean }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    ref.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }, [trigger]);
+  return <span ref={ref} aria-hidden className="block h-px" />;
 }
 
 export function TaskResultLine({ state, firstTry }: { state: TaskState; firstTry: boolean }) {

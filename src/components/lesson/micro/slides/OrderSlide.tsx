@@ -12,6 +12,7 @@ import {
   TaskPrompt,
   TaskResultLine,
   TaskSolution,
+  ScrollAnchor,
   mono,
   sans,
   useTaskAttempts,
@@ -125,6 +126,7 @@ export default function OrderSlide({ slide, currentStep, totalSteps, onBack, onN
           </TaskFeedback>
         )}
         {resolved && <TaskSolution text={slide.solution} />}
+        <ScrollAnchor trigger={state} />
       </div>
     </LessonLayout>
   );

@@ -43,7 +43,7 @@ export default function ConceptSlide({ slide, currentStep, totalSteps, onBack, o
           {slide.paragraphs.map((p, i) => (
             <p
               key={i}
-              className="font-[family-name:var(--font-is-sans)] text-base text-is-text-secondary leading-relaxed"
+              className="font-[family-name:var(--font-is-sans)] text-[17px] text-is-text-secondary leading-[1.6] max-w-[65ch]"
             >
               {rich(p)}
             </p>

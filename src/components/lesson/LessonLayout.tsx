@@ -93,7 +93,9 @@ export default function LessonLayout({ currentStep, totalSteps, onBack, footer, 
 
       <div className="flex-1 flex overflow-hidden relative">
         <main className="flex-1 overflow-y-auto">
-          <div className="max-w-2xl mx-auto px-4 sm:px-6 py-6 sm:py-8 lg:py-12">{children}</div>
+          <div className="min-h-full max-w-2xl mx-auto px-4 sm:px-6 py-6 sm:py-8 lg:py-12 flex flex-col [&>*]:flex-1">
+            {children}
+          </div>
         </main>
 
         {guide && guideOpen && (

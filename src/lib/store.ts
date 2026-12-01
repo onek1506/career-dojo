@@ -1,18 +1,6 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
-// IMPORTANT: import level helpers from content-core, NOT from @/data/content.
-// The latter pulls ~500 KB of track data (IB + Consulting + PE + VC) into
-// every chunk that imports useStore — and useStore is used on every page.
-import { getLevelForXp } from '@/data/content-core';
-import {
-  ReviewCard,
-  sm2,
-  createReviewCard,
-  upsertCard,
-  type Quality,
-  QUALITY_GOOD,
-} from './spaced-repetition';
 import { useAuth } from './supabase/AuthProvider';
 import {
   pushProfile,
@@ -45,9 +33,6 @@ xp: number;
   totalCorrectAnswers: number;
   aiTutorMessages: number;
   soundEnabled: boolean;
-  reviewCards: ReviewCard[];
-  wrongAnswersToday: string[]; // questionIds the user got wrong today
-  lastReviewDate: string; // YYYY-MM-DD of last review session
   // ===== Theme =====
   theme: 'dark' | 'light';
   // YYYY-MM-DD of the last completed daily session (Langzeit-Layer Etappe 2).
@@ -75,9 +60,6 @@ xp: 0,
   totalCorrectAnswers: 0,
   aiTutorMessages: 0,
   soundEnabled: true,
-  reviewCards: [],
-  wrongAnswersToday: [],
-  lastReviewDate: '',
   theme: 'dark',
   lastSessionCompletedDate: '',
 };
@@ -262,64 +244,6 @@ export function useStore() {
     });
   }, []);
 
-  /**
-   * Record a graded answer for spaced-repetition scheduling.
-   * Accepts either a boolean (correct/wrong from lesson quiz) or
-   * a Quality rating 0-5 (from Anki-style review).
-   * Upserts the ReviewCard for this questionId.
-   */
-  const recordAnswer = useCallback(
-    (questionId: string, lessonId: string, grade: boolean | Quality) => {
-      setProgress(prev => {
-        const today = getToday();
-        const existing = prev.reviewCards.find(c => c.questionId === questionId);
-
-        let updatedCard: ReviewCard;
-        let isCorrect: boolean;
-
-        if (typeof grade === 'boolean') {
-          // Legacy boolean grading from lesson quiz
-          isCorrect = grade;
-          if (existing) {
-            updatedCard = sm2(existing, grade ? QUALITY_GOOD : (0 as Quality));
-          } else {
-            updatedCard = createReviewCard(questionId, lessonId, grade);
-          }
-        } else {
-          // SM-2 quality rating from Anki-style review
-          isCorrect = grade >= 3;
-          if (existing) {
-            updatedCard = sm2(existing, grade);
-          } else {
-            updatedCard = createReviewCard(questionId, lessonId, isCorrect);
-          }
-        }
-
-        const nextCards = upsertCard(prev.reviewCards, updatedCard);
-
-        // Track wrong answers today — reset list at day boundary
-        const wrongList =
-          prev.lastReviewDate === today ? prev.wrongAnswersToday : [];
-        const nextWrong = isCorrect
-          ? wrongList.filter(id => id !== questionId)
-          : wrongList.includes(questionId)
-            ? wrongList
-            : [...wrongList, questionId];
-
-        const next: UserProgress = {
-          ...prev,
-          reviewCards: nextCards,
-          wrongAnswersToday: nextWrong,
-          lastReviewDate: today,
-          totalQuestionsAnswered: prev.totalQuestionsAnswered + 1,
-          totalCorrectAnswers: prev.totalCorrectAnswers + (isCorrect ? 1 : 0),
-        };
-        saveProgress(next);
-        return next;
-      });
-    },
-    [],
-  );
 
   // NOTE: `trackLessonIds` / `reviewCount` / `getReviewCount` used to live here
   // but pulled the full 500 KB content bundle into every caller. They now live
@@ -350,17 +274,14 @@ export function useStore() {
     setProgress(fresh);
   }, []);
 
-  const level = getLevelForXp(progress.xp);
 
   return {
     progress,
     loaded,
-    level,
     update,
     completeLesson,
     completeSession,
     recordQuizAnswer,
-    recordAnswer,
     recordQuizScore,
     resetProgress,
     t: (en: string, de: string) => progress.language === 'de' ? de : en,
