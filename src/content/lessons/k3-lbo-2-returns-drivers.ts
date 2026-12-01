@@ -17,8 +17,7 @@ export const k3LboReturnsDrivers: MicroLessonData = {
       title: 'IRR, MOIC und die Value Creation Bridge',
       subtitle: 'Block D · LBO, Advanced',
       marcus: {
-        subject: 'Re: Zwei Kennzahlen, ein Ergebnis, zwei Geschichten',
-        body: 'MOIC sagt, um welchen Faktor sich das Geld vermehrt hat. IRR sagt, wie schnell. Beides aus demselben Deal, und sie können sehr unterschiedliche Bilder zeichnen. Testfrage zuerst.',
+        body: '„Aus 9,6 werden 24 Millionen. Woher genau kommt diese Rendite?“ Heute zerlegst du sie in ihre Treiber und rechnest IRR und Multiple im Kopf. Testfrage zuerst.',
       },
     },
     {
@@ -87,7 +86,7 @@ export const k3LboReturnsDrivers: MicroLessonData = {
       heading: 'Multiple Expansion als verlässlichen Treiber einplanen',
       paragraphs: [
         'Die Falle: im Interview so tun, als wäre „wir verkaufen zu einem höheren Multiple" ein solider, planbarer Teil der Return-These. Erfahrene Investoren sehen das anders.',
-        'Multiple Expansion hängt vom Markt zum Exit-Zeitpunkt ab — außerhalb der Kontrolle des Fonds. Seriöse Deal-Modelle unterstellen konservativ ein FLACHES oder sogar rückläufiges Multiple und stützen sich primär auf Schuldentilgung und EBITDA-Wachstum — die beiden Treiber, die operativ beeinflussbar sind.',
+        'Multiple Expansion hängt vom Markt zum Exit-Zeitpunkt ab und liegt außerhalb der Kontrolle des Fonds. Seriöse Deal-Modelle unterstellen konservativ ein FLACHES oder sogar rückläufiges Multiple und stützen sich primär auf Schuldentilgung und EBITDA-Wachstum — die beiden Treiber, die operativ beeinflussbar sind.',
         'Wer im Interview stark auf Multiple Expansion setzt, signalisiert fehlendes Risikoverständnis — genau das, was diese Frage eigentlich testet.',
       ],
     },
@@ -123,6 +122,23 @@ export const k3LboReturnsDrivers: MicroLessonData = {
       paragraphs: [
         'Zurück zum Diagnose-Beispiel: 2,5x MOIC. Über 3 Jahre ≈36 % IRR, über 6 Jahre ≈16 %. Zieht sich der Exit weiter auf 10 Jahre, bei gleichem 2,5x: IRR ≈ 2,5^(1/10)−1 ≈ **9,6 %**.',
         'Derselbe Erfolg, gemessen am Multiple — aber der IRR fällt von 36 % auf unter 10 %, nur durch Zeit. Zeit ist der stille Renditekiller, den MOIC allein nicht zeigt.',
+      ],
+    },
+    {
+      kind: 'number',
+      id: 'k3-lbo2-case-irr',
+      prompt:
+        'Projekt Überhang: Der Fonds macht aus 9,6 Mio. € Eigenkapital in fünf Jahren 24 Mio. €, also das 2,5-Fache. Welche IRR ist das ungefähr?',
+      answer: 20,
+      tolerance: 1.5,
+      unit: '%',
+      solution:
+        'Faustwerte für fünf Jahre: 2x ≈ 15 %, 2,5x ≈ 20 %, 3x ≈ 25 %. Genau: 2,5 hoch 1/5 = 1,20, also rund 20 % pro Jahr.',
+      hints: [
+        { value: 30, text: '150 % Gewinn geteilt durch fünf Jahre ignoriert den Zinseszins. Mit Zinseszins reichen deutlich weniger Prozent pro Jahr.' },
+        { value: 50, text: 'Das wäre die Rendite in einem Jahr. Über fünf Jahre verteilt, mit Zinseszins, sind es deutlich weniger.' },
+        { value: 15, text: '15 % gehören zum 2-Fachen in fünf Jahren. Beim 2,5-Fachen ist es mehr.' },
+        { value: 25, text: '25 % gehören zum 3-Fachen in fünf Jahren. Beim 2,5-Fachen ist es weniger.' },
       ],
     },
     {

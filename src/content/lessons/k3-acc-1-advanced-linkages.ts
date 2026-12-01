@@ -21,8 +21,7 @@ export const k3AccAdvancedLinkages: MicroLessonData = {
       title: 'Mehrere Bewegungen gleichzeitig',
       subtitle: 'Block A · Accounting, Advanced',
       marcus: {
-        subject: 'Re: Eine Änderung reicht nicht mehr',
-        body: 'Eine einzelne Positionsänderung durch die drei Statements ziehen — das ist die Einstiegshürde, nicht das Ziel. Im Full-Time-Interview kommen zwei oder drei Bewegungen gleichzeitig, und du hast keine Zeit, sie nacheinander abzuarbeiten. Erst die Testfrage. Wer sie im ersten Versuch trifft, überspringt die Auffrischung.',
+        body: 'Superday für die Full-Time-Stelle. In deinem Lebenslauf steht Projekt Überhang, und die erste Interviewerin greift es sofort auf: Sie kombiniert mehrere Bewegungen in einer Frage und will die Antwort in einem Durchgang. Testfrage zuerst.',
       },
     },
     {

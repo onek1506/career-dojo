@@ -18,8 +18,7 @@ export const k3ValMultiplesDeep: MicroLessonData = {
       title: 'Multiples, die Feinheiten',
       subtitle: 'Block B · Valuation, Advanced',
       marcus: {
-        subject: 'Re: Zähler und Nenner müssen zum selben Datum gehören',
-        body: 'EV/EBITDA rechnen kannst du. Die Frage, die K2 ausgelassen hat: Welches EBITDA — vergangen oder erwartet, und aus welchem Geschäftsjahr? Zwei Comps mit unterschiedlichen Bilanzstichtagen sind erst vergleichbar, wenn du das angleichst.',
+        body: 'Die Comps im Teaser standen beim 8-Fachen des EBITDA. „Warum gerade diese Vergleichsfirmen, und wie geht ihr mit Mieten im EBITDA um?“ Hier trennt sich Auswendiglernen von Verstehen. Testfrage zuerst.',
       },
     },
     {

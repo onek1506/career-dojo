@@ -18,8 +18,7 @@ export const k3AccEdgeCases: MicroLessonData = {
       title: 'Die ausgelassenen Themen',
       subtitle: 'Block A · Accounting, Advanced',
       marcus: {
-        subject: 'Re: Drei Lücken, die auffallen',
-        body: 'Deferred Taxes, Stock-Based Comp, Minority Interest — drei Themen, die in keinem ersten Call vorkommen und in jedem zweiten. Wer sie nicht kennt, fällt in der zweiten Runde auf, nicht in der ersten. Testfrage zuerst.',
+        body: 'Zweite Runde, ein VP mit Restrukturierungserfahrung. Er fragt nach dem, was in Lehrbüchern fehlt: Wertminderungen, latente Steuern, Leasing. Wer hier ruhig bleibt, fällt positiv auf. Testfrage zuerst.',
       },
     },
     {

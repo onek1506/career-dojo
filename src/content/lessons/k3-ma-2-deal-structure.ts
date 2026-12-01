@@ -18,8 +18,7 @@ export const k3MaDealStructure: MicroLessonData = {
       title: 'Deal-Struktur optimieren',
       subtitle: 'Block C · M&A, Advanced',
       marcus: {
-        subject: 'Re: Cash-Deals sind immer steuerpflichtig',
-        body: 'Cash, Stock, Debt kanntest du als Finanzierungsfrage. Es ist auch eine Steuerfrage — und zwar für den Target-Aktionär, nicht für den Käufer. Testfrage zuerst.',
+        body: '„Hätte der Konzern besser bar oder mit einem Kredit bezahlt?“ Bei der Deal-Struktur zeigen Analysten, ob sie wie Berater denken oder nur rechnen. Testfrage zuerst.',
       },
     },
     {
@@ -130,8 +129,28 @@ export const k3MaDealStructure: MicroLessonData = {
       eyebrow: 'EDGE CASE',
       heading: 'Wenn der Käufer das Earnout-Ziel selbst verhindert',
       paragraphs: [
-        'Ein realer Streitpunkt: Der Käufer trifft nach Closing Integrationsentscheidungen, die dem Target schaden — etwa das Vertriebsteam auflösen oder Investitionen kürzen — und das Earnout-Ziel wird verfehlt. War das Zufall oder Absicht?',
+        'Ein realer Streitpunkt: Der Käufer trifft nach Closing Integrationsentscheidungen, die dem Target schaden, etwa das Vertriebsteam auflösen oder Investitionen kürzen, und das Earnout-Ziel wird verfehlt. War das Zufall oder Absicht?',
         'Verkäufer verhandeln deshalb oft Schutzklauseln: Der Käufer muss das Geschäft „im gewöhnlichen Geschäftsgang" weiterführen oder bestimmte Investitionsniveaus halten. Ohne solche Klauseln ist ein Earnout ein Versprechen, das der Käufer selbst kontrollieren kann.',
+      ],
+    },
+    {
+      kind: 'minicheck',
+      id: 'k3-ma2-case-financing',
+      prompt:
+        'Projekt Überhang: Der Konzern hat ein KGV von 25, seine Aktien „kosten“ ihn also 4 % Gewinnrendite. Ein Kredit kostet nach Steuern 3,5 %, eigenes Geld bringt nach Steuern 2 % Zinsen. Welche Finanzierung schont den Gewinn je Aktie am meisten?',
+      options: [
+        'Eigenes Geld, weil nur 2 % Zinsertrag entfallen',
+        'Kredit, weil Zinsen steuerlich absetzbar sind',
+        'Aktien, weil keine Zinsen anfallen',
+        'Alle gleich, weil die Kette gleich viel verdient',
+      ],
+      correctIndex: 0,
+      solution: 'Am billigsten ist die Quelle mit den niedrigsten Kosten nach Steuern: eigenes Geld (2 %) vor Kredit (3,5 %) vor Aktien (4 %).',
+      optionFeedback: [
+        'Eigenes Geld kostet nur den entgangenen Zinsertrag: 2 % nach Steuern. Günstiger geht es nicht, solange genug Geld da ist.',
+        'Die Steuerersparnis ist in den 3,5 % schon drin. Eigenes Geld ist trotzdem billiger: 2 %.',
+        'Aktien kosten keine Zinsen, aber jede neue Aktie teilt den Gewinn. Bei einem KGV von 25 sind das 4 % Gewinnrendite, die teuerste Quelle hier.',
+        'Der Gewinn der Kette ist gleich, aber die Kosten der Finanzierung unterscheiden sich, und genau die entscheiden über den Gewinn je Aktie.',
       ],
     },
     {

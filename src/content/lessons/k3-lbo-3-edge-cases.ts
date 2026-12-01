@@ -18,8 +18,7 @@ export const k3LboEdgeCases: MicroLessonData = {
       title: 'Die unbequemen LBO-Fragen',
       subtitle: 'Block D · LBO, Advanced',
       marcus: {
-        subject: 'Re: Der Rest des Werkzeugkastens',
-        body: 'Drei Dinge, die in einem Superday gern als Nachfrage kommen, gerade weil sie nicht im Standardgerüst stehen: Dividend Recaps, Add-ons, und die Frage, die die meisten kalt erwischt — wie du mit Zirkularität im Modell umgehst. Testfrage zuerst.',
+        body: 'Die unbequemen Nachfragen zum Fonds-Modell: Dividend Recap, Zukäufe weiterer Hallen, Zirkularität im Modell. Wer hier zögert, wirkt, als hätte er das Modell nie selbst angefasst. Testfrage zuerst.',
       },
     },
     {

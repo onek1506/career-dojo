@@ -18,8 +18,7 @@ export const k3FitWhyFulltime: MicroLessonData = {
       title: 'Why Full-Time, Why this Group',
       subtitle: 'Block F · Fit & Superday',
       marcus: {
-        subject: 'Re: Nach dem Praktikum wird die Frage präziser',
-        body: '„Why IB" hattest du in K2 im Griff. Beim Full-Time-Interview wird sie präziser: Why THIS group, was hat dich das Praktikum gelehrt, und falls du quereinsteigst — was ist deine Lateral-Story? Testfrage zuerst.',
+        body: '„Warum willst du Full-Time zu uns und nicht zurück zu deinem Praktikumsteam?“ Bei dieser Frage zählt, dass deine Begründung zu deiner Geschichte passt. Testfrage zuerst.',
       },
     },
     {
@@ -43,7 +42,7 @@ export const k3FitWhyFulltime: MicroLessonData = {
       eyebrow: 'AUFFRISCHUNG',
       heading: 'Warum Gruppen-Recherche jetzt zählt',
       paragraphs: [
-        'Bei K2s „Why IB" ging es um die Branche allgemein. Beim Full-Time-Angebot geht es um die konkrete Gruppe — Industriecoverage oder Produktgruppe —, in der du landen sollst. Hier zählt echte, spezifische Kenntnis der Gruppe, nicht generisches Interesse an Investment Banking.',
+        'Bei „Why IB“ in K2 ging es um die Branche allgemein. Beim Full-Time-Angebot geht es um die konkrete Gruppe, in der du landen sollst: eine Branchen- oder eine Produktgruppe. Hier zählt echte, spezifische Kenntnis der Gruppe, nicht generisches Interesse an Investment Banking.',
       ],
     },
     {
@@ -51,7 +50,7 @@ export const k3FitWhyFulltime: MicroLessonData = {
       eyebrow: 'AUFFRISCHUNG',
       heading: 'Die 3-Teile-Struktur',
       paragraphs: [
-        'Konkretes Wissen über die typischen Deal-Arten und den aktuellen Fokus der Gruppe — zeigt echte Recherche. Persönlicher Bezug — Studieninhalt, frühere Erfahrung, echtes intellektuelles Interesse an dem Sektor. Was du der Gruppe konkret mitbringst.',
+        'Konkretes Wissen über die typischen Deal-Arten und den aktuellen Fokus der Gruppe zeigt echte Recherche. Persönlicher Bezug: Studieninhalt, frühere Erfahrung, echtes intellektuelles Interesse an dem Sektor. Was du der Gruppe konkret mitbringst.',
       ],
     },
     {
@@ -74,7 +73,7 @@ export const k3FitWhyFulltime: MicroLessonData = {
       eyebrow: 'ADVANCED-KERN',
       heading: 'Die Lateral-Story',
       paragraphs: [
-        'Für Quereinsteiger (aus einer anderen Bank, Consulting, oder einer ganz anderen Branche): den Wechsel direkt ansprechen, nicht ausweichen. Dann den ROTEN FADEN erklären — was an deinem bisherigen Weg UND an IB dich reizt, ist konsistent (analytische Tiefe, Kundenarbeit, Deal-getriebene Arbeit) — statt den alten Job schlechtzureden.',
+        'Für Quereinsteiger (aus einer anderen Bank, Consulting, oder einer ganz anderen Branche): den Wechsel direkt ansprechen, nicht ausweichen. Dann den roten Faden erklären: Was dich an deinem bisherigen Weg und an IB reizt, passt zusammen (analytische Tiefe, Kundenarbeit, Arbeit an Deals). Den alten Job schlechtzureden, hilft nie.',
         'Und zeigen, dass du die Anforderungen von IB wirklich verstehst (Tempo, Arbeitszeiten) — das beweist, dass es kein naiver „Gras ist grüner"-Wechsel ist, sondern eine informierte Entscheidung.',
       ],
     },
@@ -83,7 +82,7 @@ export const k3FitWhyFulltime: MicroLessonData = {
       eyebrow: 'ADVANCED-KERN',
       heading: 'Praktikums-Reflexion',
       paragraphs: [
-        'Ein konkreter, echter Moment oder eine konkrete Aufgabe, die dir wirklich etwas beigebracht hat — nicht „ich habe so viel gelernt" ohne Substanz. Wie dieser Moment eine SPEZIFISCHE Präferenz geformt hat — die Verbindung zurück zu „Why this group" schließen. Und eine ehrliche, konstruktiv formulierte Anerkennung von etwas, das schwerer oder anders war als erwartet.',
+        'Ein konkreter, echter Moment oder eine konkrete Aufgabe, die dir wirklich etwas beigebracht hat, nicht „ich habe so viel gelernt“ ohne Substanz. Wie dieser Moment eine SPEZIFISCHE Präferenz geformt hat. Damit schließt sich der Kreis zu „Why this group“. Und eine ehrliche, konstruktiv formulierte Anerkennung von etwas, das schwerer oder anders war als erwartet.',
       ],
     },
     {
@@ -115,7 +114,7 @@ export const k3FitWhyFulltime: MicroLessonData = {
       id: 'k3-l15-drill1',
       prompt: 'Welche Lateral-Story-Eröffnung vermeidet die „Gras ist grüner"-Falle?',
       options: [
-        "'Was mich an meiner bisherigen Rolle gereizt hat — analytische Tiefe, Kundenarbeit — finde ich in IB in noch konzentrierterer Form.'",
+        "'Was mich an meiner bisherigen Rolle gereizt hat, analytische Tiefe und Kundenarbeit, finde ich in IB in noch konzentrierterer Form.'",
         "'Meine alte Firma war nicht das Richtige für mich, deshalb wechsle ich.'",
         'Beide gleich stark',
         'Keine von beiden passt',

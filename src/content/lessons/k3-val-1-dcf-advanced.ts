@@ -18,8 +18,7 @@ export const k3ValDcfAdvanced: MicroLessonData = {
       title: 'DCF, die Feinheiten',
       subtitle: 'Block B · Valuation, Advanced',
       marcus: {
-        subject: 'Re: Das Grundgerüst reicht nicht mehr',
-        body: '„Walk me through a DCF" konntest du schon in Runde eins. Jetzt kommt die Nachfrage, die zeigt, ob du es wirklich verstehst: Unlevered oder Levered? Und diskontierst du zum Jahresende oder zur Jahresmitte? Testfrage zuerst.',
+        body: 'Die Interviewerin kennt euren DCF für die Überhang-Kette: „Wie habt ihr die Cash Flows bereinigt, und welches Jahr war die Basis?“ Jetzt zählen die Feinheiten, nicht die Grundformel. Testfrage zuerst.',
       },
     },
     {

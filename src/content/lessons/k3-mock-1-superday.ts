@@ -19,8 +19,7 @@ export const k3MockSuperday: MicroLessonData = {
       title: 'Der Mixed Mock',
       subtitle: 'Block F · Fit & Superday',
       marcus: {
-        subject: 'Re: Kein Themenblock, keine Vorwarnung',
-        body: 'Ein Superday springt zwischen Themen, ohne Rücksicht auf Reihenfolge. Neun Fragen, quer durch Accounting, Valuation, M&A, LBO, Markt und Fit. Kein neuer Stoff — nur Tempo.',
+        body: 'Generalprobe für den Superday: gemischte Fragen aus allen Runden, ohne Ankündigung, unter Zeitdruck. So nah an der echten Situation, wie es ohne Interviewer geht.',
       },
     },
     {

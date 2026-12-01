@@ -1,0 +1,18 @@
+{
+  "k3-acc-1-advanced-linkages.ts": "Superday für die Full-Time-Stelle. In deinem Lebenslauf steht Projekt Überhang, und die erste Interviewerin greift es sofort auf: Sie kombiniert mehrere Bewegungen in einer Frage und will die Antwort in einem Durchgang. Testfrage zuerst.",
+  "k3-acc-2-edge-cases.ts": "Zweite Runde, ein VP mit Restrukturierungserfahrung. Er fragt nach dem, was in Lehrbüchern fehlt: Wertminderungen, latente Steuern, Leasing. Wer hier ruhig bleibt, fällt positiv auf. Testfrage zuerst.",
+  "k3-val-1-dcf-advanced.ts": "Die Interviewerin kennt euren DCF für die Überhang-Kette: „Wie habt ihr die Cash Flows bereinigt, und welches Jahr war die Basis?“ Jetzt zählen die Feinheiten, nicht die Grundformel. Testfrage zuerst.",
+  "k3-val-2-wacc-deep.ts": "Nachfrage zum WACC: „Woher kam euer Beta, die Kette ist doch gar nicht börsennotiert?“ Unlevern, relevern, Zielkapitalstruktur: Das musst du sicher erklären können. Testfrage zuerst.",
+  "k3-val-3-terminal-value-deep.ts": "„Euer Terminal Value macht fast zwei Drittel des Werts aus. Wie verteidigst du das?“ Diese Nachfrage kommt sicher. Heute prüfst du Wachstumsrate und Exit-Multiple gegeneinander. Testfrage zuerst.",
+  "k3-val-4-multiples-deep.ts": "Die Comps im Teaser standen beim 8-Fachen des EBITDA. „Warum gerade diese Vergleichsfirmen, und wie geht ihr mit Mieten im EBITDA um?“ Hier trennt sich Auswendiglernen von Verstehen. Testfrage zuerst.",
+  "k3-ma-1-accretion-dilution-deep.ts": "Der Fitnesskonzern hat am Ende in Aktien gekauft. Der MD will den ganzen Merger-Walkthrough hören: Kaufpreis, Finanzierung, Synergien, Gewinn je Aktie danach, ohne Lücke und in der richtigen Reihenfolge. Testfrage zuerst.",
+  "k3-ma-2-deal-structure.ts": "„Hätte der Konzern besser bar oder mit einem Kredit bezahlt?“ Bei der Deal-Struktur zeigen Analysten, ob sie wie Berater denken oder nur rechnen. Testfrage zuerst.",
+  "k3-lbo-1-full-model.ts": "Der PE-Fonds hat das Rennen um die Kette verloren, aber sein Modell kennst du. Die nächste Interviewerin will es Schritt für Schritt hören, von Sources & Uses bis zum Exit. Testfrage zuerst.",
+  "k3-lbo-2-returns-drivers.ts": "„Aus 9,6 werden 24 Millionen. Woher genau kommt diese Rendite?“ Heute zerlegst du sie in ihre Treiber und rechnest IRR und Multiple im Kopf. Testfrage zuerst.",
+  "k3-lbo-3-edge-cases.ts": "Die unbequemen Nachfragen zum Fonds-Modell: Dividend Recap, Zukäufe weiterer Hallen, Zirkularität im Modell. Wer hier zögert, wirkt, als hätte er das Modell nie selbst angefasst. Testfrage zuerst.",
+  "k3-brain-1-teasers.ts": "Zwischen zwei Runden ein Brain Teaser, zum Beispiel: „Wie viele Boulderhallen gibt es in Deutschland?“ Gesucht ist nicht die richtige Zahl, sondern ein sauberer Weg dorthin. Testfrage zuerst.",
+  "k3-market-1-why-now.ts": "„Welcher Deal hat dich zuletzt interessiert, und welche Aktie würdest du kaufen?“ Wer hier nur Projekt Überhang nennt, wirkt eng. Heute baust du einen Pitch, der echtes Marktinteresse zeigt. Testfrage zuerst.",
+  "k3-fit-1-tough-behavioral.ts": "Letzte Runde, ein MD. Er fragt nach einem Konflikt im Team und nach einem Fehler, den du gemacht hast. Antworten aus dem Ratgeber erkennt er sofort. Testfrage zuerst.",
+  "k3-fit-2-why-fulltime.ts": "„Warum willst du Full-Time zu uns und nicht zurück zu deinem Praktikumsteam?“ Bei dieser Frage zählt, dass deine Begründung zu deiner Geschichte passt. Testfrage zuerst.",
+  "k3-mock-1-superday.ts": "Generalprobe für den Superday: gemischte Fragen aus allen Runden, ohne Ankündigung, unter Zeitdruck. So nah an der echten Situation, wie es ohne Interviewer geht."
+}

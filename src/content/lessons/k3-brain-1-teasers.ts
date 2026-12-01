@@ -18,8 +18,7 @@ export const k3BrainTeasers: MicroLessonData = {
       title: 'Brain Teaser, strukturiert gelöst',
       subtitle: 'Block E · Brain Teasers',
       marcus: {
-        subject: 'Re: Es geht selten um die richtige Zahl',
-        body: 'Brain Teaser prüfen selten, ob du eine Zahl kennst. Sie prüfen, ob du unter Druck strukturiert denkst, statt zu raten oder zu erstarren. Testfrage zuerst.',
+        body: 'Zwischen zwei Runden ein Brain Teaser, zum Beispiel: „Wie viele Boulderhallen gibt es in Deutschland?“ Gesucht ist nicht die richtige Zahl, sondern ein sauberer Weg dorthin. Testfrage zuerst.',
       },
     },
     {
@@ -136,9 +135,25 @@ export const k3BrainTeasers: MicroLessonData = {
       eyebrow: 'EDGE CASE',
       heading: 'Wenn dir wirklich nichts einfällt',
       paragraphs: [
-        'Ein leerer Kopf ist kein Notfall. Besser laut irgendeine Teilstruktur denken — Annahmen benennen, den Rätseltyp einordnen, einen ersten Ansatz vorschlagen — als schweigend zu erstarren.',
+        'Ein leerer Kopf ist kein Notfall. Besser laut eine Teilstruktur denken (Annahmen benennen, den Rätseltyp einordnen, einen ersten Ansatz vorschlagen) als schweigend zu erstarren.',
         'Bei reinen Logik-/Zählrätseln wie dem Pferderätsel zählt das korrekte Ergebnis stärker. Bei Schätz- und lateralen Rätseln zählt der Prozess fast immer mehr als die exakte Zahl.',
       ],
+    },
+    {
+      kind: 'order',
+      id: 'k3-brain1-case-sizing',
+      prompt:
+        'Brain Teaser: „Wie viele Boulderhallen gibt es in Deutschland?“ Bring die Schritte einer Schätzung von oben nach unten in eine sinnvolle Reihenfolge. Ein Baustein hilft hier nicht.',
+      items: [
+        'Einwohner Deutschlands',
+        'Anteil, der regelmäßig bouldert',
+        'Besuche pro Person und Jahr',
+        'Besuche, die eine Halle im Jahr schafft',
+        'Anzahl der Hallen',
+      ],
+      distractors: ['Preis einer Jahreskarte'],
+      solution:
+        'Von oben nach unten: Bevölkerung, Anteil der Kletternden, Besuche pro Person, ergibt die Gesamtnachfrage. Geteilt durch die Kapazität einer Halle ergibt das die Anzahl. Der Preis einer Jahreskarte sagt nichts über die Zahl der Hallen.',
     },
     {
       kind: 'retention',

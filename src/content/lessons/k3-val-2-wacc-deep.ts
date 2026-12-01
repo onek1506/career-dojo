@@ -18,8 +18,7 @@ export const k3ValWaccDeep: MicroLessonData = {
       title: 'WACC, unter der Haube',
       subtitle: 'Block B · Valuation, Advanced',
       marcus: {
-        subject: 'Re: Woher kommt das Beta eigentlich?',
-        body: 'CAPM plug-and-chug konntest du schon — Beta, risikofreier Zins, Marktrisikoprämie, fertig. Woher das Beta kommt, wenn du keine Aktienkurshistorie hast, weil die Firma privat ist? Das ist die Frage, die zeigt, ob du es verstanden hast oder nur nachgerechnet hast.',
+        body: 'Nachfrage zum WACC: „Woher kam euer Beta, die Kette ist doch gar nicht börsennotiert?“ Unlevern, relevern, Zielkapitalstruktur: Das musst du sicher erklären können. Testfrage zuerst.',
       },
     },
     {

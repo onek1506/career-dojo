@@ -18,8 +18,7 @@ export const k3FitToughBehavioral: MicroLessonData = {
       title: 'Die harten Behavioral-Fragen',
       subtitle: 'Block F · Fit & Superday',
       marcus: {
-        subject: 'Re: Versagen, Konflikt, Führung ohne Titel',
-        body: '„Tell me about your CV" konntest du strukturiert erzählen. Jetzt die drei Fragen, an denen die meisten scheitern, weil sie ihre Geschichten nicht ehrlich genug wählen: ein echtes Versagen, ein echter Konflikt, echte Führung ohne formale Autorität. Testfrage zuerst.',
+        body: 'Letzte Runde, ein MD. Er fragt nach einem Konflikt im Team und nach einem Fehler, den du gemacht hast. Antworten aus dem Ratgeber erkennt er sofort. Testfrage zuerst.',
       },
     },
     {

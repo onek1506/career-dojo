@@ -18,8 +18,7 @@ export const k3LboFullModel: MicroLessonData = {
       title: 'Der vollständige LBO',
       subtitle: 'Block D · LBO, Advanced',
       marcus: {
-        subject: 'Re: Der Paper-LBO war eine Abkürzung',
-        body: 'Entry-EV, Exit-EV, fertig — der Paper-LBO nimmt die Schuldentilgung als geschätzte Pauschale an. Der echte Mechanismus läuft Jahr für Jahr, und die Zinslast verändert sich mit jedem Jahr. Testfrage zuerst.',
+        body: 'Der PE-Fonds hat das Rennen um die Kette verloren, aber sein Modell kennst du. Die nächste Interviewerin will es Schritt für Schritt hören, von Sources & Uses bis zum Exit. Testfrage zuerst.',
       },
     },
     {

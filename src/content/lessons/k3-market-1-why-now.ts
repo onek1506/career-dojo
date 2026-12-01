@@ -21,8 +21,7 @@ export const k3MarketWhyNow: MicroLessonData = {
       title: 'Eine Aktie pitchen, Deals einordnen',
       subtitle: 'Block E · Markt & Pitch',
       marcus: {
-        subject: "Re: 'Pitch me a stock'",
-        body: "Zwei Fragen, die in fast jedem Superday fallen: 'Pitch me a stock' und eine Frage zu einem aktuellen Deal. Beide testen dieselbe Fähigkeit — eine These strukturiert aufbauen, nicht einfach Fakten aufzählen. Testfrage zuerst.",
+        body: '„Welcher Deal hat dich zuletzt interessiert, und welche Aktie würdest du kaufen?“ Wer hier nur Projekt Überhang nennt, wirkt eng. Heute baust du einen Pitch, der echtes Marktinteresse zeigt. Testfrage zuerst.',
       },
     },
     {
@@ -79,7 +78,7 @@ export const k3MarketWhyNow: MicroLessonData = {
       paragraphs: [
         'Firma X, ein mittelgroßes Unternehmen, handelt zu 12x Forward-P/E gegenüber einem Peer-Durchschnitt von 15x. Aktueller Kurs bei EPS 5: 12×5 = 60. EPS wächst 15 % pro Jahr → nächstes Jahr EPS 5,75.',
         'These: Rerating auf nur 14x (immer noch unter dem Peer-Durchschnitt von 15x) auf das nächste EPS ergibt einen Zielkurs von 5,75×14 = **80,5** — Upside von rund **34 %**, ohne dass der Markt überhaupt vollständig zum Peer-Niveau aufschließen muss.',
-        'Diese Struktur — Bewertungsdifferenz zu Peers, plus Wachstum, plus konservatives Rerating — ist das Grundgerüst der meisten Pitches, unabhängig von der konkreten Branche.',
+        'Diese Struktur aus Bewertungsabstand zu Peers, Wachstum und vorsichtiger Neubewertung ist das Grundgerüst der meisten Pitches, unabhängig von der konkreten Branche.',
       ],
     },
     {

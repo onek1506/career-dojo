@@ -18,8 +18,7 @@ export const k3MaAccretionDilutionDeep: MicroLessonData = {
       title: 'Der volle Merger-Walkthrough',
       subtitle: 'Block C · M&A, Advanced',
       marcus: {
-        subject: 'Re: Finanzierung war nur die halbe Rechnung',
-        body: 'Cash, Stock, Debt, EPS-Effekt — das sitzt. Was K2 ausgelassen hat: Synergien, die das Ergebnis verzerren können, wenn du sie falsch behandelst. Und Goodwill, der bei jedem Deal entsteht und in keiner K2-Lektion vorkam. Testfrage zuerst.',
+        body: 'Der Fitnesskonzern hat am Ende in Aktien gekauft. Der MD will den ganzen Merger-Walkthrough hören: Kaufpreis, Finanzierung, Synergien, Gewinn je Aktie danach, ohne Lücke und in der richtigen Reihenfolge. Testfrage zuerst.',
       },
     },
     {

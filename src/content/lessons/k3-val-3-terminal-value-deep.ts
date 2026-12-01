@@ -18,8 +18,7 @@ export const k3ValTerminalValueDeep: MicroLessonData = {
       title: 'Terminal Value, unter Druck getestet',
       subtitle: 'Block B · Valuation, Advanced',
       marcus: {
-        subject: 'Re: Die Zahl, die den ganzen DCF trägt',
-        body: 'Gordon Growth gegen Exit Multiple konntest du schon berechnen. Die Frage, die zeigt, ob du dem Ergebnis vertrauen darfst: Prüfst du deine Annahme, oder nimmst du sie einfach hin?',
+        body: '„Euer Terminal Value macht fast zwei Drittel des Werts aus. Wie verteidigst du das?“ Diese Nachfrage kommt sicher. Heute prüfst du Wachstumsrate und Exit-Multiple gegeneinander. Testfrage zuerst.',
       },
     },
     {
@@ -76,7 +75,7 @@ export const k3ValTerminalValueDeep: MicroLessonData = {
       prompt: 'Ein 12x-Exit-Multiple impliziert 5,6 % ewiges Wachstum, weit über dem langfristigen BIP-Wachstum von 2–3 %. Was folgt daraus?',
       options: [
         'Der Sanity Check schlägt fehl — das Exit-Multiple ist zu optimistisch',
-        'Kein Problem, hohe Multiples sind normal',
+        'Unbedenklich, hohe Multiples sind normal',
         'Der WACC muss falsch sein',
         'Die FCF-Projektion ist automatisch falsch',
       ],
@@ -91,7 +90,7 @@ export const k3ValTerminalValueDeep: MicroLessonData = {
       heading: 'Wie empfindlich der TV wirklich ist',
       paragraphs: [
         'Zurück zum Ausgangsbeispiel: FCF 50, g 2 %, WACC 8 % → TV 850. Senkst du den WACC nur um einen Prozentpunkt auf 7 %: TV = 50×1,02/(0,07−0,02) = 51/0,05 = **1.020** — ein Sprung von 20 %, aus einer einzigen Prozentpunkt-Bewegung.',
-        'Erhöhst du stattdessen g um einen Punkt auf 3 % (bei WACC 8 %): TV = 50×1,03/(0,08−0,03) = 51,5/0,05 = **1.030** — ähnlich groß. Kleine Annahmen, große Wertbewegung. Genau deshalb reicht „eine Zahl berechnen" nicht — sie muss geprüft werden.',
+        'Erhöhst du stattdessen g um einen Punkt auf 3 % (bei WACC 8 %): TV = 50×1,03/(0,08−0,03) = 51,5/0,05 = **1.030**, ähnlich groß. Kleine Annahmen, große Wertbewegung. Genau deshalb reicht „eine Zahl berechnen" nicht — sie muss geprüft werden.',
       ],
     },
     {
