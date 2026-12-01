@@ -62,7 +62,10 @@ Stilguide (gezielte Eingriffe statt Neufassung) + typografische Apostrophe in de
    Kein K1-Inhalt nennt mehr den Kaffeeladen. **Modul 03 Fit/Interview** (3 Lektionen) ebenfalls neu. Damit ist
    **K1 komplett** im neuen Aufbau. **K2 als Deal-Story „Projekt Überhang“** (Branch `claude/content-k2-deal-story`):
    neue Einstiege aller 16 Lektionen (`scripts/k2-deal-hooks.mjs`), fünf Fallaufgaben mit festen Zahlen, K2 frei von
-   Stil-Hinweisen. Offen: K3 (Superday zum selben Deal), restliche K2-Multiple-Choice ohne Fehlerdiagnose.
+   Stil-Hinweisen. **K3 als Superday zum selben Deal** (Branch `claude/content-k3-superday`, Kettenende): 16 Einstiege,
+   drei Fallaufgaben; alle 50 Lektionen ohne Stil-Hinweise. Offen: K2/K3-Multiple-Choice ohne Fehlerdiagnose.
+   **Merge vorbereitet:** lokaler Branch `merge-preview` = master + gesamte Kette, Build/Checks grün. Wartet auf
+   Supabase-Mail-Vorlage (Nutzer muss sich im Browser-Fenster bei Supabase anmelden), dann Push nach master.
 1. Nach Freigabe der Muster: Stilguide-Eingriffe modulweise auf alle Lektionen (gezielt, nicht neu schreiben).
 2. Bindung Teil 2: Streak-Freeze, Erinnerungen (braucht SMTP/Domain), Freundes-Challenge.
 3. Analytics (PostHog EU + Einwilligung) und Rechtstexte, sobald Angaben/Keys vorliegen.
