@@ -4,7 +4,7 @@
 
 import type { MicroLessonData } from '@/features/lesson/micro/types';
 
-const MODULE = 'K3 · BLOCK F · FIT & SUPERDAY';
+const MODULE = 'K3 · BLOCK F · FIT';
 
 export const k3MockSuperday: MicroLessonData = {
   id: 'k3-mock-1-superday',
@@ -17,7 +17,7 @@ export const k3MockSuperday: MicroLessonData = {
       kind: 'hook',
       module: MODULE,
       title: 'Der Mixed Mock',
-      subtitle: 'Block F · Fit & Superday',
+      subtitle: 'Block F · Fit',
       marcus: {
         body: 'Generalprobe für den Superday: gemischte Fragen aus allen Runden, ohne Ankündigung, unter Zeitdruck. So nah an der echten Situation, wie es ohne Interviewer geht.',
       },

@@ -37,7 +37,7 @@ export const k3MaAccretionDilutionDeep: MicroLessonData = {
       eyebrow: 'AUFFRISCHUNG',
       heading: 'Was schon bekannt ist',
       paragraphs: [
-        'Kombiniertes Net Income = Acquirer-NI + Target-NI − Finanzierungskosten (nach Steuern) ± neue Aktien im Nenner. Das ist der K2-Kern.',
+        'Kombiniertes Net Income = Acquirer-NI + Target-NI − Finanzierungskosten (nach Steuern) ± neue Aktien im Nenner. Das ist der Kern aus der Interview-Logik.',
         'Neu dazu kommt eine dritte Position: Synergien. Sie werden addiert — aber genau wie Zinsen und wie jede andere GuV-Position müssen sie nach Steuern gerechnet werden.',
       ],
     },

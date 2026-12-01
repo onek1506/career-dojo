@@ -3,7 +3,7 @@
 
 import type { MicroLessonData } from '@/features/lesson/micro/types';
 
-const MODULE = 'K3 · BLOCK F · FIT & SUPERDAY';
+const MODULE = 'K3 · BLOCK F · FIT';
 
 export const k3FitWhyFulltime: MicroLessonData = {
   id: 'k3-fit-2-why-fulltime',
@@ -16,7 +16,7 @@ export const k3FitWhyFulltime: MicroLessonData = {
       kind: 'hook',
       module: MODULE,
       title: 'Why Full-Time, Why this Group',
-      subtitle: 'Block F · Fit & Superday',
+      subtitle: 'Block F · Fit',
       marcus: {
         body: '„Warum willst du Full-Time zu uns und nicht zurück zu deinem Praktikumsteam?“ Bei dieser Frage zählt, dass deine Begründung zu deiner Geschichte passt. Testfrage zuerst.',
       },
@@ -42,7 +42,7 @@ export const k3FitWhyFulltime: MicroLessonData = {
       eyebrow: 'AUFFRISCHUNG',
       heading: 'Warum Gruppen-Recherche jetzt zählt',
       paragraphs: [
-        'Bei „Why IB“ in K2 ging es um die Branche allgemein. Beim Full-Time-Angebot geht es um die konkrete Gruppe, in der du landen sollst: eine Branchen- oder eine Produktgruppe. Hier zählt echte, spezifische Kenntnis der Gruppe, nicht generisches Interesse an Investment Banking.',
+        'Bei „Why IB“ in der Interview-Logik ging es um die Branche allgemein. Beim Full-Time-Angebot geht es um die konkrete Gruppe, in der du landen sollst: eine Branchen- oder eine Produktgruppe. Hier zählt echte, spezifische Kenntnis der Gruppe, nicht generisches Interesse an Investment Banking.',
       ],
     },
     {

@@ -111,7 +111,7 @@ export const k1SoftSpringWeek: MicroLessonData = {
     },
     {
       kind: 'retention',
-      doneLabel: 'K1 abgeschlossen.',
+      doneLabel: 'Grundlagen abgeschlossen.',
       marcus: {
         body: 'Du hast das Fundament, das viele erst kurz vor dem Interview aufbauen. Ab jetzt zählt Wiederholung. Die tägliche Session holt die Themen zurück, kurz bevor sie verblassen.',
       },

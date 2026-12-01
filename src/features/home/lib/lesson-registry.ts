@@ -499,7 +499,7 @@ export const LESSON_REGISTRY: LessonEntry[] = [
     route: '/lesson/k3-fit-1-tough-behavioral',
     duration: 9,
     xp: 45,
-    module: 'K3 · BLOCK F · FIT & SUPERDAY',
+    module: 'K3 · BLOCK F · FIT',
     trackAvailability: ['A', 'B', 'C'],
   },
   {
@@ -509,7 +509,7 @@ export const LESSON_REGISTRY: LessonEntry[] = [
     route: '/lesson/k3-fit-2-why-fulltime',
     duration: 9,
     xp: 45,
-    module: 'K3 · BLOCK F · FIT & SUPERDAY',
+    module: 'K3 · BLOCK F · FIT',
     trackAvailability: ['A', 'B', 'C'],
   },
   {
@@ -519,7 +519,7 @@ export const LESSON_REGISTRY: LessonEntry[] = [
     route: '/lesson/k3-mock-1-superday',
     duration: 8,
     xp: 50,
-    module: 'K3 · BLOCK F · FIT & SUPERDAY',
+    module: 'K3 · BLOCK F · FIT',
     trackAvailability: ['A', 'B', 'C'],
   },
 ];

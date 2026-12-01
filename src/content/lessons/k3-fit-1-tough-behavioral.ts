@@ -3,7 +3,7 @@
 
 import type { MicroLessonData } from '@/features/lesson/micro/types';
 
-const MODULE = 'K3 · BLOCK F · FIT & SUPERDAY';
+const MODULE = 'K3 · BLOCK F · FIT';
 
 export const k3FitToughBehavioral: MicroLessonData = {
   id: 'k3-fit-1-tough-behavioral',
@@ -16,7 +16,7 @@ export const k3FitToughBehavioral: MicroLessonData = {
       kind: 'hook',
       module: MODULE,
       title: 'Die harten Behavioral-Fragen',
-      subtitle: 'Block F · Fit & Superday',
+      subtitle: 'Block F · Fit',
       marcus: {
         body: 'Letzte Runde, ein MD. Er fragt nach einem Konflikt im Team und nach einem Fehler, den du gemacht hast. Antworten aus dem Ratgeber erkennt er sofort. Testfrage zuerst.',
       },
