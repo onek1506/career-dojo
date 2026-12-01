@@ -62,17 +62,17 @@ export default function DataSection() {
     : 'Das löscht deinen gesamten Lernfortschritt in diesem Browser. Das lässt sich nicht rückgängig machen.';
 
   return (
-    <section className="bg-is-bg-secondary border border-is-bg-border rounded-xl overflow-hidden">
-      <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted uppercase tracking-wider px-5 pt-4 pb-2 block">
-        DEINE DATEN
+    <section className="flex flex-col">
+      <span className="font-[family-name:var(--font-is-serif)] text-2xl text-is-text-primary pb-3 block">
+        Deine Daten
       </span>
 
-      <div className="flex items-center justify-between gap-3 px-5 py-4 border-t border-is-bg-border">
+      <div className="flex items-center justify-between gap-3 py-4 border-t border-is-bg-border">
         <div className="flex flex-col gap-0.5 min-w-0">
           <span className="font-[family-name:var(--font-is-sans)] text-sm text-is-text-primary">
             Alles herunterladen
           </span>
-          <span className="font-[family-name:var(--font-is-mono)] text-[11px] text-is-text-muted">
+          <span className="font-[family-name:var(--font-is-sans)] text-xs text-is-text-muted">
             {user ? 'Konto, Fortschritt und Daten dieses Geräts als Datei' : 'Fortschritt dieses Geräts als Datei'}
           </span>
         </div>
@@ -86,7 +86,7 @@ export default function DataSection() {
         </button>
       </div>
 
-      <div className="flex flex-col gap-3 px-5 py-4 border-t border-is-bg-border">
+      <div className="flex flex-col gap-3 py-4 border-t border-is-bg-border">
         {phase === 'idle' ? (
           <div className="flex items-center justify-between gap-3">
             <span className="font-[family-name:var(--font-is-sans)] text-sm text-is-text-primary">{deleteLabel}</span>

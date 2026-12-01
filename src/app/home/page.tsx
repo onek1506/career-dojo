@@ -10,6 +10,7 @@ import { useAuth } from '@/lib/supabase/AuthProvider';
 import BottomNav from '@/features/home/BottomNav';
 import TodayTask from '@/features/home/TodayTask';
 import HomeStatus from '@/features/home/HomeStatus';
+import AppHeader from '@/features/home/AppHeader';
 import MarcusNote from '@/features/lesson/MarcusNote';
 
 /**
@@ -50,7 +51,8 @@ export default function HomePage() {
   return (
     <div className="min-h-screen flex flex-col bg-is-bg-primary text-is-text-primary">
       <main className="flex-1 overflow-y-auto pb-24">
-        <div className="max-w-xl mx-auto px-4 sm:px-6 pt-[max(3rem,env(safe-area-inset-top))] flex flex-col gap-10">
+        <div className="max-w-xl mx-auto px-4 sm:px-6 pt-[max(1rem,env(safe-area-inset-top))] flex flex-col gap-10">
+          <AppHeader />
           <TodayTask resume={resume} useSession={useSession} nextLesson={nextLesson} />
           {marcusMessage && <MarcusNote body={marcusMessage} />}
           <HomeStatus

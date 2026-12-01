@@ -16,9 +16,9 @@ export default function InterviewDateEditor({ currentDate, onSave }: Props) {
 
   if (editing) {
     return (
-      <section className="bg-is-bg-secondary border border-is-bg-border rounded-xl p-5 flex flex-col gap-3">
-        <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted uppercase tracking-wider">
-          INTERVIEW-DATUM
+      <section className="flex flex-col gap-3">
+        <span className="font-[family-name:var(--font-is-serif)] text-2xl text-is-text-primary">
+          Interview
         </span>
         <input
           type="date"
@@ -55,12 +55,12 @@ export default function InterviewDateEditor({ currentDate, onSave }: Props) {
 
   if (!currentDate) {
     return (
-      <section className="bg-is-bg-secondary border border-is-bg-border rounded-xl p-5 flex flex-col gap-3">
-        <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted uppercase tracking-wider">
-          INTERVIEW-DATUM
+      <section className="flex flex-col gap-3">
+        <span className="font-[family-name:var(--font-is-serif)] text-2xl text-is-text-primary">
+          Interview
         </span>
         <p className="font-[family-name:var(--font-is-sans)] text-sm text-is-text-secondary">
-          Setz ein Datum. Marcus passt seinen Ton an.
+          Mit Datum zeigt Home, wie viele Tage bleiben, und in den letzten zwei Wochen meldet sich Marcus mit dem passenden Fokus.
         </p>
         <button
           type="button"
@@ -74,10 +74,10 @@ export default function InterviewDateEditor({ currentDate, onSave }: Props) {
   }
 
   return (
-    <section className="bg-is-bg-secondary border border-is-bg-border rounded-xl p-5 flex flex-col gap-2">
+    <section className="flex flex-col gap-2">
       <div className="flex items-baseline justify-between">
-        <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted uppercase tracking-wider">
-          INTERVIEW-DATUM
+        <span className="font-[family-name:var(--font-is-serif)] text-2xl text-is-text-primary">
+          Interview
         </span>
         <button
           type="button"

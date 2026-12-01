@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useAuth } from '@/lib/supabase/AuthProvider';
 import { markSignupGateSeen } from '@/lib/auth-gate';
 import { safeNext } from '@/lib/auth/safe-next';
+import Logo from '@/components/site/Logo';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -40,7 +41,7 @@ function GateContent() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!EMAIL_RE.test(email.trim())) {
-      setError('Bitte eine gültige E-Mail-Adresse eingeben.');
+      setError('Das sieht nicht nach einer E-Mail-Adresse aus.');
       return;
     }
     setStatus('sending');
@@ -59,7 +60,7 @@ function GateContent() {
     e.preventDefault();
     const token = code.replace(/\s+/g, '');
     if (!/^\d{6,10}$/.test(token)) {
-      setCodeError('Bitte die Zahl aus der E-Mail eingeben, nur Ziffern.');
+      setCodeError('Bitte nur die Ziffern aus der Mail eingeben.');
       return;
     }
     setCodeStatus('checking');
@@ -87,27 +88,22 @@ function GateContent() {
     >
       <main className="flex-1 flex items-center justify-center px-4 sm:px-6 py-10">
         <div className="w-full max-w-md flex flex-col gap-6">
+          <Logo className="self-start" />
           <div className="flex flex-col gap-2">
-            <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted tracking-wider uppercase">
+            <h1 className="font-[family-name:var(--font-is-serif)] text-3xl sm:text-4xl leading-tight">
               {fromLessonGate ? 'Fortschritt sichern' : 'Anmelden'}
-            </span>
-            <h1 className="font-[family-name:var(--font-is-serif)] text-2xl sm:text-3xl font-medium leading-tight">
-              {fromLessonGate
-                ? 'Du hast drei Lektionen drauf und eine Serie am Laufen — sichern wir das.'
-                : 'Melde dich an, um deinen Fortschritt zu sichern.'}
             </h1>
             <p className="font-[family-name:var(--font-is-sans)] text-base text-is-text-secondary leading-relaxed">
               {fromLessonGate
-                ? 'Dauert zehn Sekunden. Ohne Account lebt dein Fortschritt nur in diesem Browser — lösch den Cache oder wechsle das Gerät, und er ist weg. Kein Passwort nötig: E-Mail eintragen, Code eintippen, fertig.'
-                : 'Lösch den Cache, wechsle das Gerät oder öffne ein Inkognito-Fenster — und alles ist weg. Ein Account braucht kein Passwort: E-Mail eintragen, Code eintippen, fertig.'}
+                ? 'Sonst bleibt er nur in diesem Browser. Kein Passwort, nur ein Code per Mail.'
+                : 'Kein Passwort. Du bekommst einen Code per Mail.'}
             </p>
           </div>
 
           {status === 'sent' ? (
             <div className="flex flex-col gap-3">
-              <p className="font-[family-name:var(--font-is-sans)] text-sm text-is-text-primary">
-                Wir haben dir einen Code an <span className="text-is-text-primary font-semibold">{email.trim()}</span> geschickt.
-                Tipp ihn hier ein.
+              <p className="font-[family-name:var(--font-is-sans)] text-sm text-is-text-secondary">
+                Code ist unterwegs an <span className="text-is-text-primary font-semibold">{email.trim()}</span>.
               </p>
               <form onSubmit={handleCodeSubmit} className="flex flex-col gap-3">
                 <input
@@ -139,15 +135,12 @@ function GateContent() {
                   {codeStatus === 'checking' ? 'Wird geprüft …' : 'Anmelden'}
                 </button>
               </form>
-              <p className="font-[family-name:var(--font-is-sans)] text-xs text-is-text-muted">
-                Der Link in derselben Mail geht auch, wenn du sie auf diesem Gerät öffnest.
-              </p>
               <button
                 type="button"
                 onClick={requestNewCode}
-                className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted hover:text-is-text-primary transition-colors self-start"
+                className="font-[family-name:var(--font-is-sans)] text-sm text-is-text-muted underline underline-offset-4 hover:text-is-text-primary transition-colors self-start min-h-[44px]"
               >
-                Keine Mail bekommen? Neuen Code anfordern
+                Nichts gekommen? Spam prüfen oder neuen Code anfordern
               </button>
             </div>
           ) : (
@@ -172,7 +165,7 @@ function GateContent() {
               )}
               {!supabaseConfigured && (
                 <p className="font-[family-name:var(--font-is-sans)] text-xs text-is-text-muted">
-                  Account-Anlage ist gerade nicht verfügbar.
+                  Anmelden geht gerade nicht. Versuch es später noch einmal.
                 </p>
               )}
               <button
@@ -181,7 +174,7 @@ function GateContent() {
                 className="w-full py-3 rounded-lg font-[family-name:var(--font-is-sans)] text-sm font-medium transition disabled:opacity-50"
                 style={{ background: 'var(--is-accent)', color: 'var(--is-bg-primary)' }}
               >
-                {status === 'sending' ? 'Wird verschickt …' : 'Code senden'}
+                {status === 'sending' ? 'Wird verschickt …' : 'Code schicken'}
               </button>
             </form>
           )}
@@ -189,9 +182,9 @@ function GateContent() {
           <button
             type="button"
             onClick={continueWithoutAccount}
-            className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted hover:text-is-text-primary transition-colors self-center"
+            className="font-[family-name:var(--font-is-sans)] text-sm text-is-text-muted hover:text-is-text-primary transition-colors self-center min-h-[44px]"
           >
-            {fromLessonGate ? 'Ohne Account weiter' : 'Zurück'}
+            {fromLessonGate ? 'Ohne Konto weiter' : 'Zurück'}
           </button>
         </div>
       </main>

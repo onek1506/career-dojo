@@ -27,6 +27,7 @@ export interface MicroSlideViewProps {
   results?: MicroRetentionResults;
   recallHardness?: RecallHardness;
   onRecall?: (slideId: string, conceptTag: string | undefined, rating: SelfRating) => void;
+  shareQuestionId?: string | null;
 }
 
 export default function MicroSlideView({
@@ -42,6 +43,7 @@ export default function MicroSlideView({
   results,
   recallHardness,
   onRecall,
+  shareQuestionId,
 }: MicroSlideViewProps) {
   const nav = { currentStep, totalSteps, onBack, onNext };
 
@@ -91,6 +93,6 @@ export default function MicroSlideView({
     case 'summary':
       return <SummarySlide slide={slide} {...nav} />;
     case 'retention':
-      return <RetentionSlide slide={slide} {...nav} results={results} />;
+      return <RetentionSlide slide={slide} {...nav} results={results} shareQuestionId={shareQuestionId} />;
   }
 }

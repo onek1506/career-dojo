@@ -25,6 +25,8 @@ interface Props {
   harder: string;
   hardest: string;
   levelLink: string;
+  /** Level switch and self-select link; off for a single shared question. */
+  showLevelControls?: boolean;
 }
 
 const mono = 'font-[family-name:var(--font-is-mono)]';
@@ -37,7 +39,15 @@ const sans = 'font-[family-name:var(--font-is-sans)]';
  * advanced visitors pick their level by doing instead of filling in a form.
  * Options keep their authored order so server and client render the same.
  */
-export default function EntryQuestion({ entries, trust, continueCta, harder, hardest, levelLink }: Props) {
+export default function EntryQuestion({
+  entries,
+  trust,
+  continueCta,
+  harder,
+  hardest,
+  levelLink,
+  showLevelControls = true,
+}: Props) {
   const router = useRouter();
   const [level, setLevel] = useState(0);
   const [chosen, setChosen] = useState<number | null>(null);
@@ -45,6 +55,8 @@ export default function EntryQuestion({ entries, trust, continueCta, harder, har
   const answered = chosen !== null;
   const correct = chosen === entry.correctIndex;
   const isHardest = level === entries.length - 1;
+  // Numbers sit in a two-column grid in mono; sentences get one column in sans.
+  const textOptions = entry.options.some((o) => o.length > 14);
 
   const handleContinue = () => {
     if (chosen === null) return;
@@ -74,7 +86,11 @@ export default function EntryQuestion({ entries, trust, continueCta, harder, har
         {entry.prompt}
       </p>
 
-      <div className="grid grid-cols-2 gap-2 sm:gap-3" role="group" aria-label="Antwortmöglichkeiten">
+      <div
+        className={`grid gap-2 sm:gap-3 ${textOptions ? 'grid-cols-1' : 'grid-cols-2'}`}
+        role="group"
+        aria-label="Antwortmöglichkeiten"
+      >
         {entry.options.map((opt, i) => {
           let state = 'border-is-bg-border hover:border-is-text-muted';
           if (answered && i === entry.correctIndex) state = 'border-is-success bg-is-success-muted';
@@ -86,7 +102,7 @@ export default function EntryQuestion({ entries, trust, continueCta, harder, har
               type="button"
               disabled={answered}
               onClick={() => setChosen(i)}
-              className={`${mono} min-h-[56px] rounded-lg border px-4 text-left text-lg tabular-nums text-is-text-primary transition-colors duration-150 disabled:cursor-default ${state}`}
+              className={`${textOptions ? `${sans} text-base py-3` : `${mono} text-lg tabular-nums`} min-h-[56px] rounded-lg border px-4 text-left text-is-text-primary transition-colors duration-150 disabled:cursor-default ${state}`}
             >
               {opt}
             </button>
@@ -97,25 +113,29 @@ export default function EntryQuestion({ entries, trust, continueCta, harder, har
       {!answered && (
         <div className="flex flex-col gap-1">
           <span className={`${sans} text-sm text-is-text-secondary`}>{trust}</span>
-          <div className="flex flex-wrap gap-x-6">
-            {isHardest ? (
-              <span className={`${sans} text-sm text-is-text-muted min-h-[44px] flex items-center`}>{hardest}</span>
-            ) : (
-              <button
-                type="button"
-                onClick={handleHarder}
-                className={`${sans} text-sm text-is-text-muted underline underline-offset-4 hover:text-is-text-primary min-h-[44px]`}
+          {showLevelControls && (
+            <div className="flex flex-wrap gap-x-6">
+              {isHardest ? (
+                <span className={`${sans} text-sm text-is-text-muted min-h-[44px] flex items-center`}>
+                  {hardest}
+                </span>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleHarder}
+                  className={`${sans} text-sm text-is-text-muted underline underline-offset-4 hover:text-is-text-primary min-h-[44px]`}
+                >
+                  {harder}
+                </button>
+              )}
+              <Link
+                href="/onboarding/start"
+                className={`${sans} text-sm text-is-text-muted underline underline-offset-4 hover:text-is-text-primary min-h-[44px] flex items-center`}
               >
-                {harder}
-              </button>
-            )}
-            <Link
-              href="/onboarding/start"
-              className={`${sans} text-sm text-is-text-muted underline underline-offset-4 hover:text-is-text-primary min-h-[44px] flex items-center`}
-            >
-              {levelLink}
-            </Link>
-          </div>
+                {levelLink}
+              </Link>
+            </div>
+          )}
         </div>
       )}
 

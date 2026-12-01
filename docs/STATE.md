@@ -38,6 +38,15 @@ Stilguide (gezielte Eingriffe statt Neufassung) + typografische Apostrophe in de
 - Vor öffentlichem Launch: eigenes SMTP (Resend + Domain), Impressum/Datenschutz (Angaben nötig).
 - Alter Ordner `C:\Users\kenow\.claude\Interview vorbereitung\career-dojo` bleibt als Backup bis Löschfreigabe.
 
+## Neu auf `claude/feat-app-polish` (baut auf K3 auf, nicht gemerged)
+- Logo (Serif-Schriftzug + Goldquadrat, `src/components/site/Logo.tsx`), App-Icons per `node scripts/make-icons.mjs`.
+- iPhone: installierbare Web-App mit App-Modus (`is-app`, `web-only`/`app-only`), Installationshinweis; native
+  App vorbereitet, siehe `docs/ios-app.md` (braucht Mac oder Cloud-Build und Apple-Konto).
+- Login-Seite gekürzt, Profil neu geordnet (Attrappen entfernt: Sprache, Push, Lernzeit, Track, Marcus-Notizen),
+  K4 ohne Schein-Warteliste, „Freund herausfordern“ (`/q/[id]`, Teilen-Knopf am Lektionsende).
+- Offen, braucht Bestätigung: alte `src/app/favicon.ico` (Next-Standard) und ungenutzte Dateien
+  (`MarcusTestimonials.tsx`, `lib/testimonials.ts`) löschen; kürzere Mail-Vorlage in Supabase eintragen.
+
 ## Hinweise für Sessions
 - **Neuer Ordneraufbau (Phase 1, Branch `claude/chore-phase1-foundation`):** `src/features/<feature>/` (Komponenten, Logik in `lib/`), `src/content/` (Lektionen, Glossar, Recall-Bank), `src/lib/` nur Querschnitt. Die Karte in `CLAUDE.md` nennt noch die alten Pfade; Aktualisierung wartet auf Freigabe (Datei wird nicht mitten in einer Session geändert). Maßgeblich bis dahin: `docs/EDITING.md`.
 - Sessions in `C:\dev\career-dojo` starten; dann läuft die Vorschau (`career-dojo`, Port 3000) aus dem richtigen Ordner.

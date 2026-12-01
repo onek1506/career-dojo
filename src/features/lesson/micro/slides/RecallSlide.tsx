@@ -27,8 +27,8 @@ const RATING_LABELS: Record<SelfRating, string> = {
 
 const RATING_FEEDBACK: Record<SelfRating, string> = {
   knew: 'Sitzt. Kommt später wieder, mit mehr Abstand.',
-  partial: 'Fast — das kommt bald nochmal, etwas näher dran.',
-  unknown: 'Kein Problem, dafür ist Wiederholung da. Kommt morgen wieder.',
+  partial: 'Halb sitzt schon. Kommt bald noch einmal, mit kürzerem Abstand.',
+  unknown: 'Genau dafür ist Wiederholung da. Kommt morgen wieder.',
 };
 
 export default function RecallSlide({

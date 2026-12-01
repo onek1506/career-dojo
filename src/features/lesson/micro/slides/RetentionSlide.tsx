@@ -9,6 +9,7 @@ import { useAuth } from '@/lib/supabase/AuthProvider';
 import { getProfile, saveProfile } from '@/features/onboarding/lib/profile';
 import { INTERVAL_STAGE_DAYS, toMasteryCategory } from '@/lib/mastery/config';
 import { rich } from '../rich';
+import ShareQuestion from './ShareQuestion';
 import type { MicroRetentionResults, RetentionSlide as RetentionSlideData } from '../types';
 
 interface Props {
@@ -18,6 +19,8 @@ interface Props {
   onBack: () => void;
   onNext: () => void;
   results?: MicroRetentionResults;
+  /** A question of this lesson that can be shared as a challenge link. */
+  shareQuestionId?: string | null;
 }
 
 const mono = 'font-[family-name:var(--font-is-mono)]';
@@ -36,7 +39,15 @@ function daysUntil(isoDate: string): number {
  * step. No XP, no score circle; the interview date is asked here once, after
  * the first success, because it turns practice into a plan.
  */
-export default function RetentionSlide({ slide, currentStep, totalSteps, onBack, onNext, results }: Props) {
+export default function RetentionSlide({
+  slide,
+  currentStep,
+  totalSteps,
+  onBack,
+  onNext,
+  results,
+  shareQuestionId,
+}: Props) {
   const router = useRouter();
   const { user } = useAuth();
 
@@ -145,6 +156,8 @@ export default function RetentionSlide({ slide, currentStep, totalSteps, onBack,
             )}
           </section>
         )}
+
+        {shareQuestionId && <ShareQuestion questionId={shareQuestionId} />}
 
         <button
           type="button"

@@ -100,8 +100,7 @@ export default function TodaySessionPage() {
         <div className="text-center flex flex-col gap-4 max-w-sm">
           <p className="font-[family-name:var(--font-is-serif)] text-2xl">Session geschafft.</p>
           <p className="font-[family-name:var(--font-is-sans)] text-sm text-is-text-secondary">
-            Kein neuer Stoff heute — du bist mit deinem Baum auf dem aktuellen Stand oder dran, ihn
-            zu Ende zu bringen.
+            Für heute ist alles wiederholt. Neuer Stoff wartet im Kurs, wenn du magst.
           </p>
           <div className="flex gap-3 justify-center">
             <Link href="/home" className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-secondary underline underline-offset-4">

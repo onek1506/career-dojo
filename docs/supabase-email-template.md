@@ -8,17 +8,13 @@ Supabase Dashboard → Projekt → Authentication → Emails (bzw. Email Templat
 
 ## Betreff
 ```
-Dein Code für Career-Dojo: {{ .Token }}
+{{ .Token }} ist dein Career-Dojo-Code
 ```
 
-## Inhalt (HTML)
+## Inhalt (HTML, kurz)
 ```html
-<h2>Dein Anmeldecode</h2>
-<p>Tipp diesen Code in Career-Dojo ein:</p>
-<p style="font-size:28px;letter-spacing:6px;font-weight:bold;font-family:monospace">{{ .Token }}</p>
-<p>Du kannst dich auch über diesen Link anmelden, wenn du die Mail auf demselben Gerät öffnest:
-<a href="{{ .ConfirmationURL }}">Anmelden</a></p>
-<p>Du hast keinen Code angefordert? Dann ignoriere diese Mail einfach.</p>
+<p style="font-size:32px;letter-spacing:6px;font-weight:bold;font-family:monospace">{{ .Token }}</p>
+<p>Gib den Code in Career Dojo ein. Auf diesem Gerät geht auch: <a href="{{ .ConfirmationURL }}">direkt anmelden</a>.</p>
 ```
 
 ## Außerdem (Stand 2026-12-01 eingetragen)

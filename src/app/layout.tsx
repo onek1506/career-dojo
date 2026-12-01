@@ -6,7 +6,10 @@ import ThemeInit from "@/components/ThemeInit";
 import { AuthProvider } from "@/lib/supabase/AuthProvider";
 import { SITE_URL } from "@/lib/site-url";
 
+// Also marks the installed app (home-screen / standalone) with a class before
+// first paint, so CSS can drop web-only parts like the marketing sections.
 const ROOT_ROUTING_SCRIPT = `(function(){try{
+if((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone){document.documentElement.classList.add('is-app');}
 if(location.pathname!=='/')return;
 var h=location.hash;
 if(h&&(h.indexOf('access_token=')>-1||h.indexOf('error=')>-1)){location.replace('/auth/callback'+h);return;}
@@ -47,10 +50,10 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
       { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
-      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
     ],
-    apple: [{ url: "/icon-192.png", sizes: "192x192" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
 };
 

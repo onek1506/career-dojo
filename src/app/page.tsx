@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { LANDING } from '@/features/landing/content';
 import EntryQuestion, { type EntryQuestionData } from '@/features/landing/EntryQuestion';
+import InstallHint from '@/features/landing/InstallHint';
 import { SiteFooter, SiteHeader } from '@/components/site/SiteChrome';
 import { MICRO_LESSONS } from '@/features/lesson/micro/registry';
 
@@ -62,9 +63,17 @@ export default function LandingPage() {
             hardest={hero.hardest}
             levelLink={hero.levelLink}
           />
+          <InstallHint />
+          <p className="app-only font-[family-name:var(--font-is-sans)] text-sm text-is-text-secondary">
+            Du hast schon ein Konto?{" "}
+            <a href="/auth/gate" className="text-is-text-primary underline underline-offset-4">
+              Anmelden
+            </a>{" "}
+            und dein Fortschritt ist wieder da.
+          </p>
         </section>
 
-        <section className="py-12 border-t border-is-bg-border flex flex-col gap-6">
+        <section className="web-only py-12 border-t border-is-bg-border flex flex-col gap-6">
           <h2 className={`${serif} text-3xl`}>{method.title}</h2>
           <p className={`${sans} text-base text-is-text-secondary leading-relaxed max-w-xl`}>{method.body}</p>
           <ol className={`${mono} text-xs sm:text-sm flex flex-wrap gap-x-2 gap-y-1 text-is-text-muted`}>
@@ -77,7 +86,7 @@ export default function LandingPage() {
           </ol>
         </section>
 
-        <section className="py-12 border-t border-is-bg-border flex flex-col gap-6">
+        <section className="web-only py-12 border-t border-is-bg-border flex flex-col gap-6">
           <h2 className={`${serif} text-3xl`}>{contents.title}</h2>
           <dl className="flex flex-col">
             {contents.levels.map((level) => (
@@ -96,7 +105,7 @@ export default function LandingPage() {
           <p className={`${sans} text-sm text-is-text-muted`}>{contents.note}</p>
         </section>
 
-        <section className="py-12 border-t border-is-bg-border flex flex-col gap-6 pb-20">
+        <section className="web-only py-12 border-t border-is-bg-border flex flex-col gap-6 pb-20">
           <h2 className={`${serif} text-3xl`}>{faq.title}</h2>
           <dl className="flex flex-col gap-6">
             {faq.items.map((item) => (

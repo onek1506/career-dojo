@@ -18,6 +18,7 @@ import MicroSlideView from './MicroSlideView';
 import { microTotalXp, microAccuracy, calculateQuizXp } from './xp';
 import { takeHandoff } from '@/features/lesson/lib/handoff';
 import { resolveEntryStep } from './entry-step';
+import { shareableQuestionId } from '@/features/landing/lib/shared-questions';
 import { isGradedSlide as isGraded, type MicroLessonData, type MicroRetentionResults, type QuizResult } from './types';
 
 
@@ -227,6 +228,7 @@ export default function MicroLesson({ data }: { data: MicroLessonData }) {
         results={results}
         recallHardness={recallHardness}
         onRecall={handleRecall}
+        shareQuestionId={shareableQuestionId(data)}
       />
     </LessonGuideProvider>
   );

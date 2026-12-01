@@ -297,3 +297,9 @@ body {
   animation: flame-flicker 0.5s ease-in-out infinite;
   display: inline-block;
 }
+
+/* Installed app (home screen, standalone): the root layout adds .is-app before
+   first paint. Web-only parts such as the marketing sections disappear there. */
+.is-app .web-only { display: none !important; }
+.app-only { display: none; }
+.is-app .app-only { display: revert; }
