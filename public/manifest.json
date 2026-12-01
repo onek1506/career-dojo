@@ -1,11 +1,12 @@
 {
-  "name": "CareerDojo",
-  "short_name": "CareerDojo",
-  "description": "Master Finance Interviews",
+  "name": "Career Dojo",
+  "short_name": "Career Dojo",
+  "description": "Kostenlose Vorbereitung auf Finance-Interviews",
+  "lang": "de",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#1a1a2e",
-  "theme_color": "#58cc02",
+  "background_color": "#0A0A0B",
+  "theme_color": "#0A0A0B",
   "orientation": "portrait",
   "scope": "/",
   "icons": [

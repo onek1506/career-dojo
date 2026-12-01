@@ -1,96 +1,68 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
-import {
-  getUserState,
-  getDaysUntilInterview,
-  getStreakStatus,
-  type UserState,
-} from '@/lib/home/user-state';
-import { getNextLesson, getLessonById } from '@/lib/home/lesson-registry';
-import { getMarcusDailyMessage } from '@/lib/home/marcus-messages';
-import { getProfile } from '@/lib/onboarding/profile';
-import BottomNav from '@/components/home/BottomNav';
-import MarcusDailyMessage from '@/components/home/MarcusDailyMessage';
-import NextLessonCard from '@/components/home/NextLessonCard';
-import TodaySessionCard from '@/components/home/TodaySessionCard';
-import StreakBar from '@/components/home/StreakBar';
-import InterviewCountdown from '@/components/home/InterviewCountdown';
+import { getUserState, getDaysUntilInterview, getStreakStatus, type UserState } from '@/features/home/lib/user-state';
+import { getNextLesson, getLessonById } from '@/features/home/lib/lesson-registry';
+import { getMarcusDailyMessage } from '@/features/home/lib/marcus-messages';
+import { getProfile } from '@/features/onboarding/lib/profile';
+import { readResume, type LessonResume } from '@/features/lesson/lib/resume';
+import { useAuth } from '@/lib/supabase/AuthProvider';
+import BottomNav from '@/features/home/BottomNav';
+import TodayTask from '@/features/home/TodayTask';
+import HomeStatus from '@/features/home/HomeStatus';
+import MarcusNote from '@/features/lesson/MarcusNote';
 
+/**
+ * Home = one task. Big: today's task and its button. Below, quiet: belt,
+ * streak, interview date. Marcus only speaks when he has something specific.
+ */
 export default function HomePage() {
-  const router = useRouter();
+  const { user } = useAuth();
   const [state, setState] = useState<UserState | null>(null);
+  const [resume, setResume] = useState<LessonResume | null>(null);
 
   useEffect(() => {
+    // localStorage-backed state is only readable after mount.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setState(getUserState());
+    setResume(readResume());
   }, []);
 
   if (!state) {
-    return (
-      <div
-        className="h-screen flex items-center justify-center"
-        style={{ background: 'var(--is-bg-primary)', color: 'var(--is-text-muted)' }}
-      >
-        <span className="font-[family-name:var(--font-is-mono)] text-sm">Lade…</span>
-      </div>
-    );
+    return <div className="h-screen" style={{ background: 'var(--is-bg-primary)' }} />;
   }
 
   const entryCategory = getProfile().entryCategory;
-  const showSessionCard = entryCategory === 'k1' || entryCategory === 'k2' || entryCategory === 'k3';
-  const nextLesson = getNextLesson(state.completedLessons, state.skillProfile);
+  const useSession = entryCategory === 'k1' || entryCategory === 'k2' || entryCategory === 'k3';
+  const nextLesson = getNextLesson(state.completedLessons, state.skillProfile) ?? null;
   const daysUntilInterview = getDaysUntilInterview(state.interviewDate);
   const streakStatus = getStreakStatus(state.lastActiveDate);
-
   const lastCompletedId = state.completedLessons[state.completedLessons.length - 1];
-  const lastLessonTitle = lastCompletedId ? getLessonById(lastCompletedId)?.title : undefined;
 
   const marcusMessage = getMarcusDailyMessage({
     streakStatus,
     streakDays: state.streakDays,
     daysUntilInterview,
     completedCount: state.completedLessons.length,
-    lastLessonTitle,
+    lastLessonTitle: lastCompletedId ? getLessonById(lastCompletedId)?.title : undefined,
   });
 
   return (
-    <div
-      className="min-h-screen flex flex-col"
-      style={{ background: 'var(--is-bg-primary)', color: 'var(--is-text-primary)' }}
-    >
+    <div className="min-h-screen flex flex-col bg-is-bg-primary text-is-text-primary">
       <main className="flex-1 overflow-y-auto pb-24">
-        <div className="max-w-2xl mx-auto px-6 pt-[max(3rem,env(safe-area-inset-top))] flex flex-col gap-6">
-          <MarcusDailyMessage message={marcusMessage} />
-
-          {showSessionCard ? (
-            <TodaySessionCard />
-          ) : nextLesson ? (
-            <NextLessonCard lesson={nextLesson} onStart={() => router.push(nextLesson.route)} />
-          ) : (
-            <AllLessonsCompleteCard />
-          )}
-
-          <StreakBar days={state.streakDays} status={streakStatus} targetDays={30} />
-
-          {daysUntilInterview !== null && <InterviewCountdown days={daysUntilInterview} />}
+        <div className="max-w-xl mx-auto px-4 sm:px-6 pt-[max(3rem,env(safe-area-inset-top))] flex flex-col gap-10">
+          <TodayTask resume={resume} useSession={useSession} nextLesson={nextLesson} />
+          {marcusMessage && <MarcusNote body={marcusMessage} />}
+          <HomeStatus
+            streakDays={state.streakDays}
+            streakStatus={streakStatus}
+            daysUntilInterview={daysUntilInterview}
+            signedIn={Boolean(user)}
+          />
         </div>
       </main>
 
       <BottomNav />
     </div>
-  );
-}
-
-function AllLessonsCompleteCard() {
-  return (
-    <section className="bg-is-bg-secondary border border-is-bg-border rounded-xl p-6 text-center">
-      <p className="font-[family-name:var(--font-is-serif)] text-xl text-is-text-primary">
-        Alle verfügbaren Lektionen abgeschlossen.
-      </p>
-      <p className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted mt-2 uppercase tracking-wider">
-        Mehr Inhalte folgen.
-      </p>
-    </section>
   );
 }

@@ -1,16 +1,16 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { getUserState, type UserState } from '@/lib/home/user-state';
-import { getStoredTestimonials, type MarcusTestimonial } from '@/lib/profile/testimonials';
-import { saveProfile } from '@/lib/onboarding/profile';
-import { LEVEL_LABELS } from '@/lib/stats/stats-utils';
-import BottomNav from '@/components/home/BottomNav';
-import IdentityHeader from '@/components/profile/IdentityHeader';
-import MarcusTestimonials from '@/components/profile/MarcusTestimonials';
-import InterviewDateEditor from '@/components/profile/InterviewDateEditor';
-import SettingsSection from '@/components/profile/SettingsSection';
-import AccountSection from '@/components/profile/AccountSection';
+import { getUserState, type UserState } from '@/features/home/lib/user-state';
+import { getStoredTestimonials, type MarcusTestimonial } from '@/features/profile/lib/testimonials';
+import { saveProfile } from '@/features/onboarding/lib/profile';
+import BottomNav from '@/features/home/BottomNav';
+import IdentityHeader from '@/features/profile/IdentityHeader';
+import MarcusTestimonials from '@/features/profile/MarcusTestimonials';
+import InterviewDateEditor from '@/features/profile/InterviewDateEditor';
+import SettingsSection from '@/features/profile/SettingsSection';
+import AccountSection from '@/features/profile/AccountSection';
+import DataSection from '@/features/profile/DataSection';
 
 export default function ProfilePage() {
   const [state, setState] = useState<UserState | null>(null);
@@ -32,7 +32,6 @@ export default function ProfilePage() {
     );
   }
 
-  const levelInfo = LEVEL_LABELS[state.currentLevel] ?? LEVEL_LABELS[1];
 
   const handleInterviewDate = (date: string | null) => {
     saveProfile({ interviewDate: date });
@@ -47,15 +46,14 @@ export default function ProfilePage() {
       <main className="flex-1 overflow-y-auto pb-24">
         <div className="max-w-2xl mx-auto px-6 pt-[max(2.5rem,env(safe-area-inset-top))] flex flex-col gap-8">
           <IdentityHeader
-            statusTitle={levelInfo.title}
             streakDays={state.streakDays}
-            totalXp={state.totalXp}
             completedLessons={(state.completedLessons ?? []).length}
           />
           <MarcusTestimonials testimonials={testimonials} />
           <InterviewDateEditor currentDate={state.interviewDate} onSave={handleInterviewDate} />
           <AccountSection />
           <SettingsSection />
+          <DataSection />
         </div>
       </main>
       <BottomNav />

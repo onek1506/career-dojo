@@ -2,63 +2,51 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { getUserState } from '@/lib/home/user-state';
-import { groupLessonsByModule, type ModuleGroup } from '@/lib/course/course-utils';
-import BottomNav from '@/components/home/BottomNav';
-import ModuleSection from '@/components/course/ModuleSection';
+import { getUserState } from '@/features/home/lib/user-state';
+import { getNextLesson } from '@/features/home/lib/lesson-registry';
+import { groupLessonsByModule, type ModuleGroup } from '@/features/course/lib/course-utils';
+import BottomNav from '@/features/home/BottomNav';
+import ModuleSection from '@/features/course/ModuleSection';
 
+/** The course as one line of stations; only the next lesson is highlighted. */
 export default function CoursePage() {
   const router = useRouter();
-  const [modules, setModules] = useState<ModuleGroup[]>([]);
+  const [modules, setModules] = useState<ModuleGroup[] | null>(null);
   const [completedIds, setCompletedIds] = useState<string[]>([]);
-  const [hydrated, setHydrated] = useState(false);
+  const [nextLessonId, setNextLessonId] = useState<string | null>(null);
 
   useEffect(() => {
+    // Progress lives in localStorage, readable only after mount.
     const state = getUserState();
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setCompletedIds(state.completedLessons);
+    setNextLessonId(getNextLesson(state.completedLessons, state.skillProfile)?.id ?? null);
     setModules(groupLessonsByModule(state.completedLessons, state.skillProfile));
-    setHydrated(true);
   }, []);
 
-  if (!hydrated) {
-    return (
-      <div
-        className="h-screen flex items-center justify-center"
-        style={{ background: 'var(--is-bg-primary)', color: 'var(--is-text-muted)' }}
-      >
-        <span className="font-[family-name:var(--font-is-mono)] text-sm">Lade…</span>
-      </div>
-    );
+  if (!modules) {
+    return <div className="h-screen" style={{ background: 'var(--is-bg-primary)' }} />;
   }
 
   return (
-    <div
-      className="min-h-screen flex flex-col"
-      style={{ background: 'var(--is-bg-primary)', color: 'var(--is-text-primary)' }}
-    >
+    <div className="min-h-screen flex flex-col bg-is-bg-primary text-is-text-primary">
       <main className="flex-1 overflow-y-auto pb-24">
-        <div className="max-w-2xl mx-auto px-6 pt-[max(2.5rem,env(safe-area-inset-top))]">
-          <header className="mb-8">
-            <p className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted uppercase tracking-wider">
-              DEIN LERNPFAD
-            </p>
-            <h1 className="font-[family-name:var(--font-is-serif)] text-4xl text-is-text-primary mt-2">
-              Kurs
-            </h1>
-          </header>
-
-          <div className="flex flex-col gap-10">
+        <div className="max-w-xl mx-auto px-4 sm:px-6 pt-[max(2.5rem,env(safe-area-inset-top))]">
+          <h1 className="font-[family-name:var(--font-is-serif)] text-4xl text-is-text-primary mb-10">Kurs</h1>
+          <div className="flex flex-col gap-12">
             {modules.map((module) => (
               <ModuleSection
                 key={module.moduleId}
                 module={module}
                 completedIds={completedIds}
+                nextLessonId={nextLessonId}
                 onLessonClick={(route) => router.push(route)}
               />
             ))}
           </div>
         </div>
       </main>
+
       <BottomNav />
     </div>
   );

@@ -3,7 +3,8 @@
 import { Suspense, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useAuth } from '@/lib/supabase/AuthProvider';
-import { getProfile } from '@/lib/onboarding/profile';
+import { getProfile } from '@/features/onboarding/lib/profile';
+import { safeNext } from '@/lib/auth/safe-next';
 
 function CallbackContent() {
   const router = useRouter();
@@ -13,7 +14,7 @@ function CallbackContent() {
 
   useEffect(() => {
     if (loading) return;
-    const next = params.get('next') || '/course';
+    const next = safeNext(params.get('next'));
     if (user) {
       // First successful login this browser has seen a goal/timeframe or a
       // dismissal for: ask once, framed as a motivational step, before

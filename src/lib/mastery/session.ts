@@ -9,10 +9,10 @@
 // always matches what's really there.
 // ============================================================
 
-import { MICRO_LESSONS } from '@/components/lesson/micro/registry';
+import { MICRO_LESSONS } from '@/features/lesson/micro/registry';
 import { getDueConcepts, type DueConcept } from './engine';
 import { SESSION_MIX, type MasteryCategory } from './config';
-import { hasRecallContent } from './recall-bank';
+import { hasRecallContent } from '@/content/recall-bank';
 
 /** First not-yet-completed lesson id in this category, in registry order. */
 export function getNextLessonId(category: MasteryCategory, completedLessons: string[]): string | null {

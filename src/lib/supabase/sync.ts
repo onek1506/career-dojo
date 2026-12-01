@@ -22,7 +22,7 @@ import {
   type EntryCategory,
   type Goal,
   type GoalTimeframe,
-} from '../onboarding/profile';
+} from '@/features/onboarding/lib/profile';
 
 const MIGRATION_FLAG_KEY = 'career-dojo-migrated';
 

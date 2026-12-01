@@ -1,19 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Inter, JetBrains_Mono, Instrument_Serif } from "next/font/google";
+import { Inter, JetBrains_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import ThemeInit from "@/components/ThemeInit";
 import { AuthProvider } from "@/lib/supabase/AuthProvider";
+import { SITE_URL } from "@/lib/site-url";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const ROOT_ROUTING_SCRIPT = `(function(){try{
+if(location.pathname!=='/')return;
+var h=location.hash;
+if(h&&(h.indexOf('access_token=')>-1||h.indexOf('error=')>-1)){location.replace('/auth/callback'+h);return;}
+var p=JSON.parse(localStorage.getItem('career_dojo_profile')||'null');
+if(p&&p.onboardingCompletedAt){location.replace('/home');}
+}catch(e){}})();`;
 
 const inter = Inter({
   variable: "--font-inter",
@@ -30,18 +29,21 @@ const jetbrainsMono = JetBrains_Mono({
 const instrumentSerif = Instrument_Serif({
   variable: "--font-instrument",
   weight: "400",
+  style: ["normal", "italic"],
   subsets: ["latin"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "CareerDojo — Master Finance Interviews",
-  description: "Duolingo-style app for Investment Banking, Consulting & PE interview prep",
+  metadataBase: new URL(SITE_URL),
+  title: { default: "Career Dojo", template: "%s · Career Dojo" },
+  description:
+    "Kostenlose Vorbereitung auf Finance-Interviews: Accounting, Bewertung, M&A und LBO in kurzen Lektionen, mit Wiederholung zur richtigen Zeit.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "CareerDojo",
+    title: "Career Dojo",
   },
   icons: {
     icon: [
@@ -68,7 +70,7 @@ export default function RootLayout({
   return (
     <html
       lang="de"
-      className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} h-full antialiased`}
+      className={`${inter.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
@@ -81,6 +83,11 @@ export default function RootLayout({
             __html: `(function(){try{var s=localStorage.getItem('career-dojo-progress');if(!s)return;var d=JSON.parse(s);if(d&&d.theme==='light'){document.documentElement.setAttribute('data-theme','light');}}catch(e){}})();`,
           }}
         />
+        {/* Root routing before first paint, only on "/": magic-link hashes
+            that fell back to the Site URL go to /auth/callback; returning
+            learners skip the landing page and go to /home. Lives here, not
+            in the page body, so React never renders a <script> on the client. */}
+        <script dangerouslySetInnerHTML={{ __html: ROOT_ROUTING_SCRIPT }} />
       </head>
       <body
         className="min-h-full flex flex-col bg-[var(--bg)] text-[var(--text-primary)]"

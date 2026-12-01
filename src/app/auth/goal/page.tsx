@@ -4,8 +4,9 @@ import { Suspense, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useAuth } from '@/lib/supabase/AuthProvider';
 import { useStore } from '@/lib/store';
-import { saveProfile, type Goal, type GoalTimeframe } from '@/lib/onboarding/profile';
+import { saveProfile, type Goal, type GoalTimeframe } from '@/features/onboarding/lib/profile';
 import { pushProfile } from '@/lib/supabase/sync';
+import { safeNext } from '@/lib/auth/safe-next';
 
 const GOAL_OPTIONS: { id: Goal; label: string }[] = [
   { id: 'spring_week', label: 'Spring Week' },
@@ -23,7 +24,7 @@ const TIMEFRAME_OPTIONS: { id: GoalTimeframe; label: string }[] = [
 function GoalContent() {
   const router = useRouter();
   const params = useSearchParams();
-  const next = params.get('next') || '/course';
+  const next = safeNext(params.get('next'));
   const { user } = useAuth();
   const { progress } = useStore();
 
@@ -53,14 +54,14 @@ function GoalContent() {
       <main className="flex-1 flex items-center justify-center px-4 sm:px-6 py-10">
         <div className="w-full max-w-md flex flex-col gap-6">
           <div
-            className="bg-is-bg-secondary border-l-2 border-is-accent rounded-r-lg p-4"
+            className="bg-is-bg-secondary border-l border-is-gold rounded-r-lg p-4"
             role="note"
             aria-label="Notiz von Marcus Hart"
           >
             <div className="flex items-center gap-2 mb-2">
               <div
                 aria-hidden
-                className="flex items-center justify-center w-7 h-7 rounded-full border border-is-accent text-is-text-primary text-[10px] font-[family-name:var(--font-is-mono)] tracking-wider"
+                className="flex items-center justify-center w-7 h-7 rounded-full border border-is-gold text-is-text-primary text-[10px] font-[family-name:var(--font-is-mono)] tracking-wider"
                 style={{ background: 'var(--is-bg-tertiary)' }}
               >
                 MH
@@ -88,7 +89,7 @@ function GoalContent() {
                   className={[
                     'px-4 py-2.5 min-h-[44px] rounded-lg text-sm font-[family-name:var(--font-is-sans)] border transition-colors duration-200',
                     goal === opt.id
-                      ? 'bg-is-accent-muted border-is-accent text-is-text-primary'
+                      ? 'bg-is-bg-tertiary border-is-text-primary text-is-text-primary'
                       : 'bg-is-bg-secondary border-is-bg-border text-is-text-secondary hover:border-is-text-muted',
                   ].join(' ')}
                   aria-pressed={goal === opt.id}
@@ -101,7 +102,7 @@ function GoalContent() {
 
           <div className="flex flex-col gap-3">
             <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted tracking-wider uppercase">
-              Wann geht's ungefähr los
+              Wann geht’s ungefähr los
             </span>
             <div className="flex flex-wrap gap-2">
               {TIMEFRAME_OPTIONS.map((opt) => (
@@ -112,7 +113,7 @@ function GoalContent() {
                   className={[
                     'px-4 py-2.5 min-h-[44px] rounded-lg text-sm font-[family-name:var(--font-is-sans)] border transition-colors duration-200',
                     timeframe === opt.id
-                      ? 'bg-is-accent-muted border-is-accent text-is-text-primary'
+                      ? 'bg-is-bg-tertiary border-is-text-primary text-is-text-primary'
                       : 'bg-is-bg-secondary border-is-bg-border text-is-text-secondary hover:border-is-text-muted',
                   ].join(' ')}
                   aria-pressed={timeframe === opt.id}

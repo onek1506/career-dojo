@@ -124,6 +124,26 @@ export async function recordConceptAttempt(params: {
   }
 }
 
+/** Current spaced-repetition stage per concept tag for this user (empty when offline/logged out). */
+export async function getMasteryStages(userId: string): Promise<Record<string, number>> {
+  const supabase = getSupabaseClient();
+  if (!supabase) return {};
+  try {
+    const { data, error } = await supabase
+      .from('concept_mastery')
+      .select('concept_tag, interval_stage')
+      .eq('user_id', userId);
+    if (error) {
+      console.error('[mastery] getMasteryStages failed', error.message);
+      return {};
+    }
+    return Object.fromEntries((data ?? []).map((r) => [r.concept_tag as string, r.interval_stage as number]));
+  } catch (err) {
+    console.error('[mastery] getMasteryStages threw', err);
+    return {};
+  }
+}
+
 export interface DueConcept {
   conceptTag: string;
   nextDueAt: string | null;

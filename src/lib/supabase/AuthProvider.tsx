@@ -17,6 +17,13 @@ interface AuthContextValue {
   loading: boolean;
   supabaseConfigured: boolean;
   signInWithEmail: (email: string, next?: string) => Promise<{ error: string | null }>;
+  // Verifies the 6-digit code from the same sign-in email, as an
+  // alternative to clicking the link — needed because some institutional
+  // mail gateways (e.g. university Safe Links scanners) pre-visit every
+  // link in an inbound email, silently consuming the single-use magic
+  // link before the user ever clicks it. A typed code can't be
+  // "clicked" by a scanner, so it survives that.
+  verifyEmailOtp: (email: string, token: string) => Promise<{ error: string | null }>;
   signOut: () => Promise<void>;
 }
 
@@ -63,6 +70,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return { error: error?.message ?? null };
   }, []);
 
+  const verifyEmailOtp = useCallback(async (email: string, token: string) => {
+    const supabase = getSupabaseClient();
+    if (!supabase) return { error: 'Supabase ist nicht konfiguriert.' };
+
+    const { error } = await supabase.auth.verifyOtp({ email, token, type: 'email' });
+    return { error: error?.message ?? null };
+  }, []);
+
   const signOut = useCallback(async () => {
     const supabase = getSupabaseClient();
     if (!supabase) return;
@@ -71,7 +86,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   return (
     <AuthContext.Provider
-      value={{ user, session, loading, supabaseConfigured: isSupabaseConfigured(), signInWithEmail, signOut }}
+      value={{
+        user,
+        session,
+        loading,
+        supabaseConfigured: isSupabaseConfigured(),
+        signInWithEmail,
+        verifyEmailOtp,
+        signOut,
+      }}
     >
       {children}
     </AuthContext.Provider>

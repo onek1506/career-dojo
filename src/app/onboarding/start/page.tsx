@@ -8,17 +8,12 @@ import {
   isOnboardingComplete,
   type UserProfile,
   type EntryCategory,
-} from '@/lib/onboarding/profile';
-import Welcome from '@/components/onboarding/entry/Welcome';
-import EarlyWin from '@/components/onboarding/entry/EarlyWin';
-import CategorySelect from '@/components/onboarding/entry/CategorySelect';
-import Ready from '@/components/onboarding/entry/Ready';
-import K4Orientation from '@/components/onboarding/entry/K4Orientation';
-
-const TOTAL_STEPS = 4;
+} from '@/features/onboarding/lib/profile';
+import CategorySelect from '@/features/onboarding/entry/CategorySelect';
+import K4Orientation from '@/features/onboarding/entry/K4Orientation';
 
 const CATEGORY_FIRST_LESSON: Record<Exclude<EntryCategory, 'k4'>, string> = {
-  k1: '/lesson/k1-orient-1-spielfeld',
+  k1: '/lesson/k1-start-jahreskarte',
   k2: '/lesson/k2-acc-1-bridge',
   k3: '/lesson/k3-acc-1-advanced-linkages',
 };
@@ -52,26 +47,26 @@ export default function OnboardingStartPage() {
     router.push(destination);
   };
 
+  // Only reached via "Einstieg selbst wählen" on the landing page, which
+  // already did the welcome job with a real question. So: pick the level,
+  // then straight into the first lesson (K4 gets its orientation screen).
   const goNext = () => {
-    if (currentStep < 2) {
-      setCurrentStep((s) => s + 1);
-      return;
-    }
-    if (currentStep === 2) {
-      setCurrentStep(3);
-      return;
-    }
-    // Step 3 (final): route depends on the chosen category.
-    const category = profile.entryCategory ?? 'k1';
+    // Read from storage: CategorySelect saves and calls onNext in the same
+    // tick, so the `profile` state here is still the pre-selection value.
+    const category = getProfile().entryCategory ?? 'k1';
     if (category === 'k4') {
-      finishOnboarding('/home');
-    } else {
-      finishOnboarding(CATEGORY_FIRST_LESSON[category]);
+      if (currentStep === 0) setCurrentStep(1);
+      else finishOnboarding('/home');
+      return;
     }
+    finishOnboarding(CATEGORY_FIRST_LESSON[category]);
   };
 
   const goBack = () => {
-    if (currentStep === 0) return;
+    if (currentStep === 0) {
+      router.push('/');
+      return;
+    }
     setCurrentStep((s) => s - 1);
   };
 
@@ -80,16 +75,14 @@ export default function OnboardingStartPage() {
 
   const stepProps = {
     currentStep: currentStep + 1,
-    totalSteps: TOTAL_STEPS,
+    totalSteps: profile.entryCategory === 'k4' ? 2 : 1,
     profile,
     updateProfile,
     onNext: goNext,
     onBack: goBack,
-    isFirst: currentStep === 0,
+    isFirst: false,
   };
 
-  if (currentStep === 0) return <Welcome {...stepProps} />;
-  if (currentStep === 1) return <EarlyWin {...stepProps} />;
-  if (currentStep === 2) return <CategorySelect {...stepProps} />;
-  return profile.entryCategory === 'k4' ? <K4Orientation {...stepProps} /> : <Ready {...stepProps} />;
+  if (currentStep === 0) return <CategorySelect {...stepProps} />;
+  return <K4Orientation {...stepProps} />;
 }
