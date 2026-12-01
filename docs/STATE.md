@@ -64,8 +64,9 @@ Stilguide (gezielte Eingriffe statt Neufassung) + typografische Apostrophe in de
    neue Einstiege aller 16 Lektionen (`scripts/k2-deal-hooks.mjs`), fünf Fallaufgaben mit festen Zahlen, K2 frei von
    Stil-Hinweisen. **K3 als Superday zum selben Deal** (Branch `claude/content-k3-superday`, Kettenende): 16 Einstiege,
    drei Fallaufgaben; alle 50 Lektionen ohne Stil-Hinweise. Offen: K2/K3-Multiple-Choice ohne Fehlerdiagnose.
-   **Merge vorbereitet:** lokaler Branch `merge-preview` = master + gesamte Kette, Build/Checks grün. Wartet auf
-   Supabase-Mail-Vorlage (Nutzer muss sich im Browser-Fenster bei Supabase anmelden), dann Push nach master.
+   **Live seit 2026-12-01:** master = gesamte Kette bis K2 (Merge-Commit d0e98f7), Vercel-Deployment geprüft.
+   Supabase-Mail-Vorlage mit Code ist eingetragen. Offen: echter Login-Test per Code, Site URL auf die Live-Domain
+   (siehe `docs/supabase-email-template.md`), „merge das“ für K3 (`claude/content-k3-superday`).
 1. Nach Freigabe der Muster: Stilguide-Eingriffe modulweise auf alle Lektionen (gezielt, nicht neu schreiben).
 2. Bindung Teil 2: Streak-Freeze, Erinnerungen (braucht SMTP/Domain), Freundes-Challenge.
 3. Analytics (PostHog EU + Einwilligung) und Rechtstexte, sobald Angaben/Keys vorliegen.

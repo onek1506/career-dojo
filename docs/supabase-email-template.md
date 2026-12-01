@@ -21,10 +21,12 @@ Dein Code für Career-Dojo: {{ .Token }}
 <p>Du hast keinen Code angefordert? Dann ignoriere diese Mail einfach.</p>
 ```
 
-## Außerdem
-Authentication → URL Configuration → Redirect URLs:
-- `http://localhost:3000/auth/callback`
-- die Produktions-URL mit `/auth/callback`
+## Außerdem (Stand 2026-12-01 eingetragen)
+Authentication → URL Configuration:
+- **Site URL:** `https://career-dojo.vercel.app` (nicht localhost: Supabase fällt darauf zurück, wenn eine Adresse
+  nicht erlaubt ist; so landete der Link früher auf localhost).
+- **Redirect URLs:** `https://career-dojo.vercel.app/**` und `http://localhost:3000/**`. Platzhalter, weil die App
+  `/auth/callback?next=…` mitschickt.
 
 Hinweis: Steht der Code im Betreff, sehen Nutzer ihn schon in der Benachrichtigung. Wer das nicht möchte, nimmt
 `{{ .Token }}` aus dem Betreff heraus.
