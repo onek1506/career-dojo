@@ -4,6 +4,10 @@ import HookSlide from './slides/HookSlide';
 import ConceptSlide from './slides/ConceptSlide';
 import MiniCheckSlide from './slides/MiniCheckSlide';
 import NumberSlide from './slides/NumberSlide';
+import OrderSlide from './slides/OrderSlide';
+import SpotErrorSlide from './slides/SpotErrorSlide';
+import EstimateSlide from './slides/EstimateSlide';
+import StatementsSlide from './slides/StatementsSlide';
 import RecallSlideComponent, { type SelfRating } from './slides/RecallSlide';
 import SummarySlide from './slides/SummarySlide';
 import RetentionSlide from './slides/RetentionSlide';
@@ -60,6 +64,20 @@ export default function MicroSlideView({
     case 'number':
       return (
         <NumberSlide slide={slide} {...nav} onAnswer={onAnswer} quizIndex={quizIndex} quizTotal={quizTotal} />
+      );
+    case 'order':
+      return <OrderSlide slide={slide} {...nav} onAnswer={onAnswer} quizIndex={quizIndex} quizTotal={quizTotal} />;
+    case 'spot-error':
+      return (
+        <SpotErrorSlide slide={slide} {...nav} onAnswer={onAnswer} quizIndex={quizIndex} quizTotal={quizTotal} />
+      );
+    case 'estimate':
+      return (
+        <EstimateSlide slide={slide} {...nav} onAnswer={onAnswer} quizIndex={quizIndex} quizTotal={quizTotal} />
+      );
+    case 'statements':
+      return (
+        <StatementsSlide slide={slide} {...nav} onAnswer={onAnswer} quizIndex={quizIndex} quizTotal={quizTotal} />
       );
     case 'recall':
       return (

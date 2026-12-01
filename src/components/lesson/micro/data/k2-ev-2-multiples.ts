@@ -121,6 +121,20 @@ export const k2EvMultiples: MicroLessonData = {
       ],
     },
     {
+      kind: 'estimate',
+      id: 'k2-ev2-estimate-industrial',
+      prompt:
+        'Ein reifes, mittelgroßes Industrieunternehmen mit stabilem, niedrigem Wachstum. Welches EV/EBITDA-Multiple ist für solche Firmen typischerweise plausibel?',
+      min: 2,
+      max: 25,
+      step: 0.5,
+      unit: 'x',
+      answer: 8,
+      accept: [6, 11],
+      solution:
+        'Reife Industrieunternehmen liegen meist grob im hohen einstelligen Bereich. Wachstumsstarke Software liegt deutlich darüber, schrumpfende Geschäfte darunter. Exakte Werte hängen von Markt, Zinsniveau und Zyklus ab; im Interview zählen Größenordnung und Begründung.',
+    },
+    {
       kind: 'retention',
       doneLabel: 'Lektion 05 abgeschlossen.',
       marcus: {

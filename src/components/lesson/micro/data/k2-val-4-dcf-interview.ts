@@ -132,6 +132,28 @@ export const k2ValDcfInterview: MicroLessonData = {
       ],
     },
     {
+      kind: 'spot-error',
+      id: 'k2-val4-spot-wacc',
+      prompt: 'Ein Kandidat beantwortet „Walk me through a DCF“. Ein Satz ist fachlich falsch. Welcher?',
+      sentences: [
+        'Zuerst projiziere ich die unlevered Free Cash Flows für etwa fünf Jahre.',
+        'Danach schätze ich einen Terminal Value, entweder über eine ewige Wachstumsrate oder über ein Exit-Multiple.',
+        'Cash Flows und Terminal Value zinse ich mit den Eigenkapitalkosten auf heute ab.',
+        'Die Summe ist der Enterprise Value.',
+        'Ziehe ich die Nettoverschuldung ab und teile durch die Aktienanzahl, habe ich den Wert je Aktie.',
+      ],
+      errorIndex: 2,
+      feedback: [
+        'Dieser Satz stimmt. Fünf Jahre Projektion sind der Standard.',
+        'Dieser Satz stimmt. Beide Methoden sind üblich.',
+        'Unlevered Cash Flows gehören allen Kapitalgebern, also wird mit dem WACC abgezinst. Eigenkapitalkosten passen nur zu levered Cash Flows.',
+        'Dieser Satz stimmt, solange vorher mit dem WACC abgezinst wurde.',
+        'Dieser Satz stimmt. Equity-Brücke, dann Wert je Aktie.',
+      ],
+      solution:
+        'Richtig wäre: „… zinse ich mit dem WACC auf heute ab.“ Mit Eigenkapitalkosten abgezinste, levered Cash Flows führen direkt zum Equity Value, nicht zum Enterprise Value.',
+    },
+    {
       kind: 'retention',
       doneLabel: 'Lektion 09 abgeschlossen.',
       marcus: {

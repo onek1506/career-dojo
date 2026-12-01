@@ -123,14 +123,87 @@ export interface NumberSlide {
   baseXp?: number; // default 10
 }
 
+// --- Task formats (redesign Etappe 5) -----------------------------------
+// All graded: two attempts like a mini-check unless noted.
+
+/**
+ * Put steps in order by tapping them. With `distractors`, the learner picks
+ * only the right steps (e.g. "build the best answer from these sentences").
+ */
+export interface OrderSlide {
+  kind: 'order';
+  id: string;
+  conceptTag?: string;
+  prompt: string;
+  items: string[]; // the correct steps, in the correct order
+  distractors?: string[]; // plausible steps that do not belong
+  solution: string;
+  baseXp?: number;
+}
+
+/** A candidate's answer, one sentence is wrong: tap it. */
+export interface SpotErrorSlide {
+  kind: 'spot-error';
+  id: string;
+  conceptTag?: string;
+  prompt: string;
+  sentences: string[];
+  errorIndex: number;
+  feedback?: string[]; // optional, aligned with `sentences`: why that one is (not) the error
+  solution: string; // what the wrong sentence should have said
+  baseXp?: number;
+}
+
+/** Estimate an order of magnitude with a slider. One attempt; scored by range. */
+export interface EstimateSlide {
+  kind: 'estimate';
+  id: string;
+  conceptTag?: string;
+  prompt: string;
+  min: number;
+  max: number;
+  step: number;
+  unit?: string; // e.g. 'x' or '%'
+  answer: number; // the reference value shown afterwards
+  accept: [number, number]; // inclusive range that counts as correct
+  solution: string;
+  baseXp?: number;
+}
+
+/** The classic interview drill: the effect on several lines at once. */
+export interface StatementsSlide {
+  kind: 'statements';
+  id: string;
+  conceptTag?: string;
+  prompt: string;
+  rows: { label: string; answer: number }[];
+  tolerance?: number;
+  unit?: string;
+  solution: string;
+  baseXp?: number;
+}
+
 export type MicroSlide =
   | HookSlide
   | ConceptSlide
   | MiniCheckSlide
   | NumberSlide
+  | OrderSlide
+  | SpotErrorSlide
+  | EstimateSlide
+  | StatementsSlide
   | RecallSlide
   | SummarySlide
   | RetentionSlide;
+
+/** Slides with a right/wrong answer that count towards the lesson score. */
+export type GradedSlide = MiniCheckSlide | NumberSlide | OrderSlide | SpotErrorSlide | EstimateSlide | StatementsSlide;
+
+export const GRADED_KINDS = ['minicheck', 'number', 'order', 'spot-error', 'estimate', 'statements'] as const;
+
+export function isGradedSlide(slide: MicroSlide): slide is GradedSlide {
+  return (GRADED_KINDS as readonly string[]).includes(slide.kind);
+}
 
 // --- Lesson container ----------------------------------------------------
 

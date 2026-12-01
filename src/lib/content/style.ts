@@ -42,6 +42,14 @@ export function slideTexts(slide: MicroSlide): string[] {
       ];
     case 'number':
       return [slide.prompt, slide.solution, slide.marcusCorrect ?? '', ...(slide.hints ?? []).map((h) => h.text)];
+    case 'order':
+      return [slide.prompt, ...slide.items, ...(slide.distractors ?? []), slide.solution];
+    case 'spot-error':
+      return [slide.prompt, ...slide.sentences, ...(slide.feedback ?? []), slide.solution];
+    case 'estimate':
+      return [slide.prompt, slide.solution];
+    case 'statements':
+      return [slide.prompt, ...slide.rows.map((r) => r.label), slide.solution];
     case 'recall':
       return [slide.prompt, slide.modelAnswer, slide.hint ?? ''];
     case 'retention':

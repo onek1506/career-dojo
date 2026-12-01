@@ -89,6 +89,16 @@ export const k2ValDcfMechanik: MicroLessonData = {
       ],
     },
     {
+      kind: 'order',
+      id: 'k2-val1-order-fcf',
+      prompt:
+        'Bring die Bausteine des Unlevered Free Cash Flow in die Reihenfolge, in der du sie im Interview nennst. Einer gehört nicht hinein.',
+      items: ['EBIT', 'Steuern abziehen: NOPAT', 'D&A addieren', 'CapEx abziehen', 'Zunahme Working Capital abziehen'],
+      distractors: ['Zinsen abziehen'],
+      solution:
+        'EBIT, Steuern abziehen (NOPAT), D&A addieren, CapEx abziehen, Zunahme Working Capital abziehen. Zinsen gehören nicht hinein: unlevered heißt vor Finanzierung.',
+    },
+    {
       kind: 'retention',
       doneLabel: 'Lektion 06 abgeschlossen.',
       marcus: {

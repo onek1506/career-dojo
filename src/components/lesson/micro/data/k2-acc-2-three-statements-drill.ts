@@ -111,6 +111,22 @@ export const k2AccDrill: MicroLessonData = {
       ],
     },
     {
+      kind: 'statements',
+      id: 'k2-l2-statements-ar',
+      prompt:
+        'Die Firma stellt eine Rechnung über 20 Mio. €, der Kunde zahlt erst im Folgequartal. Keine Kosten, Steuersatz 30 %, Steuern sofort bezahlt. Trag die Änderungen ein.',
+      unit: 'Mio. €',
+      rows: [
+        { label: 'Net Income', answer: 14 },
+        { label: 'Operativer Cash Flow', answer: -6 },
+        { label: 'Forderungen', answer: 20 },
+        { label: 'Cash', answer: -6 },
+        { label: 'Eigenkapital', answer: 14 },
+      ],
+      solution:
+        'GuV: Umsatz +20, Steuern −6, Net Income +14. Cash Flow: +14, die Forderungen binden 20, also −6. Bilanz: Forderungen +20, Cash −6, zusammen +14; Eigenkapital +14. Beide Seiten steigen um 14.',
+    },
+    {
       kind: 'retention',
       doneLabel: 'Lektion 02 abgeschlossen.',
       marcus: {

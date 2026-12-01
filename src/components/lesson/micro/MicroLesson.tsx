@@ -18,19 +18,7 @@ import MicroSlideView from './MicroSlideView';
 import { microTotalXp, microAccuracy, calculateQuizXp } from './xp';
 import { takeHandoff } from '@/lib/lesson/handoff';
 import { resolveEntryStep } from './entry-step';
-import type {
-  MicroLessonData,
-  MicroRetentionResults,
-  MicroSlide,
-  MiniCheckSlide,
-  NumberSlide,
-  QuizResult,
-} from './types';
-
-/** Slides with a right/wrong answer that count towards the lesson score. */
-function isGraded(slide: MicroSlide): slide is MiniCheckSlide | NumberSlide {
-  return slide.kind === 'minicheck' || slide.kind === 'number';
-}
+import { isGradedSlide as isGraded, type MicroLessonData, type MicroRetentionResults, type QuizResult } from './types';
 
 
 export default function MicroLesson({ data }: { data: MicroLessonData }) {

@@ -1,4 +1,4 @@
-import type { MicroSlide, QuizResult } from './types';
+import { isGradedSlide, type MicroSlide, type QuizResult } from './types';
 
 // Builds the in-lesson guide content (see components/lesson/LessonGuide.tsx)
 // from the lesson data alone, so existing lessons get a guide without edits.
@@ -7,11 +7,11 @@ export type Phase = 'Frage' | 'Kern' | 'Üben' | 'Interview' | 'Abschluss';
 
 export function phaseOf(slides: MicroSlide[], index: number): Phase {
   const slide = slides[index];
+  if (isGradedSlide(slide)) {
+    // An opening question (nothing but a hook before it) is the pretest.
+    return slides.slice(0, index).every((s) => s.kind === 'hook') ? 'Frage' : 'Üben';
+  }
   switch (slide.kind) {
-    case 'minicheck':
-    case 'number':
-      // An opening question (nothing but a hook before it) is the pretest.
-      return slides.slice(0, index).every((s) => s.kind === 'hook') ? 'Frage' : 'Üben';
     case 'recall':
       return 'Interview';
     case 'retention':
@@ -35,15 +35,13 @@ export function lessonPhases(slides: MicroSlide[]): Phase[] {
 }
 
 export function currentGoal(slide: MicroSlide, quizIndex: number, quizTotal: number): string {
+  if (isGradedSlide(slide)) return `Frage ${quizIndex} von ${quizTotal} beantworten`;
   switch (slide.kind) {
     case 'hook':
       return slide.title;
     case 'concept':
     case 'summary':
       return slide.heading;
-    case 'minicheck':
-    case 'number':
-      return `Frage ${quizIndex} von ${quizTotal} beantworten`;
     case 'recall':
       return 'Die Antwort laut formulieren, dann vergleichen';
     case 'retention':
@@ -61,7 +59,7 @@ export function coveredSoFar(slides: MicroSlide[], index: number): string[] {
 
 /** True while a question on this slide is still open (guide must not help). */
 export function isQuestionOpen(slide: MicroSlide, results: Record<string, QuizResult | null>): boolean {
-  if (slide.kind === 'minicheck' || slide.kind === 'number') return !results[slide.id];
+  if (isGradedSlide(slide)) return !results[slide.id];
   return slide.kind === 'recall';
 }
 
@@ -75,7 +73,14 @@ function slideText(slide: MicroSlide): string {
       return `${slide.heading} ${slide.points.join(' ')} ${slide.formula ?? ''}`;
     case 'minicheck':
       return `${slide.prompt ?? ''} ${(slide.options ?? []).join(' ')}`;
+    case 'order':
+      return `${slide.prompt} ${[...slide.items, ...(slide.distractors ?? [])].join(' ')}`;
+    case 'spot-error':
+      return `${slide.prompt} ${slide.sentences.join(' ')}`;
+    case 'statements':
+      return `${slide.prompt} ${slide.rows.map((r) => r.label).join(' ')}`;
     case 'number':
+    case 'estimate':
     case 'recall':
       return slide.prompt;
     case 'retention':

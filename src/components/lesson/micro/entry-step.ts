@@ -1,4 +1,4 @@
-import type { MicroSlide } from './types';
+import { isGradedSlide, type MicroSlide } from './types';
 
 export interface EntryStep {
   /** Slide index the lesson should open on. */
@@ -21,7 +21,7 @@ export function resolveEntryStep(
   correct: boolean,
 ): EntryStep | null {
   const index = slides.findIndex(
-    (s) => (s.kind === 'minicheck' || s.kind === 'number') && s.id === answeredSlideId,
+    (s) => isGradedSlide(s) && s.id === answeredSlideId,
   );
   if (index < 0) return null;
   const onlyHookBefore = slides.slice(0, index).every((s) => s.kind === 'hook');

@@ -348,6 +348,12 @@ abgeschlossener erster Lektion, Wiederkehr an Tag 2 und Tag 7.
   verbotene Floskeln, „nicht … sondern" = Hinweise; Details mit `npm run check:content -- --style`);
   Glossar um sechs K1-Grundbegriffe ergänzt.
 - **Stand Stil:** 27 von 50 Lektionen mit Stil-Hinweisen. Abbau in Etappe 6 modulweise.
+- **Etappe 4 erledigt:** `docs/user-test-guide.md` (Durchführung durch den Nutzer).
+- **Etappe 5 erledigt** (Branch `claude/feat-task-formats`): neue Formate `order` (auch „Antwort bauen" über
+  `distractors`), `spot-error`, `estimate`, `statements` mit gemeinsamer Bedienung (`slides/task-ui.tsx`),
+  Prüfregeln im Validator, Stil- und Leitfaden-Unterstützung. Pilot je eines in K2: Drei-Statements-Drill
+  (`k2-acc-2`), FCF-Reihenfolge (`k2-val-1`), DCF-Fehlersuche (`k2-val-4`), Multiple schätzen (`k2-ev-2`),
+  CV-Antwort bauen (`k2-fit-1`). Alle Fragetypen laufen über `isGradedSlide` in `types.ts`.
 - **Übergang:** K1 ab Lektion 1 erzählt noch vom Kaffeeladen, bis Etappe 6 die Module umstellt.
 
 ---

@@ -64,6 +64,22 @@ describe('validateLessons', () => {
     expect(validateLessons({ 'x-1': bad }, ['dcf'])[0].message).toMatch(/Hinweis/);
   });
 
+  it('flags broken task formats', () => {
+    const bad = lesson({
+      slides: [
+        { kind: 'spot-error', id: 's1', prompt: '?', sentences: ['a', 'b'], errorIndex: 5, solution: 's' },
+        { kind: 'estimate', id: 'e1', prompt: '?', min: 0, max: 10, step: 1, answer: 12, accept: [8, 12], solution: 's' },
+        { kind: 'order', id: 'o1', prompt: '?', items: ['a', 'b'], distractors: ['a'], solution: 's' },
+        { kind: 'statements', id: 't1', prompt: '?', rows: [{ label: 'x', answer: 1 }], solution: 's' },
+      ],
+    });
+    const messages = validateLessons({ 'x-1': bad }, ['dcf']).map((i) => i.message).join(' | ');
+    expect(messages).toMatch(/errorIndex/);
+    expect(messages).toMatch(/Schätzfrage/);
+    expect(messages).toMatch(/doppelte Bausteine/);
+    expect(messages).toMatch(/mindestens zwei Zeilen/);
+  });
+
   it('flags a nextPath to a missing lesson and a key/id mismatch', () => {
     const issues = validateLessons({ 'other-key': lesson({ nextPath: '/lesson/ghost' }) }, ['dcf']);
     expect(issues).toHaveLength(2);

@@ -106,6 +106,24 @@ export const k2FitStory: MicroLessonData = {
       ],
     },
     {
+      kind: 'order',
+      id: 'k2-fit1-build-cv',
+      prompt:
+        'Bau die stärkste Antwort auf „Walk me through your CV“: Wähle drei Sätze und bring sie in die richtige Reihenfolge.',
+      items: [
+        'Ich studiere BWL im 5. Semester und bin über ein Bewertungsprojekt an der Uni zu Finance gekommen.',
+        'Im Praktikum bei einem Mittelständler habe ich die Monatsplanung mitgebaut und gesehen, wie Zahlen Entscheidungen treiben.',
+        'Diese Verbindung aus Analyse und Transaktionen ist der Grund, warum ich jetzt ins Investment Banking will.',
+      ],
+      distractors: [
+        'Ich bin sehr analytisch, teamfähig und belastbar.',
+        'Geboren bin ich in Hannover, mein Abitur habe ich 2020 gemacht.',
+        'Ehrlich gesagt weiß ich noch nicht genau, ob Banking das Richtige für mich ist.',
+      ],
+      solution:
+        'Anker, eine Station mit Beleg, ein Schluss mit Richtung IB. Eigenschaften ohne Beleg, die Schulzeit und offene Zweifel gehören nicht in die 90 Sekunden.',
+    },
+    {
       kind: 'retention',
       doneLabel: 'Lektion 14 abgeschlossen.',
       marcus: {

@@ -4,7 +4,7 @@
 // `npm run check:content` (human-readable report incl. warnings).
 // ============================================================
 
-import type { MicroLessonData } from '@/components/lesson/micro/types';
+import { isGradedSlide, type MicroLessonData } from '@/components/lesson/micro/types';
 
 /** Topic tags that aggregate several topics and intentionally have no single recall question. */
 export const META_TAGS = ['mixed', 'brainteasers', 'market-pitch'];
@@ -38,7 +38,7 @@ export function validateLessons(
     if (key !== lesson.id) err(key, `Registry-Schlüssel "${key}" passt nicht zur Lektions-ID "${lesson.id}".`);
 
     const quizSlides = lesson.slides.filter(
-      (s) => s.kind === 'minicheck' || s.kind === 'recall' || s.kind === 'number',
+      (s) => isGradedSlide(s) || s.kind === 'recall',
     );
 
     // Tracking: every quiz answer must resolve to a concept tag.
@@ -88,6 +88,31 @@ export function validateLessons(
         if (Math.abs(h.value - s.answer) <= tolerance) {
           err(lesson.id, `Zahlenfrage "${s.id}": Hinweis für ${h.value} liegt innerhalb der Lösung.`);
         }
+      }
+    }
+
+    // New task formats: each must be solvable and unambiguous.
+    for (const s of lesson.slides) {
+      if (s.kind === 'order') {
+        if (s.items.length < 2) err(lesson.id, `Reihenfolge "${s.id}" braucht mindestens zwei Schritte.`);
+        const all = [...s.items, ...(s.distractors ?? [])];
+        if (new Set(all).size !== all.length) err(lesson.id, `Reihenfolge "${s.id}" enthält doppelte Bausteine.`);
+      }
+      if (s.kind === 'spot-error') {
+        if (s.errorIndex < 0 || s.errorIndex >= s.sentences.length) {
+          err(lesson.id, `Fehlersuche "${s.id}": errorIndex zeigt auf keinen Satz.`);
+        }
+        if (s.feedback && s.feedback.length !== s.sentences.length) {
+          err(lesson.id, `Fehlersuche "${s.id}": feedback braucht genau einen Text pro Satz.`);
+        }
+      }
+      if (s.kind === 'estimate') {
+        const [lo, hi] = s.accept;
+        const ok = s.min < s.max && lo <= s.answer && s.answer <= hi && s.min <= lo && hi <= s.max && s.step > 0;
+        if (!ok) err(lesson.id, `Schätzfrage "${s.id}": Bereich, Lösung oder Schritt passen nicht zusammen.`);
+      }
+      if (s.kind === 'statements' && s.rows.length < 2) {
+        err(lesson.id, `Statements-Aufgabe "${s.id}" braucht mindestens zwei Zeilen.`);
       }
     }
 

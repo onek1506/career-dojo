@@ -53,9 +53,9 @@ Stilguide (gezielte Eingriffe statt Neufassung) + typografische Apostrophe in de
 0. **Überarbeitung** nach `docs/concept-redesign.md` (Entscheidungen dort festgehalten, Storyline Boulderhalle
    „Überhang"). Kette: `claude/chore-remove-legacy` → `claude/docs-redesign-concept` →
    `claude/feat-entry-durchstich` (Etappe 1+2) → `claude/feat-redesign-stage3` (Etappe 3) →
-   **`claude/docs-user-test` (Kettenende, Etappe 4: `docs/user-test-guide.md`)**. Nutzertests führt der Nutzer
-   durch (5 Personen); Ergebnisse anonymisiert an Claude geben. Weiter mit Etappe 5 (neue Aufgabenformate),
-   dann Etappe 6 (Lektionen modulweise auf Boulderhalle und Stilguide), Testergebnisse fließen vorher ein.
+   `claude/docs-user-test` (Etappe 4) → **`claude/feat-task-formats` (Kettenende, Etappe 5)**. Nutzertests führt der Nutzer
+   durch (5 Personen); Ergebnisse anonymisiert an Claude geben. Etappe 5 (Aufgabenformate) fertig,
+   weiter mit Etappe 6 (Lektionen modulweise auf Boulderhalle, Stilguide und neue Formate), Testergebnisse fließen vorher ein.
 1. Nach Freigabe der Muster: Stilguide-Eingriffe modulweise auf alle Lektionen (gezielt, nicht neu schreiben).
 2. Bindung Teil 2: Streak-Freeze, Erinnerungen (braucht SMTP/Domain), Freundes-Challenge.
 3. Analytics (PostHog EU + Einwilligung) und Rechtstexte, sobald Angaben/Keys vorliegen.
