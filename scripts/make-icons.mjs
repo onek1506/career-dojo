@@ -1,12 +1,11 @@
 // Renders the app icons from one SVG definition: `node scripts/make-icons.mjs`.
-// Mark: serif "C" with a small gold square (a rank stripe), on the app background.
+// Mark: the serif "C" of the wordmark, centred on the app background (no extra symbol).
 // Uses sharp (bundled with Next) and the system font Georgia, so run it on a
 // machine that has Georgia (Windows/macOS) and commit the resulting PNGs.
 import sharp from 'sharp';
 
 const BG = '#0A0A0B';
 const FG = '#F5F5F0';
-const GOLD = '#D4AF37';
 
 /** @param {number} scale content scale (1 = full bleed, <1 adds safe padding for maskable icons) */
 function svg(scale = 1) {
@@ -16,8 +15,7 @@ function svg(scale = 1) {
   return Buffer.from(
     `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}">` +
       `<rect width="${s}" height="${s}" fill="${BG}"/>` +
-      `<text x="${t(232)}" y="${t(372)}" text-anchor="middle" font-family="Georgia, serif" font-size="${340 * scale}" fill="${FG}">C</text>` +
-      `<rect x="${t(342)}" y="${t(322)}" width="${50 * scale}" height="${50 * scale}" fill="${GOLD}"/>` +
+      `<text x="${t(256)}" y="${t(372)}" text-anchor="middle" font-family="Georgia, serif" font-size="${340 * scale}" fill="${FG}">C</text>` +
       `</svg>`,
   );
 }

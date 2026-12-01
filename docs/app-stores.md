@@ -7,7 +7,7 @@ Stand 2026-12. Preise und Regeln vor dem Start auf den offiziellen Seiten gegenp
 |---|---|---|
 | Konto | Apple Developer Program | Google Play Console |
 | Kosten | 99 $/Jahr (in DE 99 €) | 25 $ einmalig |
-| Bauen unter Windows | nein, braucht Mac oder Cloud-Mac (Codemagic) | ja, Android Studio oder PWABuilder |
+| Bauen unter Windows | ja, Build läuft auf GitHub Actions (macOS-Runner, kostenlos) | ja, Android Studio oder PWABuilder |
 | Testphase | TestFlight, freiwillig | **Pflicht für neue Privatkonten:** geschlossener Test mit mind. 12 Personen, 14 Tage am Stück |
 | Prüfung | meist 1 bis 2 Tage | Stunden bis 7 Tage (neue Konten länger) |
 | Laufende Kosten für eine kostenlose App | 99 €/Jahr | keine |
@@ -18,9 +18,8 @@ Stand 2026-12. Preise und Regeln vor dem Start auf den offiziellen Seiten gegenp
    als Anbieter im Store; für einen Firmennamen braucht es eine Firma mit D-U-N-S-Nummer.
 2. **App bauen (macht Claude):** Capacitor-Projekt aus der Web-App, dazu zwei native Funktionen gegen die
    „Web-Hülle"-Ablehnung (Offline-Lektionen, lokale Erinnerungen). Siehe `docs/ios-app.md`.
-3. **Ohne Mac kompilieren:** Codemagic-Konto (kostenloser Plan mit macOS-Build-Minuten), mit GitHub verbinden.
-   In App Store Connect einen **API-Schlüssel** anlegen und ihn **selbst** in Codemagic eintragen (Secret).
-   Codemagic signiert und lädt den Build direkt nach App Store Connect hoch.
+3. **Ohne Mac kompilieren:** GitHub Actions mit macOS-Runner (kostenlos, da das Repository öffentlich ist), siehe
+   `docs/ios-app.md`. API-Schlüssel aus App Store Connect trägst du **selbst** als GitHub-Secret ein.
 4. **App anlegen:** appstoreconnect.apple.com → Apps → „+" → Name „Career Dojo", Sprache Deutsch,
    Bundle-ID (z. B. `app.careerdojo.ios`), SKU frei wählbar.
 5. **TestFlight:** Build erscheint nach 10 bis 30 Minuten. Interne Tester (bis 100) sofort, externe (bis 10.000)
@@ -29,7 +28,7 @@ Stand 2026-12. Preise und Regeln vor dem Start auf den offiziellen Seiten gegenp
    App-Datenschutz-Angaben (siehe `docs/launch-sprint.md`, Teil 6), Altersfreigabe, Händlerstatus „kein Händler".
 7. **Einreichen:** Build wählen, Prüfhinweis mit Demo-Zugang, „Zur Prüfung senden". Danach veröffentlichst du per Knopf.
 
-## Google: Schritt für Schritt
+## Google: Schritt für Schritt (zurückgestellt, vorerst keine Play-Store-App)
 1. **Konto:** play.google.com/console → Konto „Privat" → 25 $ zahlen → Ausweis und Telefonnummer bestätigen
    (dauert einige Tage).
 2. **App bauen (macht Claude), zwei Wege:**

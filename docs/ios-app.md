@@ -25,9 +25,17 @@ meldet sich in der App einmal an, dann ist der Fortschritt da.
 
 Empfohlener Weg: **Capacitor** verpackt die bestehende Web-App in eine native iOS-App. Kein zweiter Codebestand.
 
-**Was du brauchst**
-- Einen Mac mit Xcode, oder einen Cloud-Build-Dienst (z. B. Codemagic), der iOS-Apps ohne Mac baut.
-- Ein Konto im Apple Developer Program (99 $ pro Jahr).
+**Was du brauchst (kein eigener Mac nötig)**
+- Ein iPhone zum Testen und ein Konto im Apple Developer Program (99 € pro Jahr).
+- **Gebaut wird mit GitHub Actions auf einem macOS-Runner.** Das Repository ist öffentlich, daher sind diese
+  Minuten kostenlos. Xcode läuft dort, nicht bei dir. Zertifikate und Provisioning-Profile erzeugt der Build per
+  App-Store-Connect-API-Schlüssel selbst (fastlane), ohne Mac.
+- Einmalig von dir: in App Store Connect unter Benutzer und Zugriff → Integrationen einen API-Schlüssel (Rolle
+  „App Manager") anlegen und Key-ID, Issuer-ID und `.p8`-Datei **selbst** als GitHub-Secrets eintragen
+  (Repository → Settings → Secrets and variables → Actions). Claude sieht die Werte nie.
+- Ablauf danach: Push auf master → Workflow baut die App → Upload zu TestFlight → du installierst sie über die
+  TestFlight-App auf dem iPhone.
+- Play Store: vorerst nicht geplant.
 - App-Store-Angaben: Name, Beschreibung, Screenshots, Datenschutzseite, Support-Adresse.
 - Das Icon liegt bereit: `assets/app-store-icon-1024.png`.
 

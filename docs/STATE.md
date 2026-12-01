@@ -60,7 +60,7 @@ Stilguide (gezielte Eingriffe statt Neufassung) + typografische Apostrophe in de
 - Gürtel und Readiness-Höchststand liegen nur lokal (nicht in der Cloud).
 
 ## Nächste Schritte
-**Launch-Sprint (seit 2026-12-01 live, master 0ffd307):** Store-Anleitung und Mail-Anbieter: `docs/app-stores.md`. Lücken-Fix, Anti-KI-Bereinigung, Feedback-Bogen;
+**Launch-Sprint (seit 2026-12-01 live, master 0ffd307):** Store-Anleitung und Mail-Anbieter: `docs/app-stores.md`. Logo nur Schriftzug. Nächster Schritt: native iOS-App per Capacitor, Build über GitHub Actions (macOS-Runner), kein Play Store. Lücken-Fix, Anti-KI-Bereinigung, Feedback-Bogen;
 Vorlagen für Logo, TikTok, App Store und Recht in `docs/launch-sprint.md`. Offen für den Nutzer: Migration
 `0006_feedback.sql` im Supabase SQL-Editor ausführen. Ebenen K1/K2/K3 heißen in der UI Grundlagen/Interview-Logik/Superday, „Block X" entfällt.
 
