@@ -1,12 +1,10 @@
 // ============================================================
-// Kategorie 1 — Lektion 05: Gewinn ist nicht Geld (Cash Flow Teil 1)
-// PORTED VERBATIM from docs/k1-lesson-content.md (Lektion 5, 9 slides).
-// Marcus teaching text, quiz questions/options, and "Feedback richtig"
-// (marcusCorrect) are verbatim. Headings, eyebrows, `solution`, retention
-// marcus body, and next.meta are format scaffolding to match L1/L2.
-// marcusWrong (wrong-answer feedback) is added in the encouraging K1 Marcus
-// tone per the ratified convention (every quiz gets right AND wrong feedback).
-// Coffee canon: Net Income 20; Verkauf auf Rechnung 100; Espressomaschine 50.
+// K1 · Modul 01 · Lektion 5: Gewinn ist nicht Geld (redesign Etappe 6)
+// Structure: Frage → Kern → Üben → Interview → Abschluss.
+// Case: Boulderhalle „Überhang", März, alle Zahlen in Tsd. €.
+// Builds on the entry lesson (Jahreskarte) and GuV Teil 2:
+//   Net Income 6 + Abschreibung 5 (kein Geldfluss) − neue Griffe 8 (Investition)
+//   = Bank +3 (vereinfacht, Kredittilgung folgt in Lektion 6)
 // ============================================================
 
 import type { MicroLessonData } from '@/features/lesson/micro/types';
@@ -21,89 +19,113 @@ export const k1CashFlowT1: MicroLessonData = {
   nextPath: '/lesson/k1-acc-6-cash-flow',
   slides: [
     {
-      kind: 'hook',
-      module: MODULE,
-      title: 'Gewinn ist nicht Geld',
-      subtitle: 'Cash Flow, Teil 1',
-      marcus: {
-        subject: 'Re: 20 € mehr in der Kasse?',
-        body: 'Dein Laden hat dieses Jahr 20 € Gewinn gemacht. Heißt das, du hast 20 € mehr in der Kasse? Klingt logisch. Ist aber nicht immer so — und der Grund dafür bringt erstaunlich viele Bewerber ins Straucheln.',
-      },
-    },
-    {
-      kind: 'concept',
-      eyebrow: 'BEISPIEL · DEIN KAFFEELADEN',
-      heading: 'Verkauf auf Rechnung',
-      paragraphs: [
-        'Stell dir vor, du verkaufst Kaffee an ein Büro nebenan für 100 €. Auf Rechnung — sie zahlen erst nächsten Monat.',
-        'In deinem Gewinn zählt der Verkauf schon *heute*. Aber das Geld? Ist noch nicht da.',
-      ],
-    },
-    {
-      kind: 'concept',
-      eyebrow: 'DER UNTERSCHIED',
-      heading: 'Zwei verschiedene Momente',
-      paragraphs: [
-        'Da ist er, der Unterschied: **Gewinn** entsteht, wenn du etwas verkaufst. **Cash** — echtes Geld — bewegt sich erst, wenn tatsächlich bezahlt wird. Das ist oft nicht derselbe Moment.',
-      ],
-    },
-    {
       kind: 'minicheck',
-      id: 'k1-l5-auf-rechnung',
-      prompt: 'Du verkaufst auf Rechnung. Was hast du sofort?',
-      options: ['Gewinn, aber noch kein Cash', 'Beides', 'Nur Cash'],
+      id: 'k1-acc5-pretest-da-cash',
+      prompt:
+        'Die Abschreibung der Kletterwände senkt den Gewinn im März um 5 Tsd. €. Wie viel Geld verlässt dafür im März das Konto?',
+      options: ['0 €', '5 Tsd. €', '600 Tsd. €', '60 Tsd. €'],
       correctIndex: 0,
-      solution: 'Der Verkauf zählt sofort im Gewinn, das Geld kommt erst später.',
-      marcusCorrect: 'Genau. Der Verkauf zählt, das Geld kommt später.',
-      marcusWrong: 'Beim Verkauf auf Rechnung zählt der Gewinn sofort, das Geld kommt aber erst nächsten Monat.',
-    },
-    {
-      kind: 'concept',
-      eyebrow: 'BEISPIEL · DEIN KAFFEELADEN',
-      heading: 'Geld weg, Gewinn fast unberührt',
-      paragraphs: [
-        'Es geht auch umgekehrt. Du kaufst die große Espressomaschine für 50 € — bar bezahlt. Dein Cash ist sofort 50 € weniger.',
-        'Aber in deinem Gewinn taucht das kaum auf, weil eine Maschine ja jahrelang hält. Geld weg, Gewinn fast unberührt.',
+      solution: 'Die Wände wurden beim Bau bezahlt. Die Abschreibung verteilt nur den Kaufpreis, es fließt kein Geld mehr.',
+      optionFeedback: [
+        'Bezahlt wurde beim Bau, vor einem Jahr. Die Abschreibung ist eine Kostenbuchung ohne Geldfluss, und genau solche Unterschiede zwischen Gewinn und Geld sind das Thema hier.',
+        'Die 5 sind Kosten in der GuV, aber kein Geld, das im März das Konto verlässt. Bezahlt wurden die Wände beim Bau.',
+        '600 haben die Wände beim Bau gekostet, das Geld ist längst weg. Im März fließt dafür nichts.',
+        '60 ist die Abschreibung eines ganzen Jahres, und auch die ist kein Geldfluss.',
       ],
     },
     {
+      kind: 'concept',
+      eyebrow: 'FALL · BOULDERHALLE ÜBERHANG',
+      heading: 'Drei Gründe, warum Gewinn und Geld auseinanderlaufen',
+      paragraphs: [
+        '**Zeitpunkt.** Umsatz zählt, wenn die Leistung erbracht ist. Das Geld kommt früher (Jahreskarten) oder später (Firmenkunden).',
+        '**Kosten ohne Geldfluss.** Die Abschreibung senkt den Gewinn, Geld fließt dabei keins.',
+        '**Ausgaben ohne Kosten.** Kauft die Halle neue Griffe, ist das Geld sofort weg. In der GuV erscheinen sie aber erst nach und nach, als Abschreibung über die Jahre, in denen sie genutzt werden.',
+      ],
+    },
+    {
+      kind: 'concept',
+      eyebrow: 'FALL · BOULDERHALLE ÜBERHANG',
+      heading: 'Der März in Zahlen',
+      paragraphs: [
+        'Die Halle macht im März 6 Gewinn. Die 5 Abschreibung haben kein Geld gekostet, also kommen sie wieder dazu. Neue Griffe für 8 wurden bar bezahlt, die stehen nicht in der GuV, kosten aber Geld.',
+        'Ergebnis: Auf dem Konto sind am Monatsende 3 mehr, nicht 6. Vereinfacht, denn eine Zahlung an die Bank fehlt noch. Die kommt in der nächsten Lektion.',
+      ],
+      mono: `Net Income          6
++ Abschreibung    + 5
+− neue Griffe     − 8
+─────────────────────
+Veränderung Bank  + 3`,
+    },
+    {
       kind: 'minicheck',
-      id: 'k1-l5-zeitpunkte',
-      prompt: 'Warum reicht der Gewinn nicht, um zu wissen wie viel Geld du hast?',
+      id: 'k1-acc5-capex',
+      prompt: 'Welche Zahlung kostet die Halle im März Geld, erscheint aber im März nicht als Kosten in der GuV?',
       options: [
-        'Weil Geld zu anderen Zeitpunkten fließt als der Gewinn entsteht',
-        'Weil Gewinn immer falsch ist',
-        'Gar nicht, Gewinn = Geld',
+        'Kauf neuer Griffe für 8',
+        'Gehalt der Trainer',
+        'Abschreibung der Wände',
+        'Miete für die Halle',
       ],
       correctIndex: 0,
-      solution: 'Gewinn entsteht beim Verkauf, Geld fließt oft zu einem anderen Zeitpunkt.',
-      marcusCorrect: 'Richtig. Deshalb reicht die GuV allein nicht — man braucht den Blick aufs echte Geld.',
-      marcusWrong: 'Gewinn entsteht beim Verkauf, das Geld fließt oft zu einem anderen Zeitpunkt. Deshalb reicht der Gewinn allein nicht.',
-    },
-    {
-      kind: 'concept',
-      eyebrow: 'DER KERN',
-      heading: 'Ein Satz',
-      paragraphs: [
-        'Der ganze Kern, ein Satz: **Gewinn zeigt, ob dein Geschäft funktioniert. Cash zeigt, ob gerade Geld da ist. Beides ist nicht dasselbe.**',
+      solution: 'Griffe sind eine Investition: Geld sofort weg, in der GuV erst über Jahre als Abschreibung.',
+      optionFeedback: [
+        'Die Griffe halten Jahre. Das Geld ist sofort weg, in der GuV landen sie verteilt als Abschreibung.',
+        'Gehälter kosten Geld und stehen im selben Monat in der GuV. Beides passt zusammen.',
+        'Die Abschreibung steht in der GuV, kostet aber kein Geld. Gesucht ist das Gegenteil.',
+        'Die Miete kostet Geld und steht im selben Monat als Kosten in der GuV.',
       ],
     },
     {
-      kind: 'concept',
-      eyebrow: 'AUSBLICK',
-      heading: 'Das dritte Dokument',
-      paragraphs: [
-        'Weil das so wichtig ist, gibt es ein eigenes drittes Dokument, das nur das echte Geld verfolgt. Wie das aufgebaut ist, siehst du als Nächstes — in drei einfachen Schubladen.',
+      kind: 'statements',
+      id: 'k1-acc5-april',
+      prompt:
+        'April: Net Income wieder 6, Abschreibung 5, keine neuen Griffe. Ein Firmenkunde bezahlt eine alte Rechnung über 10. Was ändert sich?',
+      unit: 'Tsd. €',
+      rows: [
+        { label: 'Net Income', answer: 6 },
+        { label: 'Forderungen', answer: -10 },
+        { label: 'Veränderung Bank', answer: 21 },
       ],
+      solution:
+        'Der Gewinn bleibt 6, die bezahlte Rechnung war schon im alten Monat Umsatz. Die Forderungen sinken um 10, das Geld kommt aufs Konto. Bank: 6 + 5 Abschreibung + 10 Zahlung = 21.',
+    },
+    {
+      kind: 'spot-error',
+      id: 'k1-acc5-spot',
+      prompt: 'Ein Kandidat erklärt, warum Gewinn und Cash nicht dasselbe sind. Ein Satz ist falsch. Welcher?',
+      sentences: [
+        'Umsatz wird gebucht, wenn die Leistung erbracht ist, nicht wenn das Geld kommt.',
+        'Abschreibungen senken den Gewinn, ohne dass Geld fließt.',
+        'Investitionen in neue Anlagen senken den Gewinn sofort in voller Höhe.',
+        'Deshalb braucht man neben der GuV einen eigenen Bericht nur für das Geld.',
+      ],
+      errorIndex: 2,
+      feedback: [
+        'Dieser Satz stimmt.',
+        'Dieser Satz stimmt.',
+        'Investitionen kosten sofort Geld, erscheinen in der GuV aber nur verteilt, als Abschreibung. Sofort in voller Höhe trifft es das Konto, nicht den Gewinn.',
+        'Dieser Satz stimmt. Das ist die Kapitalflussrechnung.',
+      ],
+      solution: 'Richtig wäre: „Investitionen senken sofort den Kontostand, den Gewinn aber nur verteilt über die Nutzungsdauer.“',
+    },
+    {
+      kind: 'recall',
+      id: 'k1-acc5-interview',
+      eyebrow: 'Interview',
+      prompt:
+        'Dein Interviewer fragt: „Kann ein profitables Unternehmen pleitegehen?“ Antworte laut, in zwei bis drei Sätzen.',
+      modelAnswer:
+        'Ja. Gewinn und Geld laufen auseinander: Kunden zahlen später, Investitionen kosten sofort Geld, tauchen aber erst über Jahre in der GuV auf. Wenn das Konto leer ist, bevor das Geld reinkommt, kann ein Unternehmen seine Rechnungen nicht zahlen, obwohl es auf dem Papier Gewinn macht.',
+      hint: 'Ja, und dann einer der drei Gründe als Beispiel.',
     },
     {
       kind: 'retention',
-      doneLabel: 'Lektion 05 abgeschlossen.',
+      doneLabel: 'Gewinn ist nicht Geld abgeschlossen.',
       marcus: {
-        subject: 'Re: Gewinn ist nicht Geld',
-        body: 'Du weißt jetzt, warum Gewinn und Cash nicht dasselbe sind: Der Verkauf zählt sofort, das Geld bewegt sich oft erst später. Als Nächstes schauen wir uns das Dokument an, das nur das echte Geld verfolgt, mit seinen drei Schubladen.',
+        body: '„Kann ein profitables Unternehmen pleitegehen?“ ist eine Lieblingsfrage im ersten Call, weil sie zeigt, ob jemand Gewinn und Geld auseinanderhält. Du hast jetzt drei Gründe und ein Beispiel.',
       },
-      next: { title: 'Die drei Schubladen des Geldflusses', meta: '8 Min · +30 XP' },
+      next: { title: 'Die drei Schubladen', meta: '8 Min' },
     },
   ],
 };

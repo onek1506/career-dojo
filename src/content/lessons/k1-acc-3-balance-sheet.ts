@@ -56,12 +56,12 @@ export const k1BalanceSheetT1: MicroLessonData = {
         'Die Kletterwände wurden vor genau einem Jahr für 600 gebaut. Ein Jahr Abschreibung (60) ist schon abgezogen, sie stehen also mit **540** in der Bilanz.',
         'Dazu kommen Kletterschuhe und Chalk im Shop, die noch nicht verkauft sind (**Vorräte**, 15), Rechnungen an Firmenkunden, die noch offen sind (**Forderungen**, 10), und das Geld auf dem Konto (**Bank**, 60).',
       ],
-      mono: `Kletterwände           540
-Vorräte (Shop-Ware)     15
-Forderungen             10
-Bank                    60
-──────────────────────────
-Aktiva gesamt          625`,
+      mono: `Kletterwände        540
+Vorräte (Shop-Ware)  15
+Forderungen          10
+Bank                 60
+───────────────────────
+Aktiva gesamt       625`,
     },
     {
       kind: 'concept',

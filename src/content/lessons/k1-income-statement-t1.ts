@@ -53,10 +53,10 @@ export const k1IncomeStatementT1: MicroLessonData = {
         'Direkt darunter kommen die Kosten der verkauften Ware, der **Wareneinsatz** oder **COGS** (Cost of Goods Sold): Kletterschuhe, Chalk und Getränke für 15. Was bleibt, heißt **Bruttogewinn** (Gross Profit).',
         'Auffällig: Eintritte kosten fast nichts zusätzlich. Ob 300 oder 310 Leute klettern, die Wand ist dieselbe. Deshalb ist der Bruttogewinn einer Halle so hoch.',
       ],
-      mono: `Umsatz                 100
-− Wareneinsatz        − 15
-──────────────────────────
-Bruttogewinn            85`,
+      mono: `Umsatz           100
+− Wareneinsatz  − 15
+────────────────────
+Bruttogewinn      85`,
     },
     {
       kind: 'concept',
@@ -66,10 +66,10 @@ Bruttogewinn            85`,
         'Die Halle hat weitere Kosten, die nicht an einem verkauften Produkt hängen: Miete 30, Personal für Theke, Trainings und Routenbau 35, Marketing 5. Zusammen sind das die **Betriebskosten** (OpEx, Operating Expenses): 70.',
         'Sie fallen an, egal ob der März voll oder leer war. Zieht man sie ab, bleibt das **operative Ergebnis**: 15. In der nächsten Lektion bekommt es seinen Fachnamen.',
       ],
-      mono: `Bruttogewinn            85
-− Betriebskosten      − 70
-──────────────────────────
-Operatives Ergebnis     15`,
+      mono: `Bruttogewinn         85
+− Betriebskosten   − 70
+───────────────────────
+Operatives Ergebnis  15`,
     },
     {
       kind: 'minicheck',

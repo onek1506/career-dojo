@@ -1,12 +1,12 @@
 // ============================================================
-// Kategorie 1 — Lektion 06: Die drei Schubladen (Cash Flow Teil 2)
-// PORTED VERBATIM from docs/k1-lesson-content.md (Lektion 6, 11 slides).
-// Marcus teaching text, quiz questions/options, and "Feedback richtig"
-// (marcusCorrect) are verbatim. Headings, eyebrows, `solution`, retention
-// marcus body, and next.meta are format scaffolding to match L1/L2.
-// marcusWrong (wrong-answer feedback) is added in the encouraging K1 Marcus
-// tone per the ratified convention (every quiz gets right AND wrong feedback).
-// Coffee canon: Espressomaschine 50 € (Investing), Bankkredit 30 € (Financing).
+// K1 · Modul 01 · Lektion 6: Die drei Schubladen (redesign Etappe 6)
+// Structure: Frage → Kern → Üben → Interview → Abschluss.
+// Case: Boulderhalle „Überhang", März, alle Zahlen in Tsd. €.
+// Kapitalflussrechnung März:
+//   Operativ: Net Income 6 + Abschreibung 5 = 11
+//   Investitionen: neue Griffe − 8
+//   Finanzierung: Kredittilgung − 2
+//   Veränderung Bank + 1
 // ============================================================
 
 import type { MicroLessonData } from '@/features/lesson/micro/types';
@@ -21,100 +21,107 @@ export const k1CashFlowT2: MicroLessonData = {
   nextPath: '/lesson/k1-acc-7-three-statements',
   slides: [
     {
-      kind: 'hook',
-      module: MODULE,
-      title: 'Die drei Schubladen',
-      subtitle: 'Cash Flow, Teil 2',
-      marcus: {
-        subject: 'Re: Drei Schubladen',
-        body: 'Du weißt jetzt: Gewinn und echtes Geld sind zwei Dinge. Das Dokument, das nur das Geld verfolgt, sortiert jede Geldbewegung in eine von drei Schubladen. Die schauen wir uns an — eine nach der anderen.',
-      },
-    },
-    {
-      kind: 'concept',
-      eyebrow: 'BEISPIEL · DEIN KAFFEELADEN',
-      heading: 'Schublade eins: das Tagesgeschäft',
-      paragraphs: [
-        'Schublade eins: das Geld aus deinem normalen Tagesgeschäft. Kunden zahlen für Kaffee, du zahlst für Bohnen und Miete. Das ganz normale Auf und Ab des Betriebs.',
+      kind: 'minicheck',
+      id: 'k1-acc6-pretest-repay',
+      prompt: 'Die Halle zahlt im März 2 Tsd. € ihres Kredits zurück. Wo taucht das in der GuV auf?',
+      options: [
+        'Gar nicht, nur die Zinsen stehen in der GuV',
+        'Als Kosten von 2',
+        'Als negativer Umsatz',
+        'Als Abschreibung',
+      ],
+      correctIndex: 0,
+      solution: 'Die Tilgung gibt geliehenes Geld zurück. Das ist kein Aufwand, also nicht in der GuV. Das Geld fließt trotzdem ab.',
+      optionFeedback: [
+        'Zurückgezahlt wird geliehenes Geld, das war nie Ertrag, also ist die Rückzahlung auch kein Aufwand. Trotzdem verlässt Geld das Konto. Dafür braucht es einen eigenen Bericht.',
+        'Die Tilgung ist kein Aufwand: Die Halle gibt nur zurück, was sie geliehen hat. Kosten sind nur die Zinsen.',
+        'Umsatz hat mit dem Kredit nichts zu tun. Die Rückzahlung steht gar nicht in der GuV.',
+        'Abschreibung gehört zu Anlagen wie den Wänden, nicht zu Krediten.',
       ],
     },
     {
       kind: 'concept',
-      eyebrow: 'DER BEGRIFF',
-      heading: 'Das laufende Geschäft: Operating',
+      eyebrow: 'FALL · BOULDERHALLE ÜBERHANG',
+      heading: 'Ein Bericht nur für das Geld',
       paragraphs: [
-        'Diese erste Schublade heißt **Operating** — das Geld aus dem laufenden Geschäft. Das Herzstück, denn hier zeigt sich, ob dein Laden aus sich heraus Geld verdient.',
+        'Die **Kapitalflussrechnung** (Cash Flow Statement) zeigt, wie viel Geld rein- und rausging, sortiert in drei Schubladen:',
+        '**Laufendes Geschäft** (Operating): alles aus dem Betrieb der Halle. **Investitionen** (Investing): Wände, Griffe, alles, was Jahre hält. **Finanzierung** (Financing): Geld von Bank und Eigentümern, rein und zurück.',
       ],
     },
     {
       kind: 'concept',
-      eyebrow: 'BEISPIEL · DEIN KAFFEELADEN',
-      heading: 'Schublade zwei: die Anschaffung',
+      eyebrow: 'FALL · BOULDERHALLE ÜBERHANG',
+      heading: 'Der März, sortiert',
       paragraphs: [
-        'Schublade zwei: Geld für größere Anschaffungen. Du kaufst die Espressomaschine für 50 €. Das ist kein Tagesgeschäft — das ist eine Investition in die Zukunft deines Ladens.',
+        'Das laufende Geschäft startet beim Gewinn und korrigiert, was kein Geld war: 6 Net Income plus 5 Abschreibung = **11**.',
+        'Investitionen: neue Griffe, **−8**. Finanzierung: Kredittilgung, **−2**. Zusammen: Auf dem Konto ist am Monatsende **1** mehr.',
       ],
-    },
-    {
-      kind: 'concept',
-      eyebrow: 'DER BEGRIFF',
-      heading: 'Langfristige Anschaffungen: Investing',
-      paragraphs: [
-        'Diese Schublade heißt **Investing** — Geld für langfristige Anschaffungen. Maschinen, Ausstattung, alles was länger hält.',
-      ],
+      mono: `Laufendes Geschäft  11
+Investitionen      − 8
+Finanzierung       − 2
+──────────────────────
+Veränderung Bank   + 1`,
     },
     {
       kind: 'minicheck',
-      id: 'k1-l6-investing',
-      prompt: 'In welche Schublade gehört der Kauf der Espressomaschine?',
-      options: ['Investing', 'Operating'],
+      id: 'k1-acc6-annual-pass',
+      prompt: 'Eine Kundin kauft eine Jahreskarte für 600 € und zahlt sofort. In welche Schublade gehört das Geld?',
+      options: ['Laufendes Geschäft', 'Finanzierung', 'Investitionen', 'In keine, es ist noch kein Umsatz'],
       correctIndex: 0,
-      solution: 'Die Maschine ist eine langfristige Anschaffung, kein Tagesgeschäft. Das ist Investing.',
-      marcusCorrect: 'Genau. Eine Maschine ist eine langfristige Investition, kein Tagesgeschäft.',
-      marcusWrong: 'Tagesgeschäft ist Kaffee, Bohnen, Miete. Eine Maschine ist eine langfristige Anschaffung, also Investing.',
-    },
-    {
-      kind: 'concept',
-      eyebrow: 'BEISPIEL · DEIN KAFFEELADEN',
-      heading: 'Schublade drei: die Geldgeber',
-      paragraphs: [
-        'Schublade drei: Geld von oder an Geldgeber. Die Bank gibt dir den Kredit über 30 € — Geld kommt rein. Später zahlst du zurück — Geld geht raus.',
-        'Auch dein eigenes Erspartes, das du reinsteckst, gehört hierher.',
+      solution: 'Jahreskarten sind das Kerngeschäft der Halle: laufendes Geschäft, auch wenn der Umsatz erst über das Jahr verteilt wird.',
+      optionFeedback: [
+        'Die Halle verkauft, was sie anbietet: Klettern. Das ist laufendes Geschäft, egal wann der Umsatz gebucht wird.',
+        'Finanzierung heißt Geld von Bank oder Eigentümern. Die Kundin ist keine Geldgeberin, sie kauft eine Leistung.',
+        'Investitionen sind Ausgaben für Dinge, die Jahre halten. Hier kommt Geld rein, und zwar aus dem Betrieb.',
+        'Die Kapitalflussrechnung zählt Geld, nicht Umsatz. Das Geld ist da, also steht es auch drin.',
       ],
     },
     {
-      kind: 'concept',
-      eyebrow: 'DER BEGRIFF',
-      heading: 'Geld von Geldgebern: Financing',
-      paragraphs: [
-        'Die dritte Schublade heißt **Financing** — Geld von Kreditgebern und Eigentümern. Kredite, Rückzahlungen, eigenes Kapital.',
+      kind: 'statements',
+      id: 'k1-acc6-april',
+      prompt:
+        'April: Net Income 6, Abschreibung 5. Die Halle baut einen neuen Bereich für 30 und nimmt dafür einen Kredit über 25 auf. Wie sehen die Schubladen aus?',
+      unit: 'Tsd. €',
+      rows: [
+        { label: 'Laufendes Geschäft', answer: 11 },
+        { label: 'Investitionen', answer: -30 },
+        { label: 'Finanzierung', answer: 25 },
+        { label: 'Veränderung Bank', answer: 6 },
       ],
+      solution: 'Laufendes Geschäft 6 + 5 = 11. Investitionen −30. Finanzierung +25. Zusammen: 11 − 30 + 25 = +6.',
     },
     {
-      kind: 'minicheck',
-      id: 'k1-l6-financing',
-      prompt: 'Die Bank überweist dir den Kredit. Welche Schublade?',
-      options: ['Financing', 'Operating', 'Investing'],
-      correctIndex: 0,
-      solution: 'Geld von einem Geldgeber (der Bank) gehört immer in Financing.',
-      marcusCorrect: 'Richtig. Geld von einem Geldgeber — das ist immer Financing.',
-      marcusWrong: 'Die Bank ist ein Geldgeber, kein Kunde und keine Anschaffung. Geld von Geldgebern ist Financing.',
+      kind: 'order',
+      id: 'k1-acc6-order-cfs',
+      prompt: 'Bring die Kapitalflussrechnung in die übliche Reihenfolge. Ein Baustein gehört nicht hinein.',
+      items: [
+        'Net Income',
+        'Abschreibung wieder addieren',
+        'Laufendes Geschäft',
+        'Investitionen',
+        'Finanzierung',
+        'Veränderung Bank',
+      ],
+      distractors: ['Umsatz'],
+      solution:
+        'Start beim Net Income, Abschreibung addieren, ergibt das laufende Geschäft. Dann Investitionen, dann Finanzierung, am Ende die Veränderung der Bank. Der Umsatz steht in der GuV, die Kapitalflussrechnung beginnt eine Ebene tiefer.',
     },
     {
-      kind: 'concept',
-      eyebrow: 'DER KERN',
-      heading: 'Drei Schubladen, jeder Euro',
-      paragraphs: [
-        'Der ganze Kern: **Jeder Euro, der sich bewegt, gehört in eine von drei Schubladen — Tagesgeschäft (Operating), Anschaffungen (Investing), Geldgeber (Financing).**',
-      ],
+      kind: 'recall',
+      id: 'k1-acc6-interview',
+      eyebrow: 'Interview',
+      prompt: 'Dein Interviewer sagt: „Walk me through the cash flow statement.“ Antworte laut, in drei Sätzen.',
+      modelAnswer:
+        'Die Kapitalflussrechnung beginnt beim Net Income und korrigiert alles, was kein Geld war, etwa die Abschreibung. Das ergibt den Cash Flow aus dem laufenden Geschäft. Dazu kommen die Investitionen und die Finanzierung, und die Summe ist die Veränderung des Kontostands, die in der Bilanz landet.',
+      hint: 'Start beim Net Income, dann drei Schubladen, dann wohin das Ergebnis geht.',
     },
     {
       kind: 'retention',
-      doneLabel: 'Lektion 06 abgeschlossen.',
+      doneLabel: 'Die drei Schubladen abgeschlossen.',
       marcus: {
-        subject: 'Re: Drei Schubladen sortiert',
-        body: 'Jetzt kennst du die drei Schubladen, in die jede Geldbewegung gehört: Operating (Tagesgeschäft), Investing (Anschaffungen) und Financing (Geldgeber). Als Nächstes schauen wir, wie alle drei Dokumente zusammenhängen.',
+        body: '„Walk me through the cash flow statement“ kommt fast immer. Wer beim Net Income anfängt und mit dem Kontostand aufhört, ist durch. Als Nächstes hängen wir alle drei Berichte zusammen.',
       },
-      next: { title: 'Wie alle drei Dokumente zusammenhängen', meta: '9 Min · +40 XP' },
+      next: { title: 'Der Groschen fällt', meta: '9 Min' },
     },
   ],
 };

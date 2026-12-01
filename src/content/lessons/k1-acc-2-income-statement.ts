@@ -52,10 +52,10 @@ export const k1IncomeStatementT2: MicroLessonData = {
         'Die Wände haben 600 Tsd. € gekostet und halten zehn Jahre. Statt den ganzen Betrag in einem Monat abzuziehen, verteilt die GuV ihn: 5 pro Monat. Das ist die **Abschreibung** (Depreciation, kurz D&A).',
         'Zieht man sie vom EBITDA ab, bleibt das **EBIT** (Earnings Before Interest and Taxes): das Ergebnis aus dem laufenden Geschäft, nach dem Verschleiß der Wände.',
       ],
-      mono: `EBITDA                  15
-− Abschreibung         − 5
-──────────────────────────
-EBIT                    10`,
+      mono: `EBITDA           15
+− Abschreibung  − 5
+───────────────────
+EBIT             10`,
     },
     {
       kind: 'concept',
@@ -65,12 +65,12 @@ EBIT                    10`,
         'Die Wände wurden zum Teil mit einem Kredit bezahlt. Dafür fallen im März **2** an Zinsen an. Übrig bleibt das Ergebnis vor Steuern: 8.',
         'Darauf zahlt die Halle Steuern, hier vereinfacht 25 %, also 2. Was ganz unten steht, ist der Gewinn: **Net Income**, 6 Tsd. €.',
       ],
-      mono: `EBIT                    10
-− Zinsen               − 2
-Ergebnis vor Steuern     8
-− Steuern (25 %)       − 2
-──────────────────────────
-Net Income               6`,
+      mono: `EBIT                 10
+− Zinsen            − 2
+Ergebnis vor Steuern  8
+− Steuern (25 %)    − 2
+───────────────────────
+Net Income            6`,
     },
     {
       kind: 'order',

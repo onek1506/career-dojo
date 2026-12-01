@@ -1,12 +1,11 @@
 // ============================================================
-// Kategorie 1 — Lektion 08: Geld, das im Laden feststeckt (Working Capital)
-// PORTED VERBATIM from docs/k1-lesson-content.md (Lektion 8, 8 slides).
-// Marcus teaching text, quiz question/options, and "Feedback richtig"
-// (marcusCorrect) are verbatim. Headings, eyebrows, `solution`, retention
-// marcus body, and next.meta are format scaffolding to match L1/L2.
-// marcusWrong (wrong-answer feedback) is added in the encouraging K1 Marcus
-// tone per the ratified convention (every quiz gets right AND wrong feedback).
-// Closes the Accounting block; next lesson opens the valuation chapter.
+// K1 · Modul 01 · Lektion 8: Geld, das in der Halle feststeckt (redesign Etappe 6)
+// Structure: Frage → Kern → Üben → Interview → Abschluss.
+// Case: Boulderhalle „Überhang", 31. März, alle Zahlen in Tsd. €.
+// Working capital (operating, simplified) from the balance sheet canon:
+//   Vorräte 15 + Forderungen 10 − Lieferanten 15 − Jahreskarten 50 = −40
+//   Negative: Kundinnen finanzieren die Halle vorab.
+// Rule: Working Capital steigt → operativer Cash Flow sinkt (und umgekehrt).
 // ============================================================
 
 import type { MicroLessonData } from '@/features/lesson/micro/types';
@@ -16,80 +15,117 @@ const MODULE = 'MODUL 01 · ACCOUNTING';
 export const k1WorkingCapital: MicroLessonData = {
   id: 'k1-acc-8-working-capital',
   module: MODULE,
-  titleDe: 'Geld, das im Laden feststeckt',
+  titleDe: 'Geld, das in der Halle feststeckt',
   topicTag: 'three-statements',
   nextPath: '/lesson/k1-val-1-was-ist-wert',
   slides: [
     {
-      kind: 'hook',
-      module: MODULE,
-      title: 'Geld, das im Laden feststeckt',
-      subtitle: 'Working Capital',
-      marcus: {
-        subject: 'Re: Gewinn, aber kein Geld übrig?',
-        body: 'Zum Abschluss des Buchhaltungsteils eine Idee, die kein Lehrbuch gut erklärt — ich schon. Manchmal hat ein Laden Gewinn, aber trotzdem nie Geld übrig. Wie kann das sein?',
-      },
-    },
-    {
-      kind: 'concept',
-      eyebrow: 'BEISPIEL · DEIN KAFFEELADEN',
-      heading: 'Zwei Dinge binden dein Geld',
-      paragraphs: [
-        'Zwei Dinge binden dein Geld, ohne dass du es merkst.',
-        'Erstens: Kunden, die auf Rechnung kaufen und noch nicht gezahlt haben — dein Geld steckt bei ihnen. Zweitens: dein Bohnenlager — du hast für die Bohnen schon bezahlt, aber noch keinen Kaffee daraus verkauft.',
+      kind: 'minicheck',
+      id: 'k1-acc8-pretest-inventory',
+      prompt: 'Die Halle kauft Shop-Ware für 10 Tsd. € auf Vorrat und bezahlt sofort. Verkauft ist noch nichts. Was passiert?',
+      options: [
+        'Gewinn unverändert, Bank −10',
+        'Gewinn −10, Bank −10',
+        'Gewinn −10, Bank unverändert',
+        'Beides unverändert',
+      ],
+      correctIndex: 0,
+      solution: 'Kosten entstehen erst beim Verkauf (Wareneinsatz). Das Geld ist aber sofort weg und steckt jetzt im Regal.',
+      optionFeedback: [
+        'Kosten werden die Schuhe erst, wenn sie verkauft sind. Bis dahin steckt das Geld im Regal fest. Genau darum geht es jetzt.',
+        'Der Gewinn sinkt erst, wenn die Ware verkauft wird, als Wareneinsatz. Vorher ist es nur Geld, das zu Ware geworden ist.',
+        'Andersherum. Das Geld ist sofort weg, der Gewinn ist noch nicht betroffen.',
+        'Das Geld ist weg, es steckt jetzt im Regal. Nur der Gewinn bleibt vorerst gleich.',
       ],
     },
     {
       kind: 'concept',
-      eyebrow: 'DER BEGRIFF',
-      heading: 'Gebundenes Geld: Working Capital',
+      eyebrow: 'FALL · BOULDERHALLE ÜBERHANG',
+      heading: 'Wo Geld festhängt und wo es vorab kommt',
       paragraphs: [
-        'Dieses Geld, das im täglichen Betrieb gebunden ist — in offenen Rechnungen und im Lager — nennt man **Working Capital**. Grob: das Geld, das dein Laden zum Laufen braucht, das aber gerade nicht frei verfügbar ist.',
+        '**Vorräte** und **Forderungen** binden Geld: Es ist ausgegeben oder verdient, aber noch nicht zurück auf dem Konto. **Lieferantenrechnungen** und **Anzahlungen** wirken umgekehrt: Die Halle hat das Geld schon, bezahlt oder geleistet wird später.',
+        'Der Saldo daraus heißt **Working Capital**: Vorräte plus Forderungen minus Lieferanten minus Anzahlungen.',
       ],
+    },
+    {
+      kind: 'concept',
+      eyebrow: 'FALL · BOULDERHALLE ÜBERHANG',
+      heading: 'Die Halle hat negatives Working Capital',
+      paragraphs: [
+        'Bei der Halle ist es **−40**. Das ist kein Warnsignal: Die Jahreskarten sind vorab bezahlt, die Kundinnen finanzieren den Betrieb. Fitnessstudios und Software-Abos funktionieren genauso.',
+        'Die Regel für jede Frage: **Steigt das Working Capital, sinkt der Cash Flow aus dem laufenden Geschäft.** Mehr Geld im Regal oder bei Kunden heißt weniger auf dem Konto.',
+      ],
+      mono: `Vorräte            15
++ Forderungen    + 10
+− Lieferanten    − 15
+− Jahreskarten   − 50
+─────────────────────
+Working Capital  − 40`,
     },
     {
       kind: 'minicheck',
-      id: 'k1-l8-gebundenes-geld',
-      prompt: 'Was bindet dein Geld?',
-      options: ['Bohnen im Lager, für die du schon gezahlt hast', 'Gewinn', 'Deine gute Laune'],
+      id: 'k1-acc8-rule',
+      prompt: 'Die Forderungen der Halle steigen um 6, weil Firmenkunden langsamer zahlen. Was passiert mit dem operativen Cash Flow?',
+      options: ['Er sinkt um 6', 'Er steigt um 6', 'Er bleibt gleich, nur die Bilanz ändert sich', 'Er sinkt um 6 × 25 %'],
       correctIndex: 0,
-      solution: 'Gebunden ist Geld, das schon ausgegeben ist, aber noch keinen Umsatz gebracht hat: die bezahlten Bohnen im Lager.',
-      marcusCorrect: 'Genau. Bezahlt, aber noch nicht zu Umsatz geworden — Geld steckt fest.',
-      marcusWrong: 'Gebunden ist Geld, das du schon ausgegeben hast, das aber noch keinen Umsatz gebracht hat. Die bezahlten Bohnen im Lager sind genau so ein Fall.',
-    },
-    {
-      kind: 'concept',
-      eyebrow: 'WARUM ES ZÄHLT',
-      heading: 'Profitabel und trotzdem knapp',
-      paragraphs: [
-        'Deshalb kann ein profitabler Laden knapp bei Kasse sein: Zu viel Geld steckt in unbezahlten Rechnungen und vollen Regalen. Ein gut geführtes Geschäft hält dieses gebundene Geld klein.',
+      solution: 'Höhere Forderungen = Umsatz gebucht, Geld noch nicht da. Im Cash Flow wird das abgezogen: −6.',
+      optionFeedback: [
+        'Der Umsatz ist im Gewinn schon drin, das Geld aber nicht. Die Kapitalflussrechnung zieht die 6 deshalb ab.',
+        'Andersherum: Mehr Geld steckt bei Kunden fest, also weniger auf dem Konto.',
+        'Die Bilanz ändert sich, und die Kapitalflussrechnung zeigt genau diese Änderung als fehlendes Geld.',
+        'Steuern spielen hier keine Rolle. Es geht nur um den Zeitpunkt der Zahlung: −6.',
       ],
     },
     {
-      kind: 'concept',
-      eyebrow: 'DER KERN',
-      heading: 'Working Capital in einem Satz',
-      paragraphs: [
-        'Der Kern: **Working Capital ist das Geld, das im laufenden Betrieb gebunden ist. Viel davon kann selbst einen profitablen Laden knapp machen.**',
+      kind: 'statements',
+      id: 'k1-acc8-april-cfo',
+      prompt:
+        'April: Net Income 6, Abschreibung 5. Die Forderungen steigen um 6, die Vorräte sinken um 3. Wie hoch ist der operative Cash Flow?',
+      unit: 'Tsd. €',
+      rows: [
+        { label: 'Veränderung Working Capital', answer: 3 },
+        { label: 'Laufendes Geschäft (Cash Flow)', answer: 8 },
       ],
+      solution:
+        'Working Capital: Forderungen +6, Vorräte −3, zusammen +3. Operativer Cash Flow: 6 Net Income + 5 Abschreibung − 3 Working Capital = 8.',
     },
     {
-      kind: 'concept',
-      eyebrow: 'MEILENSTEIN',
-      heading: 'Halt kurz inne',
-      paragraphs: [
-        'Das war der letzte Baustein der Buchhaltung. Halt kurz inne: Du liest jetzt alle drei Finanzdokumente, verstehst wie sie zusammenhängen, und weißt warum Gewinn und Geld nicht dasselbe sind.',
-        'Vor acht Lektionen war das eine fremde Welt.',
+      kind: 'spot-error',
+      id: 'k1-acc8-spot',
+      prompt: 'Eine Kandidatin erklärt Working Capital. Ein Satz ist falsch. Welcher?',
+      sentences: [
+        'Working Capital ist das Geld, das im laufenden Betrieb gebunden ist.',
+        'Steigende Forderungen erhöhen den operativen Cash Flow, weil mehr Umsatz gebucht wird.',
+        'Steigende Vorräte senken den operativen Cash Flow.',
+        'Negatives Working Capital kann ein Vorteil sein, wenn Kunden im Voraus zahlen.',
       ],
+      errorIndex: 1,
+      feedback: [
+        'Dieser Satz stimmt.',
+        'Mehr Forderungen heißt: Umsatz ist gebucht, das Geld aber noch beim Kunden. Der operative Cash Flow sinkt.',
+        'Dieser Satz stimmt. Geld ist zu Ware im Regal geworden.',
+        'Dieser Satz stimmt, die Boulderhalle ist das Beispiel.',
+      ],
+      solution:
+        'Richtig wäre: „Steigende Forderungen senken den operativen Cash Flow, weil Umsatz gebucht ist, das Geld aber noch fehlt.“',
+    },
+    {
+      kind: 'recall',
+      id: 'k1-acc8-interview',
+      eyebrow: 'Interview',
+      prompt:
+        'Dein Interviewer fragt: „Was ist Working Capital, und warum interessiert es einen Banker?“ Antworte laut, in zwei bis drei Sätzen.',
+      modelAnswer:
+        'Working Capital ist das Geld, das im laufenden Betrieb steckt: Vorräte und Forderungen minus Lieferantenverbindlichkeiten und Anzahlungen. Es interessiert, weil es zwischen Gewinn und Cash Flow steht: Wächst es, bindet das Unternehmen Geld, obwohl es Gewinn macht. Bei einer Boulderhalle ist es sogar negativ, weil Jahreskarten vorab bezahlt werden.',
+      hint: 'Definition, dann die Regel (steigt, Cash sinkt), dann ein Beispiel.',
     },
     {
       kind: 'retention',
-      doneLabel: 'Lektion 08 abgeschlossen.',
+      doneLabel: 'Modul Accounting abgeschlossen.',
       marcus: {
-        subject: 'Re: Buchhaltung komplett',
-        body: 'Working Capital kennst du jetzt: das Geld, das im laufenden Betrieb gebunden ist. Damit ist der Buchhaltungsteil abgeschlossen. Als Nächstes beginnt ein neues Kapitel: Was ist ein Unternehmen eigentlich wert?',
+        body: 'GuV, Bilanz, Kapitalflussrechnung, Verknüpfung, Working Capital: Das ist das Fundament, auf dem jede Bewertungsfrage steht. Als Nächstes geht es darum, was die Halle eigentlich wert ist.',
       },
-      next: { title: 'Ein neues Kapitel: Was ist ein Unternehmen wert?', meta: '6 Min · +25 XP' },
+      next: { title: 'Was ist ein Unternehmen wert?', meta: '8 Min' },
     },
   ],
 };

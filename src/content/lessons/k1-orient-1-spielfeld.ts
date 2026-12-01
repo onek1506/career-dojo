@@ -100,7 +100,7 @@ export const k1OrientSpielfeld: MicroLessonData = {
       doneLabel: 'Lektion 01 abgeschlossen.',
       marcus: {
         subject: 'Re: Spielfeld steht',
-        body: 'Du kennst jetzt das Spielfeld: was eine Bank tut, wie man reinkommt und warum Technik geprüft wird. Ab der nächsten Lektion fangen wir mit dem ersten Bericht an, ganz langsam, an einem Kaffeeladen. Bis dahin.',
+        body: 'Du kennst jetzt das Spielfeld: was eine Bank tut, wie man reinkommt und warum Technik geprüft wird. Ab der nächsten Lektion geht es um den ersten Bericht, die GuV, wieder an der Boulderhalle aus deiner ersten Lektion.',
       },
       next: { title: 'Die GuV, Teil 1', meta: '9 Min' },
     },

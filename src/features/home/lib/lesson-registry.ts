@@ -110,8 +110,8 @@ export const LESSON_REGISTRY: LessonEntry[] = [
   },
   {
     id: 'k1-acc-8-working-capital',
-    title: 'Geld, das im Laden feststeckt',
-    titleDe: 'Geld, das im Laden feststeckt',
+    title: 'Geld, das in der Halle feststeckt',
+    titleDe: 'Geld, das in der Halle feststeckt',
     route: '/lesson/k1-acc-8-working-capital',
     duration: 6,
     xp: 25,

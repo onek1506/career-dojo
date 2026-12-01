@@ -56,9 +56,9 @@ Stilguide (gezielte Eingriffe statt Neufassung) + typografische Apostrophe in de
    `claude/feat-entry-durchstich` (Etappe 1+2) → `claude/feat-redesign-stage3` (Etappe 3) →
    `claude/docs-user-test` (Etappe 4) → **`claude/feat-task-formats` (Kettenende, Etappe 5)**. Nutzertests führt der Nutzer
    durch (5 Personen); Ergebnisse anonymisiert an Claude geben. Etappe 5 (Aufgabenformate) fertig,
-   Etappe 6 läuft (auf `claude/chore-phase1-foundation`): K1 Modul 01 Lektionen 1 bis 4 (GuV 1+2, Bilanz 1+2) auf
-   Boulderhalle umgestellt; Zahlenwelt in den Kopfkommentaren von `k1-income-statement-t1.ts` und
-   `k1-acc-3-balance-sheet.ts`. Offen: Lektionen 5 bis 8 (Cash Flow, Verknüpfung, Working Capital).
+   Etappe 6 (auf `claude/chore-phase1-foundation`): **K1 Modul 01 Accounting komplett auf Boulderhalle** (8 Lektionen,
+   Zahlenwelt in den Kopfkommentaren). Rechenblöcke mit `npm run format:blocks` ausrichten. Nächstes Modul:
+   K1 Bewertung (`k1-val-*`, noch Kaffeeladen).
 1. Nach Freigabe der Muster: Stilguide-Eingriffe modulweise auf alle Lektionen (gezielt, nicht neu schreiben).
 2. Bindung Teil 2: Streak-Freeze, Erinnerungen (braucht SMTP/Domain), Freundes-Challenge.
 3. Analytics (PostHog EU + Einwilligung) und Rechtstexte, sobald Angaben/Keys vorliegen.

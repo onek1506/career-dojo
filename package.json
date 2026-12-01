@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write",
     "test": "vitest run",
-    "check:content": "tsx scripts/check-content.ts"
+    "check:content": "tsx scripts/check-content.ts",
+    "format:blocks": "tsx scripts/format-blocks.ts"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

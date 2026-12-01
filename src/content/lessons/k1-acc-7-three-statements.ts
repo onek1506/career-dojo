@@ -1,13 +1,13 @@
 // ============================================================
-// Kategorie 1 — Lektion 07: Der Groschen fällt (Drei Statements verbunden)
-// PORTED VERBATIM from docs/k1-lesson-content.md (Lektion 7, 11 slides).
-// Marcus teaching text, quiz questions/options, and "Feedback richtig"
-// (marcusCorrect) are verbatim. Headings, eyebrows, `solution`, retention
-// marcus body, and next.meta are format scaffolding to match L1/L2.
-// marcusWrong (wrong-answer feedback) is added in the encouraging K1 Marcus
-// tone per the ratified convention (every quiz gets right AND wrong feedback).
-// Walkthrough numbers: Abschreibung +10, Steuersatz 40% → Net Income −6,
-// Cash +4, Bilanz beide Seiten −6.
+// K1 · Modul 01 · Lektion 7: Der Groschen fällt (redesign Etappe 6)
+// Structure: Frage → Kern → Üben → Interview → Abschluss.
+// Case: Boulderhalle „Überhang", alle Zahlen in Tsd. €, Steuersatz 25 %.
+// The classic linking question, gym version:
+//   Abschreibung +8 → Steuern −2 → Net Income −6
+//   Kapitalflussrechnung: −6 + 8 = Bank +2
+//   Bilanz: Wände −8, Bank +2 → Aktiva −6; Eigenkapital −6
+// Transfer: Gehalt +4 (zahlungswirksam) → NI −3, Bank −3, Eigenkapital −3
+// Recall uses the textbook version (+10, 40 %) as a transfer check.
 // ============================================================
 
 import type { MicroLessonData } from '@/features/lesson/micro/types';
@@ -22,103 +22,105 @@ export const k1ThreeStatements: MicroLessonData = {
   nextPath: '/lesson/k1-acc-8-working-capital',
   slides: [
     {
-      kind: 'hook',
-      module: MODULE,
-      title: 'Der Groschen fällt',
-      subtitle: 'Drei Statements verbunden',
-      marcus: {
-        subject: 'Re: Drei Dokumente, ein System',
-        body: 'Das hier ist die Lektion, nach der bei vielen der Groschen fällt. Du kennst jetzt drei Dokumente einzeln. Gleich siehst du, dass sie ein einziges System sind, das sich gegenseitig bewegt. Wir gehen das ganz langsam durch.',
-      },
+      kind: 'minicheck',
+      id: 'k1-acc7-pretest-ni',
+      prompt: 'Die Abschreibung der Halle steigt um 8 Tsd. €, Steuersatz 25 %. Um wie viel ändert sich das Net Income?',
+      options: ['−6', '−8', '−2', '+2'],
+      correctIndex: 0,
+      solution: 'Vor Steuern −8. Die Steuer sinkt um 25 % davon, also um 2. Net Income −6.',
+      optionFeedback: [
+        'Vor Steuern −8, die Steuer sinkt um 2, bleibt −6. Und das ist erst der erste von drei Berichten.',
+        '−8 ist der Effekt vor Steuern. Weniger Gewinn heißt auch weniger Steuern: 8 × 25 % = 2.',
+        '−2 ist die Steuerersparnis, nicht die Änderung des Gewinns.',
+        '+2 ist, was mit dem Kontostand passiert. Gefragt ist das Net Income.',
+      ],
     },
     {
       kind: 'concept',
-      eyebrow: 'DAS BILD',
+      eyebrow: 'FALL · BOULDERHALLE ÜBERHANG',
       heading: 'Net Income ist die Brücke',
       paragraphs: [
-        'Merk dir ein Bild: Der Gewinn — Net Income — ist die Brücke. Er entsteht im ersten Dokument und fließt in die anderen beiden. Alles, was wir gleich machen, hängt an dieser einen Verbindung.',
+        'Die drei Berichte hängen an zwei Stellen zusammen. Das **Net Income** aus der GuV ist die erste Zeile der Kapitalflussrechnung und wandert in der Bilanz ins **Eigenkapital**.',
+        'Die **Veränderung der Bank** am Ende der Kapitalflussrechnung landet auf der Aktivseite der Bilanz. Wer diese zwei Brücken kennt, kann jede Verknüpfungsfrage durchgehen.',
       ],
     },
     {
       kind: 'concept',
-      eyebrow: 'DIE FRAGE',
-      heading: 'Abschreibung steigt um 10',
+      eyebrow: 'FALL · BOULDERHALLE ÜBERHANG',
+      heading: 'Abschreibung plus 8, einmal ganz durch',
       paragraphs: [
-        'Wir nehmen die Frage, die in echten Interviews gestellt wird — aber in Zeitlupe. Angenommen, eine Kostenposition namens Abschreibung steigt um 10. Steuersatz 40%. Was passiert? Wir gehen ein Dokument nach dem anderen. Atme durch.',
+        '**GuV:** Kosten +8, Steuern −2, Net Income **−6**. **Kapitalflussrechnung:** Start bei −6, die 8 Abschreibung kamen nie vom Konto, also wieder dazu: Bank **+2**.',
+        '**Bilanz:** Links sinken die Wände um 8, die Bank steigt um 2, zusammen −6. Rechts sinkt das Eigenkapital um 6. Beide Seiten −6, die Bilanz geht auf.',
       ],
-    },
-    {
-      kind: 'concept',
-      eyebrow: 'SCHRITT 1 · DIE GUV',
-      heading: 'Minus 6, nicht minus 10',
-      paragraphs: [
-        'Nur das erste Dokument. Die Abschreibung ist eine Kostenposition, sie steigt um 10. Also sinkt dein Gewinn vor Steuern um 10. Aber: weniger Gewinn heißt weniger Steuern. Bei 40% sparst du 4. Unterm Strich sinkt dein Net Income um 6, nicht um 10.',
-      ],
+      mono: `GuV            Net Income    − 6
+Cash Flow      − 6 + 8       + 2
+Bilanz links   Wände, Bank   − 6
+Bilanz rechts  Eigenkapital  − 6`,
     },
     {
       kind: 'minicheck',
-      id: 'k1-l7-gewinn-sinkt',
-      prompt: 'Kosten steigen um 10, Steuer 40%. Um wie viel sinkt der Gewinn?',
-      options: ['6', '10', '4'],
-      correctIndex: 0,
-      solution: 'Kosten +10 drücken den Gewinn, aber 40% Steuerersparnis (4) federn ab: 10 − 4 = 6.',
-      marcusCorrect: 'Sauber. Die 4 € Steuerersparnis ist genau der Punkt, an dem die meisten scheitern. Du nicht.',
-      marcusWrong: 'Die Kosten drücken den Gewinn um 10, aber du sparst 40% Steuern, also 4. Bleiben 6.',
-    },
-    {
-      kind: 'concept',
-      eyebrow: 'SCHRITT 2 · DAS CASH',
-      heading: 'Dein Geld steigt um 4',
-      paragraphs: [
-        'Jetzt das Geld-Dokument. Du startest mit dem gesunkenen Gewinn: minus 6. Aber Abschreibung ist gar kein echter Geldabfluss — es ist nur eine Buchung, kein Euro verlässt die Kasse. Also rechnest du die 10 wieder dazu. Minus 6 plus 10 macht plus 4. Dein Geld *steigt* um 4.',
-      ],
-    },
-    {
-      kind: 'concept',
-      eyebrow: 'DER AHA-MOMENT',
-      heading: 'Gewinn runter, Geld rauf',
-      paragraphs: [
-        'Lies das nochmal: Dein Gewinn ist gesunken, aber dein Kontostand ist gestiegen. Wegen der Steuerersparnis. Genau dieser Moment — Gewinn runter, Geld rauf — ist das, was Accounting so vielen schwer macht. Und du hast ihn gerade verstanden.',
-      ],
-    },
-    {
-      kind: 'minicheck',
-      id: 'k1-l7-cash-steigt',
-      prompt: 'Warum steigt das Geld, obwohl der Gewinn sinkt?',
+      id: 'k1-acc7-why-up',
+      prompt: 'Warum steigt der Kontostand, obwohl der Gewinn sinkt?',
       options: [
-        'Weil die Abschreibung kein echter Geldabfluss ist und Steuern gespart werden',
-        'Weil Gewinn immer falsch ist',
-        'Zufall',
+        'Weil höhere Abschreibung Steuern spart, ohne selbst Geld zu kosten',
+        'Weil Abschreibung Geld aufs Konto bringt',
+        'Weil die Wände verkauft werden',
+        'Weil der Umsatz steigt',
       ],
       correctIndex: 0,
-      solution: 'Die Abschreibung ist nur eine Buchung ohne Geldabfluss; die Steuerersparnis bringt echtes Cash.',
-      marcusCorrect: 'Genau. Kein Geld floss ab, aber Steuern wurden gespart — also mehr Cash.',
-      marcusWrong: 'Die Abschreibung ist nur eine Buchung, kein Euro verlässt die Kasse. Gespart werden aber echte Steuern.',
-    },
-    {
-      kind: 'concept',
-      eyebrow: 'SCHRITT 3 · DIE BILANZ',
-      heading: 'Die Bilanz balanciert',
-      paragraphs: [
-        'Letztes Dokument, die Bilanz — und sie muss aufgehen. Auf der Besitz-Seite: dein Geld steigt um 4, deine Maschine ist durch die Abschreibung 10 weniger wert. Macht netto minus 6. Auf der anderen Seite: dein Gewinn war minus 6, also sinkt dein Anteil (Equity) um 6. Minus 6 gleich minus 6. Die Bilanz balanciert.',
+      solution: 'Die Abschreibung kostet kein Geld, senkt aber die Steuer um 2. Diese 2 bleiben auf dem Konto.',
+      optionFeedback: [
+        'Die Abschreibung selbst kostet nichts. Aber sie senkt den Gewinn und damit die Steuer, und die gesparten 2 bleiben auf dem Konto.',
+        'Abschreibung bringt kein Geld. Sie spart nur Steuern, weil sie den Gewinn senkt.',
+        'Verkauft wird nichts. Die Wände verlieren nur in der Bilanz an Wert.',
+        'Der Umsatz bleibt gleich. Die Änderung kommt allein über die Steuer.',
       ],
     },
     {
-      kind: 'concept',
-      eyebrow: 'DER MEILENSTEIN',
-      heading: 'Das ist Verstehen',
-      paragraphs: [
-        'Geh kurz zurück und schau, was du getan hast: Du hast eine einzige Änderung durch drei verbundene Dokumente verfolgt — und alles ist aufgegangen. Das ist kein Auswendiglernen. Das ist Verstehen. Die meisten Bewerber stottern genau hier. Du wirst es nicht.',
+      kind: 'order',
+      id: 'k1-acc7-order-answer',
+      prompt: 'So beantwortest du die Frage im Interview: Bring die Schritte in die richtige Reihenfolge. Einer gehört nicht hinein.',
+      items: [
+        'GuV: Net Income −6 nach Steuern',
+        'Kapitalflussrechnung: Abschreibung addieren, Bank +2',
+        'Bilanz: Wände −8, Bank +2, Eigenkapital −6',
+        'Prüfen: beide Seiten −6',
       ],
+      distractors: ['Umsatz steigt um 8'],
+      solution:
+        'Immer in dieser Reihenfolge: GuV, Kapitalflussrechnung, Bilanz, Kontrolle. Der Umsatz ändert sich bei einer Abschreibung nicht.',
+    },
+    {
+      kind: 'statements',
+      id: 'k1-acc7-salary',
+      prompt:
+        'Zum Vergleich: Die Halle zahlt 4 Tsd. € mehr Gehalt, sofort überwiesen. Steuersatz 25 %. Was ändert sich?',
+      unit: 'Tsd. €',
+      rows: [
+        { label: 'Net Income', answer: -3 },
+        { label: 'Veränderung Bank', answer: -3 },
+        { label: 'Eigenkapital', answer: -3 },
+      ],
+      solution:
+        'Net Income: −4 vor Steuern, Steuer −1, also −3. Anders als die Abschreibung kostet Gehalt echtes Geld: nichts wird addiert, Bank −3. Eigenkapital −3, Aktiva −3, die Bilanz geht auf.',
+    },
+    {
+      kind: 'recall',
+      id: 'k1-acc7-interview',
+      eyebrow: 'Interview',
+      prompt:
+        'Jetzt die Lehrbuch-Version: „Depreciation goes up by 10, tax rate 40 %. Walk me through the three statements.“ Antworte laut.',
+      modelAnswer:
+        'GuV: Vor Steuern −10, Steuern −4, Net Income −6. Kapitalflussrechnung: Start bei −6, die 10 Abschreibung wieder addieren, Cash +4. Bilanz: Sachanlagen −10, Cash +4, also Aktiva −6; auf der Passivseite sinkt das Eigenkapital um 6. Beide Seiten −6, die Bilanz geht auf.',
+      hint: 'Gleiche Schritte wie bei der Halle, andere Zahlen: 10 und 40 %.',
     },
     {
       kind: 'retention',
-      doneLabel: 'Lektion 07 abgeschlossen.',
+      doneLabel: 'Der Groschen fällt abgeschlossen.',
       marcus: {
-        subject: 'Re: Der Groschen ist gefallen',
-        body: 'Du hast heute eine einzige Änderung durch alle drei Dokumente verfolgt: Gewinn runter, Cash rauf, Bilanz balanciert. Die drei Statements sind für dich jetzt ein System, kein Stapel einzelner Papiere. Als Nächstes wartet eine letzte, leichtere Idee zum Abschluss des Accounting-Blocks.',
+        body: 'Das war die häufigste technische Frage überhaupt. Zahl zuerst, dann die drei Berichte in fester Reihenfolge, dann die Kontrolle. So klingt eine Antwort, die man nicht auswendig gelernt hat.',
       },
-      next: { title: 'Eine letzte, leichtere Idee zum Abschluss', meta: '6 Min · +25 XP' },
+      next: { title: 'Geld, das in der Halle feststeckt', meta: '8 Min' },
     },
   ],
 };
