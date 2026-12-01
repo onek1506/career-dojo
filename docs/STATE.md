@@ -1,4 +1,4 @@
-# Projektstand (zuletzt aktualisiert: 2026-11-29)
+# Projektstand (zuletzt aktualisiert: 2026-12-01)
 
 ## Live (master)
 K1/K2/K3-Lektionsbäume, Supabase-Login (Magic Link) mit Cloud-Sync, Onboarding, Langzeit-Layer Etappe 1+2
@@ -60,6 +60,10 @@ Stilguide (gezielte Eingriffe statt Neufassung) + typografische Apostrophe in de
 - Gürtel und Readiness-Höchststand liegen nur lokal (nicht in der Cloud).
 
 ## Nächste Schritte
+**Launch-Sprint (Branch `claude/feat-launch-sprint`, nicht gemerged):** Lücken-Fix, Anti-KI-Bereinigung, Feedback-Bogen;
+Vorlagen für Logo, TikTok, App Store und Recht in `docs/launch-sprint.md`. Offen für den Nutzer: Migration
+`0006_feedback.sql` im Supabase SQL-Editor ausführen, „merge das".
+
 **Bei „weiter": Checkliste am Ende von `docs/review-2026-12.md` abarbeiten** (Review Dezember 2026: K3,
 Hauptseite, Lektions-Einstellungen, Aufgabenmechanik, Sicherheit). Branch von master, nach „merge das" mergen.
 

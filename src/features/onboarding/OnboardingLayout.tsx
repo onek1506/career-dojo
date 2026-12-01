@@ -31,7 +31,7 @@ export default function OnboardingLayout({
 
   return (
     <div
-      className="h-screen flex flex-col"
+      className="h-dvh flex flex-col"
       style={{
         background: 'var(--is-bg-primary)',
         color: 'var(--is-text-primary)',

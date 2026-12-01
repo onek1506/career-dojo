@@ -40,7 +40,7 @@ export default function LessonLayout({ currentStep, totalSteps, onBack, footer, 
 
   return (
     <div
-      className="h-screen flex flex-col"
+      className="h-dvh flex flex-col"
       style={{
         background: 'var(--is-bg-primary)',
         color: 'var(--is-text-primary)',

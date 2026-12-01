@@ -10,6 +10,7 @@ import { getProfile, saveProfile } from '@/features/onboarding/lib/profile';
 import { INTERVAL_STAGE_DAYS, toMasteryCategory } from '@/lib/mastery/config';
 import { rich } from '../rich';
 import ShareQuestion from './ShareQuestion';
+import FeedbackPrompt from '@/features/feedback/FeedbackPrompt';
 import type { MicroRetentionResults, RetentionSlide as RetentionSlideData } from '../types';
 
 interface Props {
@@ -103,7 +104,7 @@ export default function RetentionSlide({
           <h2 className={`${serif} text-3xl sm:text-4xl text-is-text-primary leading-tight`}>{slide.doneLabel}</h2>
           {totalCount > 0 && (
             <p className={`${mono} text-sm text-is-text-secondary tabular-nums`}>
-              {correctCount} von {totalCount} gelöst{firstTryCount < correctCount ? `, ${firstTryCount} davon im ersten Versuch` : ""} · {elapsed}
+              {correctCount} von {totalCount} gelöst{firstTryCount < correctCount ? `, ${firstTryCount} davon im ersten Versuch` : ""}, {elapsed}
             </p>
           )}
           <p className={`${sans} text-sm text-is-text-secondary`}>
@@ -158,6 +159,8 @@ export default function RetentionSlide({
         )}
 
         {shareQuestionId && <ShareQuestion questionId={shareQuestionId} />}
+
+        <FeedbackPrompt wentWell={!!results && results.correctCount * 2 >= results.totalCount} />
 
         <button
           type="button"

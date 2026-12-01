@@ -1,5 +1,6 @@
 'use client';
 
+import { plainLabel } from '../label';
 import LessonLayout from '../../LessonLayout';
 import LessonFooterCTA from '../../LessonFooterCTA';
 import MarcusNote from '../../MarcusNote';
@@ -30,7 +31,7 @@ export default function HookSlide({ slide, currentStep, totalSteps, onBack, onNe
     >
       <div className="flex flex-col gap-5 sm:gap-6">
         <div className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted tracking-wider uppercase">
-          {slide.module}
+          {plainLabel(slide.module)}
         </div>
 
         <h1 className="font-[family-name:var(--font-is-serif)] text-3xl sm:text-5xl font-medium text-is-text-primary leading-tight">
@@ -39,7 +40,7 @@ export default function HookSlide({ slide, currentStep, totalSteps, onBack, onNe
 
         {slide.subtitle && (
           <p className="font-[family-name:var(--font-is-sans)] text-base sm:text-lg text-is-text-secondary -mt-3">
-            {slide.subtitle}
+            {plainLabel(slide.subtitle)}
           </p>
         )}
 

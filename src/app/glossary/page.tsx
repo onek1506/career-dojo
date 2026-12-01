@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function GlossaryPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-is-bg-primary text-is-text-primary">
+    <div className="min-h-dvh flex flex-col bg-is-bg-primary text-is-text-primary">
       <SiteHeader />
       <main className="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-20 flex flex-col gap-8">
         <div className="flex flex-col gap-4">

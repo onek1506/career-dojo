@@ -83,7 +83,7 @@ function GateContent() {
 
   return (
     <div
-      className="min-h-screen flex flex-col"
+      className="min-h-dvh flex flex-col"
       style={{ background: 'var(--is-bg-primary)', color: 'var(--is-text-primary)' }}
     >
       <main className="flex-1 flex items-center justify-center px-4 sm:px-6 py-10">

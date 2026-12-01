@@ -80,7 +80,7 @@ export default function TodaySessionPage() {
 
   if (today.status === 'unavailable') {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4" style={{ background: 'var(--is-bg-primary)', color: 'var(--is-text-primary)' }}>
+      <div className="min-h-dvh flex items-center justify-center px-4" style={{ background: 'var(--is-bg-primary)', color: 'var(--is-text-primary)' }}>
         <div className="text-center flex flex-col gap-3 max-w-sm">
           <p className="font-[family-name:var(--font-is-serif)] text-xl">Noch nicht dein Moment.</p>
           <p className="font-[family-name:var(--font-is-sans)] text-sm text-is-text-secondary">
@@ -96,7 +96,7 @@ export default function TodaySessionPage() {
 
   if (phase === 'done-empty') {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4" style={{ background: 'var(--is-bg-primary)', color: 'var(--is-text-primary)' }}>
+      <div className="min-h-dvh flex items-center justify-center px-4" style={{ background: 'var(--is-bg-primary)', color: 'var(--is-text-primary)' }}>
         <div className="text-center flex flex-col gap-4 max-w-sm">
           <p className="font-[family-name:var(--font-is-serif)] text-2xl">Session geschafft.</p>
           <p className="font-[family-name:var(--font-is-sans)] text-sm text-is-text-secondary">
@@ -118,7 +118,7 @@ export default function TodaySessionPage() {
   if (phase === 'intro' && session) {
     const dueCount = session.recallConcepts.length;
     return (
-      <div className="min-h-screen flex items-center justify-center px-4 sm:px-6" style={{ background: 'var(--is-bg-primary)', color: 'var(--is-text-primary)' }}>
+      <div className="min-h-dvh flex items-center justify-center px-4 sm:px-6" style={{ background: 'var(--is-bg-primary)', color: 'var(--is-text-primary)' }}>
         <div className="w-full max-w-md flex flex-col gap-6 text-center">
           <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted tracking-wider uppercase">
             Deine heutige Session

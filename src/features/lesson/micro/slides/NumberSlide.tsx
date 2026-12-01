@@ -96,7 +96,7 @@ export default function NumberSlide({
     <LessonLayout currentStep={currentStep} totalSteps={totalSteps} onBack={onBack} footer={footer}>
       <div className="flex flex-col gap-5">
         <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted tracking-wider uppercase">
-          Frage {quizIndex} / {quizTotal} · Zahl eintippen
+          Frage {quizIndex} / {quizTotal}, Zahl eintippen
         </span>
 
         <h2 className="font-[family-name:var(--font-is-serif)] text-xl sm:text-3xl font-medium text-is-text-primary leading-tight">

@@ -1,5 +1,6 @@
 'use client';
 
+import { plainLabel } from '../label';
 import { useState } from 'react';
 import LessonLayout from '../../LessonLayout';
 import MarcusNote from '../../MarcusNote';
@@ -89,7 +90,7 @@ export default function RecallSlide({
     <LessonLayout currentStep={currentStep} totalSteps={totalSteps} onBack={onBack} footer={footer}>
       <div className="flex flex-col gap-5">
         <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted tracking-wider uppercase">
-          {slide.eyebrow ?? 'Wiederholung'}
+          {plainLabel(slide.eyebrow ?? 'Wiederholung')}
         </span>
 
         <h2 className="font-[family-name:var(--font-is-serif)] text-xl sm:text-3xl font-medium text-is-text-primary leading-tight">

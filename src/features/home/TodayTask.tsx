@@ -56,7 +56,7 @@ export default function TodayTask({ resume, useSession, nextLesson }: Props) {
         : due > 0
           ? 'Erst wiederholen, was fällig ist, dann weiter im Stoff.'
           : onlyNew
-            ? `Nächste Lektion · ${newLesson.duration} Minuten`
+            ? `Nächste Lektion, ${newLesson.duration} Minuten`
             : hasNew
               ? 'Nichts fällig. Weiter mit dem nächsten Schritt.'
               : 'Du bist auf dem aktuellen Stand.',
@@ -66,7 +66,7 @@ export default function TodayTask({ resume, useSession, nextLesson }: Props) {
   } else if (nextLesson) {
     task = {
       title: nextLesson.titleDe,
-      detail: `Nächste Lektion · ${nextLesson.duration} Minuten`,
+      detail: `Nächste Lektion, ${nextLesson.duration} Minuten`,
       cta: 'Lektion starten',
       href: nextLesson.route,
     };

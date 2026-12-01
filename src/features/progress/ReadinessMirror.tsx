@@ -84,7 +84,7 @@ export default function ReadinessMirror() {
               <div className={`h-full ${STATE_STYLE[t.state].bar}`} style={{ width: `${t.score}%` }} />
             </div>
             <span className={`${mono} text-[11px] text-is-text-muted`}>
-              {t.lessonsDone} von {t.lessonsTotal} Lektionen · {t.score} von 100
+              {t.lessonsDone} von {t.lessonsTotal} Lektionen, {t.score} von 100
             </span>
           </li>
         ))}

@@ -52,7 +52,7 @@ export function useTaskAttempts(
 export function TaskHeader({ quizIndex, quizTotal, kind }: { quizIndex: number; quizTotal: number; kind: string }) {
   return (
     <span className={`${mono} text-xs text-is-text-muted tracking-wider uppercase`}>
-      Frage {quizIndex} / {quizTotal} · {kind}
+      Frage {quizIndex} / {quizTotal}, {kind}
     </span>
   );
 }

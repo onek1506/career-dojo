@@ -34,7 +34,7 @@ function CallbackContent() {
 
   return (
     <div
-      className="min-h-screen flex items-center justify-center px-4"
+      className="min-h-dvh flex items-center justify-center px-4"
       style={{ background: 'var(--is-bg-primary)', color: 'var(--is-text-primary)' }}
     >
       <div className="max-w-sm text-center flex flex-col gap-3">

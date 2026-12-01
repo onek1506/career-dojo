@@ -30,7 +30,7 @@ export default function HomePage() {
   }, []);
 
   if (!state) {
-    return <div className="h-screen" style={{ background: 'var(--is-bg-primary)' }} />;
+    return <div className="h-dvh" style={{ background: 'var(--is-bg-primary)' }} />;
   }
 
   const entryCategory = getProfile().entryCategory;
@@ -49,7 +49,7 @@ export default function HomePage() {
   });
 
   return (
-    <div className="min-h-screen flex flex-col bg-is-bg-primary text-is-text-primary">
+    <div className="min-h-dvh flex flex-col bg-is-bg-primary text-is-text-primary">
       <main className="flex-1 overflow-y-auto pb-24">
         <div className="max-w-xl mx-auto px-4 sm:px-6 pt-[max(1rem,env(safe-area-inset-top))] flex flex-col gap-10">
           <AppHeader />

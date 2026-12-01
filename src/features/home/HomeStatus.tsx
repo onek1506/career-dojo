@@ -18,7 +18,7 @@ interface Props {
 function streakText(days: number, status: StreakStatus): string {
   if (status === 'none' || status === 'broken' || days === 0) return 'Startet mit deiner nächsten Lektion';
   const unit = days === 1 ? 'Tag' : 'Tage';
-  return status === 'at_risk' ? `${days} ${unit} · heute noch offen` : `${days} ${unit}`;
+  return status === 'at_risk' ? `${days} ${unit}, heute noch offen` : `${days} ${unit}`;
 }
 
 function Row({ label, value, href }: { label: string; value: React.ReactNode; href?: string }) {

@@ -13,7 +13,7 @@ export default function IdentityHeader({ streakDays, completedLessons }: Identit
         Profil
       </h1>
       <p className="font-[family-name:var(--font-is-mono)] text-sm text-is-text-secondary tabular-nums">
-        {completedLessons} {completedLessons === 1 ? 'Lektion' : 'Lektionen'} · Serie {streakDays}{' '}
+        {completedLessons} {completedLessons === 1 ? 'Lektion' : 'Lektionen'}, Serie {streakDays}{' '}
         {streakDays === 1 ? 'Tag' : 'Tage'}
       </p>
     </header>

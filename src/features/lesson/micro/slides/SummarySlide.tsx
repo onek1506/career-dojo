@@ -1,6 +1,7 @@
 'use client';
 
 
+import { plainLabel } from '../label';
 import LessonLayout from '../../LessonLayout';
 import LessonFooterCTA from '../../LessonFooterCTA';
 import MarcusNote from '../../MarcusNote';
@@ -32,7 +33,7 @@ export default function SummarySlide({ slide, currentStep, totalSteps, onBack, o
       <div className="flex flex-col gap-5">
         {slide.eyebrow && (
           <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted tracking-wider uppercase">
-            {slide.eyebrow}
+            {plainLabel(slide.eyebrow)}
           </span>
         )}
 
@@ -52,9 +53,9 @@ export default function SummarySlide({ slide, currentStep, totalSteps, onBack, o
           {slide.points.map((point, i) => (
             <li
               key={i}
-              className="flex items-start gap-3 bg-is-bg-secondary border border-is-bg-border rounded-lg p-3"
+              className="flex items-baseline gap-3 border-t border-is-bg-border pt-3"
             >
-              <span className="font-[family-name:var(--font-is-mono)] text-is-text-muted shrink-0" aria-hidden>·</span>
+              <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted shrink-0 tabular-nums" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
               <span className="font-[family-name:var(--font-is-sans)] text-base text-is-text-secondary leading-relaxed">
                 {rich(point)}
               </span>

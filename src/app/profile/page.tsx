@@ -21,7 +21,7 @@ export default function ProfilePage() {
   if (!state) {
     return (
       <div
-        className="h-screen flex items-center justify-center"
+        className="h-dvh flex items-center justify-center"
         style={{ background: 'var(--is-bg-primary)', color: 'var(--is-text-muted)' }}
       >
         <span className="font-[family-name:var(--font-is-mono)] text-sm">Lade…</span>
@@ -37,7 +37,7 @@ export default function ProfilePage() {
 
   return (
     <div
-      className="min-h-screen flex flex-col"
+      className="min-h-dvh flex flex-col"
       style={{ background: 'var(--is-bg-primary)', color: 'var(--is-text-primary)' }}
     >
       <main className="flex-1 overflow-y-auto pb-24">

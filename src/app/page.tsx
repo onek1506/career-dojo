@@ -6,7 +6,7 @@ import { SiteFooter, SiteHeader } from '@/components/site/SiteChrome';
 import { MICRO_LESSONS } from '@/features/lesson/micro/registry';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Career Dojo · Interview-Vorbereitung für Investment Banking' },
+  title: { absolute: 'Career Dojo: Interview-Vorbereitung für Investment Banking' },
   description:
     'Kostenlose Vorbereitung auf Finance-Interviews: Accounting, Bewertung, M&A und LBO in kurzen Lektionen, mit Wiederholung zur richtigen Zeit.',
 };
@@ -48,7 +48,7 @@ export default function LandingPage() {
   const { hero, method, contents, faq, footer } = LANDING;
 
   return (
-    <div className="min-h-screen flex flex-col bg-is-bg-primary text-is-text-primary">
+    <div className="min-h-dvh flex flex-col bg-is-bg-primary text-is-text-primary">
       <SiteHeader />
 
       <main className="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6">
@@ -76,11 +76,11 @@ export default function LandingPage() {
         <section className="web-only py-12 border-t border-is-bg-border flex flex-col gap-6">
           <h2 className={`${serif} text-3xl`}>{method.title}</h2>
           <p className={`${sans} text-base text-is-text-secondary leading-relaxed max-w-xl`}>{method.body}</p>
-          <ol className={`${mono} text-xs sm:text-sm flex flex-wrap gap-x-2 gap-y-1 text-is-text-muted`}>
+          <ol className={`${mono} text-xs sm:text-sm flex flex-wrap gap-x-1.5 gap-y-1 text-is-text-muted`}>
             {method.timeline.map((step, i) => (
               <li key={step} className={i === 0 ? 'text-is-text-primary' : undefined}>
                 {step}
-                {i < method.timeline.length - 1 && <span className="pl-2">·</span>}
+                {i < method.timeline.length - 1 && ","}
               </li>
             ))}
           </ol>

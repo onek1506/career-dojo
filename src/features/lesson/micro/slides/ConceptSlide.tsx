@@ -1,5 +1,6 @@
 'use client';
 
+import { plainLabel } from '../label';
 import LessonLayout from '../../LessonLayout';
 import LessonFooterCTA from '../../LessonFooterCTA';
 import MarcusNote from '../../MarcusNote';
@@ -31,7 +32,7 @@ export default function ConceptSlide({ slide, currentStep, totalSteps, onBack, o
       <div className="flex flex-col gap-5">
         {slide.eyebrow && (
           <span className="font-[family-name:var(--font-is-mono)] text-xs text-is-text-muted tracking-wider uppercase">
-            {slide.eyebrow}
+            {plainLabel(slide.eyebrow)}
           </span>
         )}
 

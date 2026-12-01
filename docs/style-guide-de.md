@@ -22,3 +22,12 @@ Ziel: Texte sollen klingen wie ein erfahrener Mensch, der etwas erklärt, nicht 
 
 ## Vorgehen für die große Überarbeitung
 Zwei bis drei Musterlektionen nach diesem Guide neu schreiben → Freigabe → Rest je Modul.
+
+## UI ohne KI-Look (seit 2026-12)
+1. Labels als Text, nicht als Punkt-Kette („K3, Block A: Accounting", nicht „K3 · Block A · Accounting").
+   Lektionsdaten dürfen `·` enthalten, die Anzeige wandelt es um (`src/features/lesson/micro/label.ts`).
+2. Höchstens ein Ausrufezeichen pro Bildschirm, besser keins.
+3. Listen nummerieren oder mit Linien trennen statt gleicher Karten.
+4. Zahlen konkret („5 bis 10 Minuten"), keine Adjektive wie „blitzschnell".
+5. Satzanfänge variieren; nie drei Sätze hintereinander mit „Du".
+6. Kein Text, der sich selbst lobt („einzigartig", „revolutionär"). Keine Icons, keine Verläufe, keine Emojis.

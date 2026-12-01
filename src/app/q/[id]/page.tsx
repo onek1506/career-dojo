@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const q = findSharedQuestion((await params).id);
   if (!q) return {};
   return {
-    title: { absolute: 'Weißt du die Antwort? · Career Dojo' },
+    title: { absolute: 'Weißt du die Antwort? | Career Dojo' },
     description: q.prompt,
     openGraph: { title: 'Weißt du die Antwort?', description: q.prompt },
     robots: { index: false },
@@ -34,7 +34,7 @@ export default async function SharedQuestionPage({ params }: Props) {
   if (!q) notFound();
 
   return (
-    <div className="min-h-screen flex flex-col bg-is-bg-primary text-is-text-primary">
+    <div className="min-h-dvh flex flex-col bg-is-bg-primary text-is-text-primary">
       <SiteHeader />
       <main className="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6">
         <section className="pt-8 sm:pt-20 pb-16 flex flex-col gap-8">

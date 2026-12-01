@@ -39,7 +39,7 @@ const instrumentSerif = Instrument_Serif({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Career Dojo", template: "%s · Career Dojo" },
+  title: { default: "Career Dojo", template: "%s | Career Dojo" },
   description:
     "Kostenlose Vorbereitung auf Finance-Interviews: Accounting, Bewertung, M&A und LBO in kurzen Lektionen, mit Wiederholung zur richtigen Zeit.",
   manifest: "/manifest.json",

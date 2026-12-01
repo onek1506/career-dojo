@@ -162,7 +162,7 @@ export default function MiniCheckSlide({
           {content.prompt}
         </h2>
 
-        <div className="flex flex-col gap-2 max-sm:mt-auto">
+        <div className="flex flex-col gap-2">
           {options.map((opt, pos) => {
             const letter = LETTERS[pos];
             const isSelected = selected === pos;
